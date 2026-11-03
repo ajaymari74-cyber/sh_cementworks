@@ -19,17 +19,17 @@ export default function AboutPage({ onNavigate }) {
       desc: 'We cast every panel and column using certified M25 and M30 grade high-compaction concrete reinforced with 4mm/6mm high-tensile carbon steel.'
     },
     {
-      icon: <Factory size={28} color="#0A21C0" />,
-      title: 'State-of-the-Art Tenkasi Plant',
-      desc: 'Our automated yard features 100-meter hydraulic prestressing beds, high-frequency vibratory compaction tables, and dedicated steam/water curing ponds.'
+      icon: <Factory size={28} color="#4e3f6e" />,
+      title: 'Tenkasi Handcrafted Precast Yard',
+      desc: 'Our yard features precision hand-aligned steel molds, professional rebar binding cages, vibratory tables, and dedicated 14-day water curing ponds under constant supervision.'
     },
     {
-      icon: <Clock size={28} color="#0A21C0" />,
+      icon: <Clock size={28} color="#4e3f6e" />,
       title: 'Rapid 4x Turnkey Installation',
       desc: 'Equipped with dedicated mobile crane trucks and trained erection specialists capable of installing 350 to 500 running feet of boundary wall daily.'
     },
     {
-      icon: <Award size={28} color="#0A21C0" />,
+      icon: <Award size={28} color="#4e3f6e" />,
       title: 'Direct Factory Sourcing',
       desc: 'No distributors or middlemen markups. Every quotation comes straight from our Tenkasi manufacturing plant, saving you up to 45% compared to brick walls.'
     }
@@ -37,39 +37,39 @@ export default function AboutPage({ onNavigate }) {
 
   const MILESTONES = [
     {
-      year: '2012',
+      year: '2021',
       title: 'Foundation in Tenkasi',
-      desc: 'Established by BS. Kannan with manual precast moulds catering to local farmland boundaries.'
+      desc: 'Established 5 years ago by BS. Kannan with professional human masons and master concrete artisans dedicated to superior compound walls.'
     },
     {
-      year: '2016',
-      title: 'Hydraulic Prestressing Modernization',
-      desc: 'Upgraded to heavy-duty automated prestressing beds and computerized concrete batching systems.'
+      year: '2022',
+      title: 'Precision Mold & Rebar Standards',
+      desc: 'Standardized M25/M30 high-compaction concrete mixes and heavy-duty grooved H-column casting with personal owner inspection.'
     },
     {
-      year: '2020',
-      title: '500,000 Running Feet Milestone',
-      desc: 'Crossed half a million running feet of installed precast walls across southern Tamil Nadu.'
+      year: '2023',
+      title: 'RCC Well Rings & Drainage Launch',
+      desc: 'Introduced reinforced spun hydraulic well rings and soak pit rings for agricultural and domestic infrastructure.'
     },
     {
       year: '2024',
-      title: 'Expanded Product Portfolio',
-      desc: 'Introduced heavy-duty RCC well rings, precast cement park benches, and architectural 3D textured panels.'
+      title: 'Seating & Architectural Facades',
+      desc: 'Expanded into heavy-duty precast cement park benches and architectural 3D textured designer boundary panels.'
     },
     {
       year: '2026',
-      title: '500+ Projects & Full Modernization',
-      desc: 'Premier precast concrete manufacturer in South Tamil Nadu with dedicated crane logistics and statewide fleet.'
+      title: '50+ Landmark Projects Delivered',
+      desc: 'Trusted precast manufacturer in Tenkasi with 50+ successful installations, 100% human-crafted precision, and zero-defect quality.'
     }
   ];
 
-  const MACHINERY_LIST = [
-    { name: '100m Hydraulic Prestressing Tensioning Bed', spec: 'Tensions up to 10 high-tensile steel wire tendons simultaneously' },
-    { name: 'High-Frequency Vibration Shaker Tables', spec: 'Eliminates air bubbles for 100% void-free M25/M30 concrete density' },
-    { name: 'Automatic Concrete Batching Plant', spec: 'Accurate laser-weighed proportioning of Portland cement, aggregate & water' },
-    { name: 'Submerged Water Curing Tanks', spec: 'Full 21-day hydration curing ensuring maximum decadal compressive strength' },
-    { name: 'Universal Compressive Strength Testing Rig', spec: 'In-house batch-wise quality certification before dispatch' },
-    { name: 'Specialized Hydraulic Mobile Crane Fleet', spec: 'Safe loading, transport, and site foundation placement' }
+  const CRAFT_PROCESS_LIST = [
+    { name: 'Senior Mason Rebar Fabrication', spec: 'Hand-tied high-tensile carbon steel reinforcement cages built to exact engineering drawings' },
+    { name: 'Precision Hand-Aligned Steel Formwork', spec: 'Heavy gauge steel molds hand-lubricated and laser-checked for zero groove misalignment' },
+    { name: 'Monitored Mechanical Vibration Compaction', spec: 'Dense mechanical vibration supervised by master craftsmen for void-free M25/M30 concrete' },
+    { name: '14-Day Submerged Water Curing Tanks', spec: 'Complete deep hydration curing ensuring maximum decadal compressive strength without shortcuts' },
+    { name: 'Personal Batch-by-Batch Owner Inspection', spec: 'Every single panel, column, and ring inspected on-site by BS. Kannan before release' },
+    { name: 'Specialized Hydraulic Mobile Crane Fleet', spec: 'Careful loading, transportation, and laser-guided alignment on your site' }
   ];
 
   return (
@@ -124,21 +124,21 @@ export default function AboutPage({ onNavigate }) {
                 My objective was simple: build a factory-controlled, prestressed precast concrete system that can be installed in a single day, costs 40% less, and never requires a single coat of plaster or paint for 50 years.
               </p>
               <p className="about-md-text">
-                Today, with over 500 completed sites and 1.2 million running feet installed, our reputation rests on every single panel that leaves our yard. We do not cut corners on steel gauge or cement grade. When you partner with us, you deal directly with the manufacturer."
+                Today, with over 50 completed projects delivered across Tenkasi and surrounding regions, our reputation rests on every single panel that leaves our yard. We do not use automated shortcuts—instead, our experienced human masons build each piece with care, and I personally inspect every batch before it is dispatched to your site."
               </p>
 
               <div className="about-md-highlights">
                 <div className="md-hl-item">
                   <CheckCircle2 size={18} color="#16A34A" />
-                  <span>14+ Years Hands-On Civil & Precasting Expertise</span>
+                  <span>5+ Years Dedicated Civil & Precasting Craftsmanship</span>
                 </div>
                 <div className="md-hl-item">
                   <CheckCircle2 size={18} color="#16A34A" />
-                  <span>100% In-House Manufacturing in Tenkasi</span>
+                  <span>100% In-House Human Craftsmanship in Tenkasi</span>
                 </div>
                 <div className="md-hl-item">
                   <CheckCircle2 size={18} color="#16A34A" />
-                  <span>Strict IS 456-2000 Civil Concrete Standards</span>
+                  <span>Direct Personal Monitoring by Owner BS. Kannan</span>
                 </div>
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function AboutPage({ onNavigate }) {
               Why Sri Harish Sets the Industry Standard
             </h2>
             <p className="section-subtitle">
-              Every stage of production—from raw material testing to final site crane erection—is supervised by seasoned precast engineers.
+              Every stage of production—from raw material selection to final on-site crane erection—is supervised by founder BS. Kannan and our senior masons.
             </p>
           </div>
 
@@ -174,24 +174,24 @@ export default function AboutPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 4. Manufacturing Facility & Machinery Showcase */}
+      {/* 4. Manufacturing Facility & Craftsmanship Showcase */}
       <section className="section-padding about-machinery-section">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">
               <Cpu size={14} />
-              <span>Plant & Technology</span>
+              <span>Workshop & Handcrafted Standards</span>
             </div>
             <h2 className="section-title">
-              Our Tenkasi Automated Precasting Yard
+              Our Tenkasi Handcrafted Precasting Yard
             </h2>
             <p className="section-subtitle">
-              Precision machinery and industrial infrastructure powering consistent high-density output every single day.
+              Professional human craftsmanship driven by skilled masons with continuous personal monitoring by founder BS. Kannan on every project.
             </p>
           </div>
 
           <div className="machinery-grid">
-            {MACHINERY_LIST.map((m, idx) => (
+            {CRAFT_PROCESS_LIST.map((m, idx) => (
               <div key={idx} className="machinery-card">
                 <div className="machinery-card-num">0{idx + 1}</div>
                 <h4 className="machinery-card-title">{m.name}</h4>
@@ -208,13 +208,13 @@ export default function AboutPage({ onNavigate }) {
           <div className="section-header">
             <div className="section-tag">
               <Clock size={14} />
-              <span>Our Journey</span>
+              <span>Our 5-Year Journey</span>
             </div>
             <h2 className="section-title">
-              Over a Decade of Growth & Innovation
+              5+ Years of Dedicated Growth & Craftsmanship
             </h2>
             <p className="section-subtitle">
-              From our humble beginnings in 2012 to becoming South Tamil Nadu's leading precast manufacturer.
+              From our establishment in 2021 to completing 50+ successful installations across Tenkasi and surrounding regions.
             </p>
           </div>
 

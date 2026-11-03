@@ -52,7 +52,7 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
             {/* Floating Top Pill */}
             <div className="leadership-float-pill top-pill">
               <Award size={16} color="#F59E0B" />
-              <span>14+ Years Precast Mastery</span>
+              <span>5+ Years Precast Excellence</span>
             </div>
 
             {/* Official Emblem Center Badge */}
@@ -63,7 +63,7 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
                 className="leadership-emblem-logo"
               />
               <div className="leadership-emblem-label">
-                <span>ESTD. 2012 • TENKASI, TAMIL NADU</span>
+                <span>ESTD. 2021 • TENKASI, TAMIL NADU</span>
               </div>
             </div>
 
@@ -97,31 +97,31 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
 
             <h3 className="leadership-name">BS. Kannan</h3>
             <p className="leadership-role">
-              Pioneering High-Tensile Precast Concrete in South Tamil Nadu • Sri Harish Cement Works
+              Master Handcrafted Precast Concrete in Tenkasi • Sri Harish Cement Works
             </p>
 
             <div className="leadership-bio-paragraphs">
               <p className="leadership-bio-para">
-                <span className="leadership-drop-cap">B</span>S. Kannan founded <strong>Sri Harish Cement Works</strong> in Tenkasi with a clear, ambitious mission: to eradicate the chronic construction delays, escalating mason labor costs, and seasonal weathering decay of traditional brick compound walls.
+                <span className="leadership-drop-cap">B</span>S. Kannan founded <strong>Sri Harish Cement Works</strong> in Tenkasi 5 years ago with a steadfast commitment: delivering unmatched structural resilience and permanent boundary protection through dedicated human craftsmanship and superior concrete mix designs.
               </p>
               <p className="leadership-bio-para">
-                Spearheading industrial high-frequency vibration compaction and hydraulic prestressing beds, BS. Kannan personally oversees every major commercial layout, agro-farm, and industrial installation. Under his guidance, Sri Harish has manufactured and turnkey-installed over <strong>1.2 million running feet</strong> of certified M25/M30 grade precast walls built to endure for 50+ years with zero maintenance.
+                Rejecting automated shortcut machinery, our yard is powered by experienced, professional human workers and master masons. Every steel reinforcement cage, mold alignment, and curing cycle is personally overseen and monitored by BS. Kannan on-site. Under his direct leadership, Sri Harish has successfully completed over <strong>50+ landmark installations</strong> with zero defects and enduring 50+ year strength.
               </p>
             </div>
 
             {/* 4-Pillars Metric Strip */}
             <div className="leadership-metrics-strip">
               <div className="leadership-metric-box">
-                <div className="metric-val">14+</div>
-                <div className="metric-lbl">Years Mastery</div>
+                <div className="metric-val">5+</div>
+                <div className="metric-lbl">Years Excellence</div>
               </div>
               <div className="leadership-metric-box">
-                <div className="metric-val">1.2M+</div>
-                <div className="metric-lbl">Running Ft Erected</div>
+                <div className="metric-val">100%</div>
+                <div className="metric-lbl">Human Monitored</div>
               </div>
               <div className="leadership-metric-box">
-                <div className="metric-val">500+</div>
-                <div className="metric-lbl">Completed Sites</div>
+                <div className="metric-val">50+</div>
+                <div className="metric-lbl">Completed Projects</div>
               </div>
               <div className="leadership-metric-box">
                 <div className="metric-val">40%</div>

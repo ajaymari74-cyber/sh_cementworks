@@ -1,37 +1,37 @@
 /* ==========================================================================
-   SRIHARISH CEMENT WORKS - LIGHT THEME (2026 EDITION)
-   Palette: #141619 | #2C2E3A | #050A44 | #0A21C0 | #8384BD
-   Clean, Architectural, Premium Light Aesthetic
+   SRIHARISH CEMENT WORKS - BRIGHT EYES MODERN ARCHITECTURAL PALETTE
+   Palette: #07031a | #6c5f74 | #4e3f6e | #dbdeed | #fff5fd
+   Luxurious, Architectural, High-Contrast Masterpiece UI/UX
    ========================================================================== */
 
 :root {
-  /* Brand Color Tokens */
-  --c-dark-bg: #F8FAFC;
+  /* Brand Color Tokens (Bright Eyes Palette) */
+  --c-dark-bg: #fff5fd;
   --c-white: #FFFFFF;
   --c-surface: #FFFFFF;
   --c-surface-card: #FFFFFF;
-  --c-surface-card-hover: #F8FAFC;
-  --c-surface-subtle: #F1F5F9;
-  --c-surface-alt: #EEF2F6;
+  --c-surface-card-hover: #fff5fd;
+  --c-surface-subtle: #f7f2fa;
+  --c-surface-alt: #ebdff0;
   
-  --c-slate: #2C2E3A;
-  --c-slate-light: #475569;
-  --c-navy: #050A44;
-  --c-navy-light: #0d1566;
-  --c-blue: #0A21C0;
-  --c-blue-hover: #132ef2;
-  --c-blue-glow: rgba(10, 33, 192, 0.25);
-  --c-periwinkle: #8384BD;
-  --c-periwinkle-light: #52538a;
-  --c-periwinkle-subtle: rgba(131, 132, 189, 0.12);
-  --c-periwinkle-border: rgba(131, 132, 189, 0.28);
+  --c-slate: #07031a;
+  --c-slate-light: #6c5f74;
+  --c-navy: #07031a;
+  --c-navy-light: #1d1434;
+  --c-blue: #4e3f6e;
+  --c-blue-hover: #3b2e55;
+  --c-blue-glow: rgba(78, 63, 110, 0.28);
+  --c-periwinkle: #6c5f74;
+  --c-periwinkle-light: #dbdeed;
+  --c-periwinkle-subtle: rgba(219, 222, 237, 0.45);
+  --c-periwinkle-border: rgba(108, 95, 116, 0.24);
 
   /* Functional Typography Colors */
-  --c-text-primary: #141619;
-  --c-text-secondary: #2C2E3A;
-  --c-text-muted: #64748B;
-  --c-border: #E2E8F0;
-  --c-border-strong: rgba(10, 33, 192, 0.3);
+  --c-text-primary: #07031a;
+  --c-text-secondary: #2c213d;
+  --c-text-muted: #6c5f74;
+  --c-border: #dbdeed;
+  --c-border-strong: rgba(78, 63, 110, 0.35);
   --c-success: #059669;
   --c-accent-amber: #d97706;
 
@@ -39,12 +39,12 @@
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Elevation & Shadows (Tailored for Light Theme) */
-  --shadow-sm: 0 2px 8px rgba(20, 22, 25, 0.05);
-  --shadow-md: 0 8px 24px rgba(20, 22, 25, 0.08), 0 2px 6px rgba(10, 33, 192, 0.06);
-  --shadow-lg: 0 16px 40px rgba(5, 10, 68, 0.1), 0 2px 10px rgba(10, 33, 192, 0.08);
-  --shadow-glow: 0 0 25px rgba(10, 33, 192, 0.25);
-  --shadow-glow-purple: 0 0 25px rgba(131, 132, 189, 0.25);
+  /* Elevation & Shadows */
+  --shadow-sm: 0 2px 8px rgba(7, 3, 26, 0.05);
+  --shadow-md: 0 8px 24px rgba(7, 3, 26, 0.08), 0 2px 6px rgba(78, 63, 110, 0.06);
+  --shadow-lg: 0 16px 40px rgba(7, 3, 26, 0.12), 0 2px 10px rgba(78, 63, 110, 0.1);
+  --shadow-glow: 0 0 25px rgba(78, 63, 110, 0.3);
+  --shadow-glow-purple: 0 0 25px rgba(108, 95, 116, 0.3);
 
   /* Transitions */
   --tr-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -258,10 +258,10 @@ button, input, select, textarea {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0A21C0 0%, #1D4ED8 100%);
+  background: linear-gradient(135deg, #4e3f6e 0%, #07031a 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 16px rgba(10, 33, 192, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 16px rgba(78, 63, 110, 0.35);
 }
 
 .btn-primary::before {
@@ -277,8 +277,8 @@ button, input, select, textarea {
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #081BA3 0%, #1E40AF 100%);
-  box-shadow: 0 8px 24px rgba(10, 33, 192, 0.44);
+  background: linear-gradient(135deg, #5e4d84 0%, #1e133d 100%);
+  box-shadow: 0 8px 24px rgba(78, 63, 110, 0.45);
   transform: translateY(-2px);
   color: #FFFFFF;
 }
@@ -289,17 +289,17 @@ button, input, select, textarea {
 
 .btn-secondary {
   background: #FFFFFF;
-  color: #0B192C;
-  border: 1.5px solid #CBD5E1;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  color: #07031a;
+  border: 1.5px solid #dbdeed;
+  box-shadow: 0 2px 8px rgba(7, 3, 26, 0.04);
 }
 
 .btn-secondary:hover {
-  background: #F8FAFC;
-  border-color: #0A21C0;
-  color: #0A21C0;
+  background: #f7f2fa;
+  border-color: #4e3f6e;
+  color: #4e3f6e;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(10, 33, 192, 0.12);
+  box-shadow: 0 6px 18px rgba(78, 63, 110, 0.15);
 }
 
 .btn-success, .btn-whatsapp {
@@ -318,25 +318,25 @@ button, input, select, textarea {
 
 .btn-outline-glow {
   background: #FFFFFF;
-  color: var(--c-blue);
-  border: 1.5px solid var(--c-blue);
+  color: #4e3f6e;
+  border: 1.5px solid #4e3f6e;
   border-radius: 12px;
 }
 
 .btn-outline-glow:hover {
-  background: var(--c-blue);
+  background: #4e3f6e;
   color: #FFFFFF;
-  box-shadow: 0 6px 20px rgba(10, 33, 192, 0.35);
+  box-shadow: 0 6px 20px rgba(78, 63, 110, 0.35);
   transform: translateY(-2px);
 }
 
 /* Animations */
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 12px rgba(10, 33, 192, 0.25);
+    box-shadow: 0 0 12px rgba(78, 63, 110, 0.25);
   }
   50% {
-    box-shadow: 0 0 24px rgba(10, 33, 192, 0.5), 0 0 8px rgba(131, 132, 189, 0.3);
+    box-shadow: 0 0 24px rgba(78, 63, 110, 0.5), 0 0 8px rgba(108, 95, 116, 0.3);
   }
 }
 
@@ -353,17 +353,17 @@ button, input, select, textarea {
   animation: floatSlow 5s ease-in-out infinite;
 }
 
-/* Custom Scrollbar for Light Theme */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: #f7f2fa;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #dbdeed;
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8384BD;
+  background: #6c5f74;
 }

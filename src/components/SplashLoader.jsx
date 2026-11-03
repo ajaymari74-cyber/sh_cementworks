@@ -190,9 +190,9 @@ export default function SplashLoader({ onComplete }) {
           >
             <defs>
               <linearGradient id="laserGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.95" />
+                <stop offset="0%" stopColor="#dbdeed" stopOpacity="0.95" />
                 <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
-                <stop offset="100%" stopColor="#0A21C0" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#4e3f6e" stopOpacity="0.95" />
               </linearGradient>
             </defs>
             <line

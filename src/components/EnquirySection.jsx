@@ -19,16 +19,13 @@ export default function EnquirySection({ prefilledProduct }) {
   const [submitted, setSubmitted] = useState(false);
 
   const DISTRICTS = [
-    'Tenkasi',
-    'Tirunelveli',
-    'Tuticorin (Thoothukudi)',
-    'Madurai',
-    'Virudhunagar',
-    'Kanyakumari',
-    'Ramanathapuram',
-    'Theni / Dindigul',
-    'Kerala Border Regions',
-    'Other District'
+    'Tenkasi Main Town',
+    'Shenkottai & Foothills',
+    'Kadayanallur & Puliyangudi',
+    'Sankarankovil Area',
+    'Surandai & Pavoorchatram',
+    'Alangulam & Ambasamudram',
+    'Other Regional Locations'
   ];
 
   const PRODUCTS_LIST = [
@@ -104,7 +101,7 @@ export default function EnquirySection({ prefilledProduct }) {
                   </div>
                   <div className="guarantee-content">
                     <h4>Free On-Site Laser Survey</h4>
-                    <p>Our civil engineers visit your site anywhere in South Tamil Nadu to take accurate perimeter levels with zero obligation.</p>
+                    <p>Our civil team visits your site in Tenkasi and surrounding regions to take accurate perimeter levels with zero obligation.</p>
                   </div>
                 </div>
 

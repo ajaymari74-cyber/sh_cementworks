@@ -47,14 +47,14 @@ export default function AboutUsModal({ isOpen, onClose, onOpenEnquiry }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '28px', marginBottom: '28px' }}>
           <div>
             <h3 style={{ fontSize: '1.2rem', color: 'var(--c-navy)', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Factory size={20} color="#0A21C0" />
-              Our Manufacturing Heritage
+              <Factory size={20} color="#4e3f6e" />
+              Our Handcrafted Precasting Heritage
             </h3>
             <p style={{ color: 'var(--c-text-secondary)', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: '12px' }}>
-              SriHarish Cement Works was established in Tenkasi with a clear, ambitious mission: to eradicate the chronic delays, escalating labor costs, and weathering decay that plague traditional brick compound wall construction. 
+              SriHarish Cement Works was established 5 years ago in Tenkasi with a clear, ambitious mission: delivering permanent, high-strength precast compound walls through professional human craftsmanship and personal quality oversight.
             </p>
             <p style={{ color: 'var(--c-text-secondary)', fontSize: '0.94rem', lineHeight: 1.7 }}>
-              Spearheaded by founder <strong>BS. Kannan</strong>, our automated manufacturing facility utilizes industrial high-frequency vibration compaction tables and steel molds to produce ultra-dense, low-porosity RCC panels and grooved H-pillars that comply with M20 and M25 structural engineering standards.
+              Spearheaded and closely monitored by founder <strong>BS. Kannan</strong>, our factory is powered entirely by skilled professional human workers and experienced masons. Every single casting mold, steel cage alignment, and water curing cycle is personally inspected by BS. Kannan on-site to guarantee zero-defect M20 and M25 structural engineering compliance.
             </p>
           </div>
 
@@ -80,8 +80,8 @@ export default function AboutUsModal({ isOpen, onClose, onOpenEnquiry }) {
                 <strong style={{ color: 'var(--c-success)' }}>M20 / M25 Concrete</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: 'var(--c-text-muted)' }}>Total Executed:</span>
-                <strong style={{ color: 'var(--c-blue)' }}>500,000+ Running Ft</strong>
+                <span style={{ color: 'var(--c-text-muted)' }}>Projects Completed:</span>
+                <strong style={{ color: 'var(--c-blue)' }}>50+ Sites Delivered</strong>
               </div>
             </div>
           </div>

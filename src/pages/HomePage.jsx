@@ -58,8 +58,8 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
     },
     {
       title: 'Highway Perimeter Security Barrier',
-      location: 'Madurai - Tenkasi Corridor',
-      length: '5,500 Running Feet',
+      location: 'Tenkasi Bypass Corridor, TN',
+      length: '3,500 Running Feet',
       image: '/images/tn_highway_compound_wall_1792641968836.jpg'
     }
   ];
@@ -88,7 +88,7 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
               Top Featured Precast Concrete Products
             </h2>
             <p className="section-subtitle">
-              Engineered for residential layouts, agricultural farms, commercial zones, and civil infrastructure across South Tamil Nadu.
+              Engineered for residential layouts, agricultural farms, commercial zones, and civil infrastructure across Tenkasi and surrounding regions.
             </p>
           </div>
 
@@ -165,7 +165,7 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
               Proven Track Record Across Tamil Nadu
             </h2>
             <p className="section-subtitle">
-              Over 500+ successful installations across Tenkasi, Tirunelveli, Tuticorin, Madurai, Virudhunagar, and Kerala border zones.
+              Over 50+ successful installations across Tenkasi, Shenkottai, Kadayanallur, and surrounding regions.
             </p>
           </div>
 
@@ -178,7 +178,7 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
                 </div>
                 <div className="home-project-info">
                   <div className="home-project-loc">
-                    <MapPin size={14} color="#0A21C0" />
+                    <MapPin size={14} color="#4e3f6e" />
                     <span>{proj.location}</span>
                   </div>
                   <h4 className="home-project-title">{proj.title}</h4>
@@ -192,7 +192,7 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
               className="btn btn-primary btn-large-cta"
               onClick={() => onNavigate('projects')}
             >
-              <span>View All 500+ Projects & Photo Gallery</span>
+              <span>View All 50+ Projects & Photo Gallery</span>
               <ArrowRight size={18} />
             </button>
           </div>
@@ -210,10 +210,10 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
         <div className="container">
           <div className="home-quote-banner-card">
             <div className="home-quote-banner-content">
-              <span className="quote-banner-tag">Direct Manufacturing Yard</span>
+              <span className="quote-banner-tag">Direct Manufacturing Yard • Tenkasi</span>
               <h2>Ready to Secure Your Plot or Agricultural Boundary?</h2>
               <p>
-                Get a comprehensive free cost estimate with transportation and erection included. Our technical team visits your site for zero-obligation land surveying.
+                Get a comprehensive free cost estimate with direct transportation and professional on-site erection included. Owner BS. Kannan and his technical team visit your site in Tenkasi and surrounding regions for a free on-site survey.
               </p>
               <div className="home-quote-btn-group">
                 <button

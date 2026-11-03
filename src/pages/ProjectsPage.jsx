@@ -8,21 +8,19 @@ import {
 
 export default function ProjectsPage({ onNavigate }) {
   const STATS = [
-    { label: 'Completed Installations', val: '500+', desc: 'Sites delivered on schedule' },
-    { label: 'Running Feet Installed', val: '1.2M+', desc: 'Rigid precast compound walling' },
-    { label: 'Districts Covered', val: '14+', desc: 'Across Tamil Nadu & Kerala border' },
+    { label: 'Completed Installations', val: '50+', desc: 'Sites delivered on schedule' },
+    { label: 'Running Feet Installed', val: '150,000+', desc: 'Rigid precast compound walling' },
+    { label: 'Regional Zones Covered', val: '6+', desc: 'Across Tenkasi & surrounding sectors' },
     { label: 'Structural Guarantee', val: '10 Yrs', desc: 'Warranty on all RCC columns & panels' }
   ];
 
-  const DISTRICTS = [
-    { name: 'Tenkasi District', sites: '180+ Sites', hub: 'Primary Manufacturing Plant' },
-    { name: 'Tirunelveli District', sites: '120+ Sites', hub: 'Direct Daily Fleet Delivery' },
-    { name: 'Tuticorin / Thoothukudi', sites: '65+ Sites', hub: 'Coastal & Salt-Resistant Grade' },
-    { name: 'Madurai District', sites: '50+ Sites', hub: 'Industrial Corridor & Highway' },
-    { name: 'Virudhunagar & Sivakasi', sites: '45+ Sites', hub: 'Factory & Fireworks Compounds' },
-    { name: 'Kanyakumari & Nagercoil', sites: '30+ Sites', hub: 'High-Wind & Rainfall Grade' },
-    { name: 'Ramanathapuram', sites: '25+ Sites', hub: 'Agro & Farm Plot Enclosures' },
-    { name: 'Kerala Border (Kollam/Punalur)', sites: '20+ Sites', hub: 'Cross-Border Supply Fleet' }
+  const SERVICE_ZONES = [
+    { name: 'Tenkasi Main Town & Bypass', sites: '20+ Sites', hub: 'Primary Manufacturing Plant & Office' },
+    { name: 'Shenkottai Foothills & Estates', sites: '10+ Sites', hub: 'Agro Farms & Plantation Boundaries' },
+    { name: 'Kadayanallur & Puliyangudi Zone', sites: '8+ Sites', hub: 'Residential Layouts & Commercial Sites' },
+    { name: 'Sankarankovil Agricultural Corridor', sites: '6+ Sites', hub: 'High-Density Farmland Fencing' },
+    { name: 'Surandai & Pavoorchatram Hub', sites: '5+ Sites', hub: 'Farm & Orchard Security Walls' },
+    { name: 'Alangulam & Ambasamudram Belt', sites: '5+ Sites', hub: 'Industrial & Highway Layout Walls' }
   ];
 
   return (
@@ -62,27 +60,27 @@ export default function ProjectsPage({ onNavigate }) {
       {/* 3. Full Projects Gallery & Masonry Grid Component */}
       <ProjectsSection />
 
-      {/* 4. District Coverage & Logistics Network */}
+      {/* 4. Service Zones Coverage & Logistics Network */}
       <section className="section-padding districts-coverage-section">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">
               <MapPin size={14} />
-              <span>Statewide Fleet Coverage</span>
+              <span>Regional Coverage</span>
             </div>
             <h2 className="section-title">
-              Serving South Tamil Nadu & Kerala Borders
+              Serving Tenkasi & Surrounding Regional Zones
             </h2>
             <p className="section-subtitle">
-              With our in-house crane trucks and specialized installation teams, we deliver and install precast compound walls across any terrain in southern Tamil Nadu.
+              With our in-house transport crane trucks and specialized installation masons, we deliver and erect precast compound walls across Tenkasi and surrounding regions.
             </p>
           </div>
 
           <div className="districts-grid">
-            {DISTRICTS.map((d, idx) => (
+            {SERVICE_ZONES.map((d, idx) => (
               <div key={idx} className="district-card">
                 <div className="district-card-header">
-                  <MapPin size={18} color="#0A21C0" />
+                  <MapPin size={18} color="#4e3f6e" />
                   <h4>{d.name}</h4>
                 </div>
                 <span className="district-sites-count">{d.sites}</span>

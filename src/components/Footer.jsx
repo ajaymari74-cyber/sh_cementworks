@@ -35,7 +35,7 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
               }}
             />
             <p className="footer-brand-desc">
-              Pioneering high-tensile M20/M25 precast RCC compound walls and boundary solutions in Tenkasi, Tamil Nadu. Founded by <strong>BS. Kannan</strong> with an uncompromising standard for structural strength, rapid erection, and zero-fading endurance.
+              Pioneering high-tensile M20/M25 precast RCC compound walls and boundary solutions in Tenkasi, Tamil Nadu. Founded 5 years ago by <strong>BS. Kannan</strong> with skilled professional human artisans, constant on-site quality monitoring, and 50+ successful installations.
             </p>
 
             {/* Social Media Icons */}
@@ -118,27 +118,21 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
             </ul>
           </div>
 
-          {/* Col 3: Precast Offerings */}
+          {/* Col 3: Precast Offerings (Factory Manufactured Products Only) */}
           <div>
-            <h4 className="footer-heading">Precasting Solutions</h4>
+            <h4 className="footer-heading">Manufactured Products</h4>
             <ul className="footer-links-list">
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>RCC Interlocking Walls</a>
+                <a onClick={() => handleNavClick('products')}>Readymade Precast RCC Compound Wall</a>
               </li>
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>Precast Notched H-Columns</a>
+                <a onClick={() => handleNavClick('products')}>RCC Well Rings & Septic Tank Drainage Rings</a>
               </li>
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>Textured Brick Finish Walls</a>
+                <a onClick={() => handleNavClick('products')}>Heavy-Duty Precast Cement Park Benches</a>
               </li>
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>Industrial & Warehouse Barriers</a>
-              </li>
-              <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>Agro & Farm Land Fencing</a>
-              </li>
-              <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>Concrete Cover Blocks</a>
+                <a onClick={() => handleNavClick('products')}>Architectural Designer & Textured Cement Panels</a>
               </li>
             </ul>
           </div>

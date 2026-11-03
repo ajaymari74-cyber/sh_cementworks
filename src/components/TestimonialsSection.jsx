@@ -8,7 +8,6 @@ import {
   MapPin, 
   Sparkles, 
   PhoneCall, 
-  ArrowRight, 
   Building2, 
   ShieldCheck, 
   TrendingUp, 
@@ -141,9 +140,9 @@ const TRUST_METRICS = [
   },
   {
     icon: Building2,
-    val: '500+ Projects',
-    label: 'Completed Across South TN',
-    color: '#0A21C0'
+    val: '50+ Projects',
+    label: 'Delivered in Tenkasi & Region',
+    color: '#4e3f6e'
   },
   {
     icon: ShieldCheck,
@@ -272,13 +271,13 @@ export default function TestimonialsSection({ onNavigate }) {
           </div>
 
           <h2 className="testimonials-main-title">
-            Trusted by 500+ Property Owners,{' '}
+            Trusted by 50+ Property Owners,{' '}
             <span className="testimonials-title-accent">Developers & Engineers</span>
           </h2>
 
           <p className="testimonials-subtitle">
-            From 40-acre agricultural farms to heavy industrial logistic zones across South Tamil Nadu — 
-            discover why leading developers choose Sri Harish Precast concrete solutions.
+            From 40-acre agricultural farms to commercial layout boundaries across Tenkasi and surrounding regions — 
+            discover why property owners choose Sri Harish Precast concrete solutions.
           </p>
 
           {/* Trust KPI Strip */}
@@ -459,39 +458,6 @@ export default function TestimonialsSection({ onNavigate }) {
             <span>{isPaused ? 'Auto-slide paused' : 'Auto-sliding active'}</span>
           </div>
         </div>
-
-        {/* Section Bottom Consultation Callout Banner */}
-        <div className="testimonials-bottom-cta-banner">
-          <div className="testimonials-cta-content">
-            <div className="testimonials-cta-badge">
-              <CheckCircle2 size={14} />
-              <span>Direct Factory Cost Estimation</span>
-            </div>
-            <h3 className="testimonials-cta-title">
-              Ready to Protect Your Farmland, Factory, or Residential Layout?
-            </h3>
-            <p className="testimonials-cta-desc">
-              Get an exact running-foot cost breakdown with transport and erection included. Free on-site survey anywhere in South Tamil Nadu.
-            </p>
-          </div>
-          <div className="testimonials-cta-actions">
-            <button
-              type="button"
-              className="btn btn-primary btn-cta-talk"
-              onClick={() => onNavigate && onNavigate('contact')}
-            >
-              <span>Get Free Site Estimate</span>
-              <ArrowRight size={16} />
-            </button>
-            <a
-              href="tel:8668037036"
-              className="btn btn-secondary btn-cta-phone"
-            >
-              <PhoneCall size={15} />
-              <span>Call BS. Kannan: 86680 37036</span>
-            </a>
-          </div>
-        </div>
       </div>
 
       {/* Decorative Rotating "LET'S TALK NOW!" Floating Interactive Badge */}
@@ -509,7 +475,7 @@ export default function TestimonialsSection({ onNavigate }) {
               d="M 60, 60 m -45, 0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"
               fill="none"
             />
-            <text fill="#0A21C0" fontWeight="800" fontSize="8.6">
+            <text fill="#4e3f6e" fontWeight="800" fontSize="8.6">
               <textPath href="#talkCirclePathModern" xlinkHref="#talkCirclePathModern" startOffset="0%" textLength="280" lengthAdjust="spacing">
                 • LET'S TALK NOW! • LET'S TALK NOW! 
               </textPath>

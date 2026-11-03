@@ -27,8 +27,8 @@ export default function ContactPage({ onNavigate, prefilledProduct }) {
       a: 'Yes, 100%! One of the greatest advantages of our modular tongue-and-groove slide-in system is that panels and columns can be cleanly lifted, transported, and re-erected at your new boundary with zero material waste.'
     },
     {
-      q: 'Do you deliver and erect compound walls across all districts in Tamil Nadu?',
-      a: 'Yes, we operate our own fleet of specialized hydraulic crane trucks and mobile erection teams covering Tenkasi, Tirunelveli, Tuticorin, Madurai, Virudhunagar, Kanyakumari, Ramanathapuram, Theni, Dindigul, and the Kerala border regions.'
+      q: 'Do you deliver and erect compound walls across Tenkasi and surrounding regions?',
+      a: 'Yes, we operate our own specialized transport crane trucks and skilled on-site erection masons covering Tenkasi, Shenkottai, Kadayanallur, Sankarankovil, Surandai, Alangulam, Ambasamudram, and surrounding regional areas.'
     },
     {
       q: 'What type of foundation and ground preparation is required?',

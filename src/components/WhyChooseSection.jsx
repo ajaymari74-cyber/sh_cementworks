@@ -158,7 +158,7 @@ export default function WhyChooseSection() {
         <div className="why-bottom-trust-strip">
           <div className="why-trust-item">
             <span className="trust-dot" />
-            <span>14+ Years Precast Mastery</span>
+            <span>5+ Years Precast Excellence</span>
           </div>
           <span className="trust-divider">•</span>
           <div className="why-trust-item">
@@ -168,7 +168,7 @@ export default function WhyChooseSection() {
           <span className="trust-divider">•</span>
           <div className="why-trust-item">
             <span className="trust-dot" />
-            <span>500,000+ Running Feet Installed</span>
+            <span>50+ Landmark Projects Completed</span>
           </div>
           <span className="trust-divider">•</span>
           <div className="why-trust-item">

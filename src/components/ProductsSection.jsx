@@ -147,7 +147,7 @@ export default function ProductsSection({ onSelectProductForEnquiry }) {
             Precast Concrete Offerings & Technical Specifications
           </h2>
           <p className="section-subtitle">
-            Explore our industrial-grade precast solutions manufactured in Tenkasi with vibration compaction and certified M25/M30 concrete. Customized site specifications, heavy civil engineering, and fast dispatch across Tamil Nadu.
+            Explore our industrial-grade precast solutions manufactured in Tenkasi with vibration compaction and certified M25/M30 concrete. Customized site specifications, heavy civil engineering, and fast dispatch across Tenkasi and surrounding regions.
           </p>
         </div>
 
@@ -289,7 +289,7 @@ export default function ProductsSection({ onSelectProductForEnquiry }) {
                 <div className="product-modal-quote-box">
                   <span className="modal-quote-label">Factory Direct Engineering</span>
                   <strong className="modal-quote-val">Site-Specific Quotation</strong>
-                  <span className="modal-quote-sub">Free On-Site Survey Across South Tamil Nadu</span>
+                  <span className="modal-quote-sub">Free On-Site Survey Across Tenkasi & Region</span>
                 </div>
               </div>
 
