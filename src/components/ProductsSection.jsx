@@ -165,8 +165,6 @@ export default function ProductsSection({ onSelectProductForEnquiry }) {
                   onError={(e) => {
                     if (e.target.src !== prod.fallbackImage) {
                       e.target.src = prod.fallbackImage;
-                    } else {
-                      e.target.src = '/images/compound-wall-hero.jpg';
                     }
                   }}
                 />

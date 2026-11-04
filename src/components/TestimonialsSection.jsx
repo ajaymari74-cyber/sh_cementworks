@@ -5,9 +5,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
    CELESTIAL CONSTELLATION TESTIMONIALS (MATCHING REFERENCE DESIGN)
    - Deep pure black background (#000000, matching logo black)
    - Reduced section height for a compact, elegant, high-impact viewport
-   - Significantly enlarged client profile picture sizes (center ~156px, orbits 72-84px)
+   - Significantly enlarged client profile picture sizes (center ~156px)
+   - 5 dedicated outer satellite orbital slots so NO image ever overlaps center (50%, 50%)
    - Self-contained dark glass review card with quotation marks, 5 stars, author & pagination dots inside
-   - Buttery smooth 60fps auto-slide carousel with hover pause & touch swipe
+   - Smooth auto-slide carousel with hover pause, touch swipe & arrow navigation
    -------------------------------------------------------------------------- */
 
 const CLIENTS_DATA = [
@@ -18,8 +19,7 @@ const CLIENTS_DATA = [
     role: 'Commercial Plot Developer',
     image: '/images/testimonila/client_ajay_m.jpg',
     stars: 5,
-    quote: 'Sri Harish Cement Works supplied high-grade precast compound walls for our layout in Tenkasi. BS. Kannan supervised the entire vertical alignment and the installation was completed in just 2 days. Heavy-duty quality with zero mortar mess!',
-    orbitPos: { left: '50%', top: '50%', size: 156, defaultCenter: true }
+    quote: 'Sri Harish Cement Works supplied high-grade precast compound walls for our layout in Tenkasi. BS. Kannan supervised the entire vertical alignment and the installation was completed in just 2 days. Heavy-duty quality with zero mortar mess!'
   },
   {
     id: 'kannan',
@@ -28,8 +28,7 @@ const CLIENTS_DATA = [
     role: 'Estate & Drainage Project Owner',
     image: '/images/testimonila/client_kannan.jpg',
     stars: 5,
-    quote: 'Ordered heavy-duty RCC well rings and septic tank drainage rings from their Tenkasi yard. Dense, void-free concrete with exceptional curing. BS. Kannan’s team delivered on time with perfect crane offloading.',
-    orbitPos: { left: '13%', top: '22%', size: 82 }
+    quote: 'Ordered heavy-duty RCC well rings and septic tank drainage rings from their Tenkasi yard. Dense, void-free concrete with exceptional curing. BS. Kannan’s team delivered on time with perfect crane offloading.'
   },
   {
     id: 'manoj',
@@ -38,8 +37,7 @@ const CLIENTS_DATA = [
     role: 'Agricultural Farmland Owner',
     image: '/images/testimonila/client_manoj_p.jpg',
     stars: 5,
-    quote: 'Secured our 5-acre agricultural farmland with their readymade compound wall. 100% human-crafted with zero mortar mess, perfectly straight alignment, and 40% cost savings compared to traditional brick boundary.',
-    orbitPos: { left: '87%', top: '22%', size: 80 }
+    quote: 'Secured our 5-acre agricultural farmland with their readymade compound wall. 100% human-crafted with zero mortar mess, perfectly straight alignment, and 40% cost savings compared to traditional brick boundary.'
   },
   {
     id: 'mathubalan',
@@ -48,8 +46,7 @@ const CLIENTS_DATA = [
     role: 'Civil Project Contractor',
     image: '/images/testimonila/client_mathubalan.jpg',
     stars: 5,
-    quote: 'Installed their architectural textured precast wall panels and heavy-duty cement park benches. Outstanding finish, smooth concrete contours, and extreme weather resilience against heavy rains.',
-    orbitPos: { left: '89%', top: '68%', size: 84 }
+    quote: 'Installed their architectural textured precast wall panels and heavy-duty cement park benches. Outstanding finish, smooth concrete contours, and extreme weather resilience against heavy rains.'
   },
   {
     id: 'dhamotharan',
@@ -58,8 +55,7 @@ const CLIENTS_DATA = [
     role: 'Farm Plantation Developer',
     image: '/images/testimonila/client_dhamotharan.jpg',
     stars: 5,
-    quote: 'Direct factory pricing with honest estimates and zero hidden costs. BS. Kannan personally inspected our site and his skilled human masons erected 400 running feet of boundary in a single weekend.',
-    orbitPos: { left: '11%', top: '68%', size: 76 }
+    quote: 'Direct factory pricing with honest estimates and zero hidden costs. BS. Kannan personally inspected our site and his skilled human masons erected 400 running feet of boundary in a single weekend.'
   },
   {
     id: 'simiyon',
@@ -68,16 +64,25 @@ const CLIENTS_DATA = [
     role: 'Residential Layout Secretary',
     image: '/images/testimonila/client_simiyon_b.jpg',
     stars: 5,
-    quote: 'Exceptional structural strength with M25 high-grade concrete pillars. Withstood seasonal monsoons without any tilt or crack. Sri Harish Cement Works is the top choice for permanent plot security.',
-    orbitPos: { left: '29%', top: '80%', size: 72 }
+    quote: 'Exceptional structural strength with M25 high-grade concrete pillars. Withstood seasonal monsoons without any tilt or crack. Sri Harish Cement Works is the top choice for permanent plot security.'
   }
+];
+
+// 5 Dedicated orbital satellite positions surrounding the active center spotlight.
+// Calibrated with wide margins so no satellite ever collides with center (50%, 50%) or another satellite.
+const SATELLITE_SLOTS = [
+  { left: '10%', top: '22%', size: 78, delay: '0s' },    // Top-left outer
+  { left: '25%', top: '32%', size: 82, delay: '0.8s' },  // Mid-left inner
+  { left: '12%', top: '66%', size: 76, delay: '1.6s' },  // Bottom-left outer
+  { left: '90%', top: '22%', size: 82, delay: '2.4s' },  // Top-right outer
+  { left: '91%', top: '56%', size: 80, delay: '3.2s' },  // Mid-right outer
 ];
 
 // Abstract decorative client pin icons (white rounded silhouette markers matching screenshot)
 const DECORATIVE_PINS = [
-  { left: '32%', top: '30%', size: 28 },
-  { left: '72%', top: '28%', size: 30 },
-  { left: '72%', top: '78%', size: 26 }
+  { left: '33%', top: '56%', size: 28 }, // Between lower-left & center
+  { left: '78%', top: '32%', size: 28 }, // Between center & top-right
+  { left: '74%', top: '72%', size: 26 }  // Lower right space
 ];
 
 export default function TestimonialsSection() {
@@ -86,6 +91,11 @@ export default function TestimonialsSection() {
   const timerRef = useRef(null);
 
   const activeClient = CLIENTS_DATA[currentIndex];
+
+  // The 5 other clients to populate the 5 perimeter satellite slots
+  const orbitingClients = CLIENTS_DATA
+    .map((client, originalIdx) => ({ client, originalIdx }))
+    .filter(({ originalIdx }) => originalIdx !== currentIndex);
 
   const handleNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % CLIENTS_DATA.length);
@@ -150,6 +160,7 @@ export default function TestimonialsSection() {
           {/* Central Active Avatar Spotlight (Large 156px frame with Glowing Purple Ring) */}
           <div
             className="celestial-center-spotlight"
+            key={activeClient.id}
             title={`${activeClient.name} • ${activeClient.location}`}
           >
             <div className="celestial-center-glow-aura" />
@@ -162,24 +173,22 @@ export default function TestimonialsSection() {
             </div>
           </div>
 
-          {/* Orbiting Client Avatars Distributed Across Space (Enlarged 72px-84px) */}
-          {CLIENTS_DATA.map((client, idx) => {
-            const isActive = idx === currentIndex;
-            if (isActive) return null;
-
+          {/* 5 Dedicated Orbiting Satellites (Each occupying its own collision-free slot) */}
+          {orbitingClients.map(({ client, originalIdx }, slotIdx) => {
+            const slot = SATELLITE_SLOTS[slotIdx];
             return (
               <button
                 key={client.id}
                 type="button"
                 className="celestial-orbit-avatar"
                 style={{
-                  left: client.orbitPos.left,
-                  top: client.orbitPos.top,
-                  width: `${client.orbitPos.size}px`,
-                  height: `${client.orbitPos.size}px`,
-                  animationDelay: `${(idx * 0.7).toFixed(1)}s`,
+                  left: slot.left,
+                  top: slot.top,
+                  width: `${slot.size}px`,
+                  height: `${slot.size}px`,
+                  animationDelay: slot.delay,
                 }}
-                onClick={() => setCurrentIndex(idx)}
+                onClick={() => setCurrentIndex(originalIdx)}
                 aria-label={`View review from ${client.name} in ${client.location}`}
                 title={`${client.name} (${client.location})`}
               >

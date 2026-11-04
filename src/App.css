@@ -3409,142 +3409,27 @@
   box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
-/* Floating "• LET'S TALK NOW! •" Interactive Circular Badge */
-.modern-floating-talk-badge {
-  position: absolute;
-  bottom: 20px;
-  right: 24px;
-  width: 90px;
-  height: 90px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.modern-floating-talk-badge:hover {
-  transform: scale(1.08);
-}
-
-.modern-talk-rotating-ring {
-  position: absolute;
-  inset: 0;
-  animation: modernTalkSpin 16s linear infinite;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modern-floating-talk-badge:hover .modern-talk-rotating-ring {
-  animation-duration: 9s;
-}
-
-.talk-svg-circle-text {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.talk-svg-circle-text text {
-  fill: #a78bfa;
-  font-family: var(--font-display, sans-serif);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-size: 8.4px;
-}
-
-.modern-talk-center-core {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #8b5cf6 0%, #4e3f6e 100%);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 4px 18px rgba(139, 92, 246, 0.5),
-    0 0 24px rgba(139, 92, 246, 0.3);
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.modern-floating-talk-badge:hover .modern-talk-center-core {
-  background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
-  transform: scale(1.05);
-}
-
-.modern-talk-pulse-ring {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid rgba(139, 92, 246, 0.45);
-  animation: modernPulseAura 2.5s infinite ease-out;
-  pointer-events: none;
-}
-
-@keyframes modernTalkSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes modernPulseAura {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  100% { transform: scale(1.35); opacity: 0; }
-}
-
-.modern-talk-tooltip {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  right: 0;
-  background: #0F172A;
-  color: #FFFFFF;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 8px;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(6px);
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  pointer-events: none;
-}
-
-.modern-talk-tooltip::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  right: 38px;
-  border-width: 5px;
-  border-style: solid;
-  border-color: #0F172A transparent transparent transparent;
-}
-
-.modern-floating-talk-badge:hover .modern-talk-tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
 /* Responsive Breakpoints */
 @media (max-width: 900px) {
   .celestial-constellation-stage {
-    height: 260px;
+    height: 250px;
   }
   .celestial-center-spotlight {
-    width: 136px;
-    height: 136px;
+    width: 132px;
+    height: 132px;
   }
   .celestial-center-avatar-frame {
-    width: 124px;
-    height: 124px;
+    width: 120px;
+    height: 120px;
+  }
+  .celestial-orbit-avatar {
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  .celestial-orbit-avatar:hover {
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  .celestial-decor-pin {
+    transform: translate(-50%, -50%) scale(0.75);
   }
   .celestial-review-card {
     padding: 24px 32px 18px;
@@ -3556,23 +3441,32 @@
 
 @media (max-width: 640px) {
   .celestial-testimonials-section {
-    padding: 42px 0 54px;
+    padding: 38px 0 48px;
   }
   .celestial-constellation-stage {
-    height: 220px;
+    height: 200px;
     margin-bottom: 12px;
   }
   .celestial-center-spotlight {
-    width: 110px;
-    height: 110px;
-  }
-  .celestial-center-avatar-frame {
     width: 98px;
     height: 98px;
+  }
+  .celestial-center-avatar-frame {
+    width: 88px;
+    height: 88px;
     border-width: 3.5px;
   }
+  .celestial-orbit-avatar {
+    transform: translate(-50%, -50%) scale(0.58);
+  }
+  .celestial-orbit-avatar:hover {
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+  .celestial-decor-pin {
+    display: none;
+  }
   .celestial-review-card {
-    padding: 22px 20px 16px;
+    padding: 20px 18px 16px;
     border-radius: 16px;
   }
   .celestial-quote-symbol.quote-start {
@@ -3586,8 +3480,8 @@
     font-size: 2.8rem;
   }
   .celestial-quote-text {
-    font-size: 0.9rem;
-    line-height: 1.55;
+    font-size: 0.88rem;
+    line-height: 1.5;
     margin: 4px auto 8px;
     min-height: auto;
   }
@@ -3597,28 +3491,31 @@
     margin-bottom: 6px;
   }
   .celestial-author-attribution {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     flex-wrap: wrap;
     margin-bottom: 8px;
   }
   .celestial-nav-arrow {
     display: none;
   }
-  .modern-floating-talk-badge {
-    bottom: 12px;
-    right: 12px;
-    width: 72px;
-    height: 72px;
-  }
-  .modern-talk-center-core {
-    width: 34px;
-    height: 34px;
-  }
-  .talk-svg-circle-text text {
-    font-size: 9px;
-  }
 }
 
+@media (max-width: 420px) {
+  .celestial-constellation-stage {
+    height: 180px;
+  }
+  .celestial-orbit-avatar {
+    transform: translate(-50%, -50%) scale(0.48);
+  }
+  .celestial-center-spotlight {
+    width: 88px;
+    height: 88px;
+  }
+  .celestial-center-avatar-frame {
+    width: 78px;
+    height: 78px;
+  }
+}
 
 /* --------------------------------------------------------------------------
    CORPORATE ENQUIRY & ENGINEERING CONSULTATION DESK
