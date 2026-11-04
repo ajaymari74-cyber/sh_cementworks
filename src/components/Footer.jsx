@@ -28,14 +28,13 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
               src="/images/logo/logoforbody.png"
               alt="SriHarish Cement Works"
               className="footer-logo-img"
-              style={{ height: '86px', width: 'auto', objectFit: 'contain' }}
               onError={(e) => {
                 e.target.onerror = null;
                 e.target.src = "/images/logo/Sri Harish url logo (1).png";
               }}
             />
             <p className="footer-brand-desc">
-              Pioneering high-tensile M20/M25 precast RCC compound walls and boundary solutions in Tenkasi, Tamil Nadu. Founded 5 years ago by <strong>BS. Kannan</strong> with skilled professional human artisans, constant on-site quality monitoring, and 50+ successful installations.
+              Pioneering high-tensile M20/M25 precast RCC compound walls and boundary solutions in Tenkasi, Tamil Nadu. Founded by <strong>BS. Kannan</strong> with an uncompromising standard for structural strength, rapid erection, and zero-fading endurance.
             </p>
 
             {/* Social Media Icons */}
@@ -118,21 +117,27 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
             </ul>
           </div>
 
-          {/* Col 3: Precast Offerings (Factory Manufactured Products Only) */}
+          {/* Col 3: Precast Offerings */}
           <div>
-            <h4 className="footer-heading">Manufactured Products</h4>
+            <h4 className="footer-heading">Precasting Solutions</h4>
             <ul className="footer-links-list">
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>Readymade Precast RCC Compound Wall</a>
+                <a onClick={() => handleNavClick('products')}>RCC Interlocking Walls</a>
               </li>
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>RCC Well Rings & Septic Tank Drainage Rings</a>
+                <a onClick={() => handleNavClick('products')}>Precast Notched H-Columns</a>
               </li>
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>Heavy-Duty Precast Cement Park Benches</a>
+                <a onClick={() => handleNavClick('products')}>Textured Brick Finish Walls</a>
               </li>
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('products')}>Architectural Designer & Textured Cement Panels</a>
+                <a onClick={() => handleNavClick('products')}>Industrial & Warehouse Barriers</a>
+              </li>
+              <li className="footer-link-item">
+                <a onClick={() => handleNavClick('products')}>Agro & Farm Land Fencing</a>
+              </li>
+              <li className="footer-link-item">
+                <a onClick={() => handleNavClick('products')}>Concrete Cover Blocks</a>
               </li>
             </ul>
           </div>
@@ -166,18 +171,20 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
                   <div className="footer-contact-sublabel">
                     Direct Founder Contact / Factory Desk:
                   </div>
-                  <a
-                    href="tel:8668037036"
-                    className="footer-phone-primary"
-                  >
-                    866 803 7036
-                  </a>
-                  <a
-                    href="tel:8489333976"
-                    className="footer-phone-secondary"
-                  >
-                    84893 33976
-                  </a>
+                  <div className="footer-phones-stacked">
+                    <a
+                      href="tel:8668037036"
+                      className="footer-phone-primary"
+                    >
+                      866 803 7036
+                    </a>
+                    <a
+                      href="tel:8489333976"
+                      className="footer-phone-secondary"
+                    >
+                      84893 33976
+                    </a>
+                  </div>
                 </div>
               </div>
 

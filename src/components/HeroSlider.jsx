@@ -1,30 +1,32 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+// Name-wise ordered slides: sliding-img1.png -> sliding-img2.png -> sliding-img3.png -> sliding-img4.png
+// 100% pure visual presentation with ZERO text overlays on the images
 const SLIDES_DATA = [
   {
-    id: 'cement-products',
-    image: "/images/sliding images/cement products.webp",
-    fallbackImage: "/images/sliding images/cement products.png",
-    alt: "Sri Harish Precast Concrete Products - Readymade Compound Walls, RCC Rings & Benches",
+    id: 'sliding-img1',
+    fileName: 'sliding-img1.png',
+    image: '/images/sliding images/sliding-img1.png',
+    alt: 'Sri Harish Precasting - Project Installation 1',
   },
   {
-    id: 'compound-wall',
-    image: "/images/sliding images/output-image.webp",
-    fallbackImage: "/images/sliding images/output-image.png",
-    alt: "Readymade Precast RCC Compound Wall Rapid Installation",
+    id: 'sliding-img2',
+    fileName: 'sliding-img2.png',
+    image: '/images/sliding images/sliding-img2.png',
+    alt: 'Sri Harish Precasting - Project Installation 2',
   },
   {
-    id: 'structural-strength',
-    image: "/images/sliding images/Gemini_Generated_Image_y1l9uby1l9uby1l9.webp",
-    fallbackImage: "/images/sliding images/Gemini_Generated_Image_y1l9uby1l9uby1l9.png",
-    alt: "High-Strength Weatherproof Precast Concrete Boundary Wall",
+    id: 'sliding-img3',
+    fileName: 'sliding-img3.png',
+    image: '/images/sliding images/sliding-img3.png',
+    alt: 'Sri Harish Precasting - Project Installation 3',
   },
   {
-    id: 'turnkey-logistics',
-    image: "/images/sliding images/output-image (1).webp",
-    fallbackImage: "/images/sliding images/output-image (1).png",
-    alt: "Statewide Mobile Crane Delivery & Installation in Tamil Nadu",
+    id: 'sliding-img4',
+    fileName: 'sliding-img4.png',
+    image: '/images/sliding images/sliding-img4.png',
+    alt: 'Sri Harish Precasting - Project Installation 4',
   }
 ];
 
@@ -34,6 +36,9 @@ export default function HeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
+
   const handleNext = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % SLIDES_DATA.length);
   }, []);
@@ -42,7 +47,7 @@ export default function HeroSlider() {
     setCurrentSlide((prev) => (prev === 0 ? SLIDES_DATA.length - 1 : prev - 1));
   }, []);
 
-  // Auto slide: timer advances when line reaches end (5 seconds)
+  // Auto slide: timer advances when progress reaches duration (5s) unless paused
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(handleNext, SLIDE_DURATION);
@@ -59,15 +64,36 @@ export default function HeroSlider() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handlePrev, handleNext]);
 
+  // Touch Swipe Handlers for mobile
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchMove = (e) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    const diff = touchStartX.current - touchEndX.current;
+    if (diff > 45) {
+      handleNext();
+    } else if (diff < -45) {
+      handlePrev();
+    }
+  };
+
   return (
     <section
       id="home"
       className="hero-slider-pure-section"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      aria-label="Sri Harish Precast Visual Showcase"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      aria-label="Sri Harish Precasting Visual Showcase"
     >
-      {/* 1. Pure Visual Viewport: Images 100% visible, zero text overlays */}
+      {/* Pure Visual Viewport: Images 100% visible, zero text overlays */}
       <div className="hero-pure-viewport">
         {SLIDES_DATA.map((slide, index) => {
           const isActive = index === currentSlide;
@@ -80,20 +106,19 @@ export default function HeroSlider() {
               {/* Blurred Ambient Backdrop for seamless edge blending */}
               <div
                 className="hero-pure-backdrop"
-                style={{ backgroundImage: `url("${slide.fallbackImage}")` }}
+                style={{ backgroundImage: `url("${slide.image}")` }}
                 aria-hidden="true"
               />
 
-              {/* Foreground Crisp Image: 100% fully visible without cropping */}
-              <picture className="hero-pure-picture">
-                <source srcSet={slide.image} type="image/webp" />
+              {/* Foreground Crisp Image: 100% fully visible without text obstruction */}
+              <div className="hero-pure-picture">
                 <img
-                  src={slide.fallbackImage}
+                  src={slide.image}
                   alt={slide.alt}
                   className="hero-pure-img"
                   loading={index === 0 ? "eager" : "lazy"}
                 />
-              </picture>
+              </div>
             </div>
           );
         })}

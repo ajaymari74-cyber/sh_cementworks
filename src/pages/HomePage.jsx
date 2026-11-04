@@ -6,9 +6,9 @@ import TestimonialsSection from '../components/TestimonialsSection';
 import { 
   ArrowRight, 
   Layers, 
-  Building2, 
-  MapPin, 
-  PhoneCall
+  PhoneCall,
+  Camera,
+  Maximize2
 } from 'lucide-react';
 
 export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpenAboutModal }) {
@@ -43,25 +43,12 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
     }
   ];
 
-  const RECENT_PROJECTS = [
-    {
-      title: 'Commercial Industrial Layout Compound Wall',
-      location: 'Tenkasi Industrial Belt, TN',
-      length: '4,200 Running Feet',
-      image: '/images/IMG_20240922_125137.jpg'
-    },
-    {
-      title: 'Agro Farmland High-Perimeter Wall',
-      location: 'Shencottai Agro Estate, TN',
-      length: '2,800 Running Feet',
-      image: '/images/tn_farm_compound_wall_1792641295907.jpg'
-    },
-    {
-      title: 'Highway Perimeter Security Barrier',
-      location: 'Tenkasi Bypass Corridor, TN',
-      length: '3,500 Running Feet',
-      image: '/images/tn_highway_compound_wall_1792641968836.jpg'
-    }
+  // Minimal 4-photo showcase on Home Page (Pure Images - No Place Names)
+  const HOME_MINIMAL_GALLERY = [
+    { id: 1, src: '/images/IMG_20260214_153436.jpg' },
+    { id: 2, src: '/images/IMG_20240922_125137.jpg' },
+    { id: 3, src: '/images/IMG_20230517_102927.jpg' },
+    { id: 4, src: '/images/tn_farm_compound_wall_1792641295907.jpg' },
   ];
 
   return (
@@ -74,62 +61,58 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
       />
 
       {/* 2. Leadership & About Sri Harish Precasting Preview */}
-      <OwnerSection onOpenAboutModal={onOpenAboutModal} onNavigateAbout={() => onNavigate('about')} />
+      <OwnerSection
+        onNavigateAbout={() => onNavigate('about')}
+        onOpenAboutModal={onOpenAboutModal}
+      />
 
       {/* 4. Featured Products Teaser (Hotel Menu Highlights) */}
-      <section className="section-padding home-featured-products">
+      <section className="section-padding home-products-preview-section">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">
               <Layers size={14} />
-              <span>Signature Precasting Lineup</span>
+              <span>Core Factory Specialization</span>
             </div>
             <h2 className="section-title">
-              Top Featured Precast Concrete Products
+              Certified Precast Concrete Solutions
             </h2>
             <p className="section-subtitle">
-              Engineered for residential layouts, agricultural farms, commercial zones, and civil infrastructure across Tenkasi and surrounding regions.
+              Engineered with high-compaction M25/M30 concrete, ribbed steel cages, and tested for 50+ years decadal structural stability.
             </p>
           </div>
 
           <div className="home-products-preview-grid">
             {FEATURED_PRODUCTS.map((prod) => (
-              <div key={prod.id} className="home-product-card">
-                <div className="home-product-img-wrap">
-                  <img
-                    src={prod.image}
-                    alt={prod.title}
-                    className="home-product-img"
-                    onError={(e) => {
-                      e.target.src = prod.fallbackImage;
-                    }}
-                  />
-                  <span className="home-product-badge">{prod.tag}</span>
-                  <span className="home-product-grade">{prod.grade}</span>
+              <div key={prod.id} className="home-prod-card">
+                <div className="home-prod-img-wrap">
+                  <picture>
+                    <source srcSet={prod.image} type="image/webp" />
+                    <img
+                      src={prod.fallbackImage}
+                      alt={prod.title}
+                      className="home-prod-img"
+                      loading="lazy"
+                    />
+                  </picture>
+                  <span className="home-prod-tag">{prod.tag}</span>
                 </div>
-
-                <div className="home-product-body">
-                  <div className="home-product-header">
-                    <h3 className="home-product-title">{prod.title}</h3>
-                  </div>
-                  <p className="home-product-desc">{prod.desc}</p>
-                  
-                  <div className="home-product-actions">
+                <div className="home-prod-body">
+                  <span className="home-prod-grade">{prod.grade}</span>
+                  <h3 className="home-prod-title">{prod.title}</h3>
+                  <p className="home-prod-desc">{prod.desc}</p>
+                  <div className="home-prod-actions">
                     <button
-                      className="btn btn-primary"
-                      onClick={() => {
-                        onSelectProductForEnquiry(prod.title);
-                        onNavigate('contact');
-                      }}
-                    >
-                      <span>Get Instant Quote</span>
-                      <ArrowRight size={15} />
-                    </button>
-                    <button
-                      className="btn btn-secondary"
+                      className="btn btn-outline btn-sm"
                       onClick={() => onNavigate('products')}
                     >
-                      <span>View Specifications</span>
+                      <span>Specifications</span>
+                    </button>
+                    <button
+                      className="btn btn-primary btn-sm"
+                      onClick={() => onSelectProductForEnquiry && onSelectProductForEnquiry(prod.id)}
+                    >
+                      <span>Get Free Estimate</span>
                     </button>
                   </div>
                 </div>
@@ -153,46 +136,59 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
       {/* 5. Why Choose Sri Harish Cement Works? (Bento Grid) */}
       <WhyChooseSection />
 
-      {/* 6. Recent Projects Showcase Teaser */}
-      <section className="section-padding home-projects-preview-section">
+      {/* 6. Real Site Photography Minimal Preview (Pure Images Only - No Place Names) */}
+      <section className="section-padding home-gallery-preview-section">
         <div className="container">
           <div className="section-header">
             <div className="section-tag">
-              <Building2 size={14} />
-              <span>Completed Installations</span>
+              <Camera size={14} />
+              <span>Real Site Photography</span>
             </div>
             <h2 className="section-title">
-              Proven Track Record Across Tamil Nadu
+              On-Site Precast Engineering Gallery
             </h2>
             <p className="section-subtitle">
-              Over 50+ successful installations across Tenkasi, Shenkottai, Kadayanallur, and surrounding regions.
+              Authentic on-site photographs from our executed precast compound wall installations and manufacturing casting yard.
             </p>
           </div>
 
-          <div className="home-projects-preview-grid">
-            {RECENT_PROJECTS.map((proj, idx) => (
-              <div key={idx} className="home-project-card">
-                <div className="home-project-thumb-wrap">
-                  <img src={proj.image} alt={proj.title} className="home-project-thumb" />
-                  <span className="home-project-length-badge">{proj.length}</span>
-                </div>
-                <div className="home-project-info">
-                  <div className="home-project-loc">
-                    <MapPin size={14} color="#4e3f6e" />
-                    <span>{proj.location}</span>
+          {/* Minimal 4-Photo Showcase (Pure Image Only - No Place Names) */}
+          <div className="home-minimal-gallery-grid">
+            {HOME_MINIMAL_GALLERY.map((item, idx) => (
+              <div
+                key={item.id}
+                className="home-minimal-photo-card"
+                onClick={() => onNavigate('projects')}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && onNavigate('projects')}
+                aria-label={`View photo ${idx + 1} in full projects gallery`}
+              >
+                <div className="home-minimal-photo-frame">
+                  <img
+                    src={item.src}
+                    alt="Sri Harish Precast Wall Installation"
+                    className="home-minimal-photo-img"
+                    loading="lazy"
+                  />
+                  <div className="home-minimal-hover-veil">
+                    <div className="home-minimal-expand-icon">
+                      <Maximize2 size={20} color="#FFFFFF" />
+                    </div>
                   </div>
-                  <h4 className="home-project-title">{proj.title}</h4>
                 </div>
               </div>
             ))}
           </div>
 
+          {/* View All Projects Button (Navigates to Project Page) */}
           <div className="home-section-cta-wrap">
             <button
+              type="button"
               className="btn btn-primary btn-large-cta"
               onClick={() => onNavigate('projects')}
             >
-              <span>View All 50+ Projects & Photo Gallery</span>
+              <span>View All Projects & Complete Photo Gallery</span>
               <ArrowRight size={18} />
             </button>
           </div>

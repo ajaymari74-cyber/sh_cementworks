@@ -1,26 +1,16 @@
 import React from 'react';
 import ProjectsSection from '../components/ProjectsSection';
 import { 
-  MapPin, 
   ArrowRight, 
   PhoneCall 
 } from 'lucide-react';
 
 export default function ProjectsPage({ onNavigate }) {
   const STATS = [
-    { label: 'Completed Installations', val: '50+', desc: 'Sites delivered on schedule' },
-    { label: 'Running Feet Installed', val: '150,000+', desc: 'Rigid precast compound walling' },
-    { label: 'Regional Zones Covered', val: '6+', desc: 'Across Tenkasi & surrounding sectors' },
-    { label: 'Structural Guarantee', val: '10 Yrs', desc: 'Warranty on all RCC columns & panels' }
-  ];
-
-  const SERVICE_ZONES = [
-    { name: 'Tenkasi Main Town & Bypass', sites: '20+ Sites', hub: 'Primary Manufacturing Plant & Office' },
-    { name: 'Shenkottai Foothills & Estates', sites: '10+ Sites', hub: 'Agro Farms & Plantation Boundaries' },
-    { name: 'Kadayanallur & Puliyangudi Zone', sites: '8+ Sites', hub: 'Residential Layouts & Commercial Sites' },
-    { name: 'Sankarankovil Agricultural Corridor', sites: '6+ Sites', hub: 'High-Density Farmland Fencing' },
-    { name: 'Surandai & Pavoorchatram Hub', sites: '5+ Sites', hub: 'Farm & Orchard Security Walls' },
-    { name: 'Alangulam & Ambasamudram Belt', sites: '5+ Sites', hub: 'Industrial & Highway Layout Walls' }
+    { label: 'Completed Installations', val: '50+', desc: 'Executed by professional human masons' },
+    { label: 'Running Feet Erected', val: '150,000+', desc: 'High-compaction precast walling' },
+    { label: 'Quality Compliance', val: 'IS 456', desc: 'Dense M25/M30 certified concrete' },
+    { label: 'Structural Durability', val: '50+ Yrs', desc: 'Permanent boundary protection' }
   ];
 
   return (
@@ -34,10 +24,10 @@ export default function ProjectsPage({ onNavigate }) {
             <span className="crumb-current">Site Photo Gallery</span>
           </div>
           <h1 className="page-hero-title">
-            Landmark Installations & On-Site Engineering Gallery
+            On-Site Precast Concrete Engineering Gallery
           </h1>
           <p className="page-hero-subtitle">
-            Authentic photo gallery documenting our executed precast concrete compound walls, factory casting beds, and heavy civil boundary installations across Tamil Nadu.
+            Authentic photo gallery documenting our executed precast concrete compound walls, manufacturing casting yard, and heavy civil boundary installations.
           </p>
         </div>
       </section>
@@ -57,51 +47,21 @@ export default function ProjectsPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 3. Full Projects Gallery & Masonry Grid Component */}
-      <ProjectsSection />
+      {/* 3. Full Projects Gallery: Album Style One-by-One Scrolling & View All (Pure Images Only) */}
+      <ProjectsSection onNavigate={onNavigate} />
 
-      {/* 4. Service Zones Coverage & Logistics Network */}
-      <section className="section-padding districts-coverage-section">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-tag">
-              <MapPin size={14} />
-              <span>Regional Coverage</span>
-            </div>
-            <h2 className="section-title">
-              Serving Tenkasi & Surrounding Regional Zones
-            </h2>
-            <p className="section-subtitle">
-              With our in-house transport crane trucks and specialized installation masons, we deliver and erect precast compound walls across Tenkasi and surrounding regions.
-            </p>
-          </div>
-
-          <div className="districts-grid">
-            {SERVICE_ZONES.map((d, idx) => (
-              <div key={idx} className="district-card">
-                <div className="district-card-header">
-                  <MapPin size={18} color="#4e3f6e" />
-                  <h4>{d.name}</h4>
-                </div>
-                <span className="district-sites-count">{d.sites}</span>
-                <p className="district-hub-note">{d.hub}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Free On-Site Land Survey Banner */}
+      {/* 4. Free On-Site Land Survey Consultation Banner */}
       <section className="projects-bottom-cta">
         <div className="container">
           <div className="projects-cta-card">
             <div className="projects-cta-content">
               <h3>Planning a Compound Wall for Your Site?</h3>
               <p>
-                Invite our chief site engineer for a comprehensive ground survey. We measure perimeter distances, analyze soil bearing capacity, and provide a fixed turnkey quotation with zero hidden charges.
+                Invite our technical team for a comprehensive ground survey. We measure perimeter distances, analyze ground leveling, and provide an exact direct-factory quotation with zero hidden charges.
               </p>
               <div className="projects-cta-buttons">
                 <button
+                  type="button"
                   className="btn btn-primary"
                   onClick={() => onNavigate('contact')}
                 >

@@ -1,497 +1,291 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { 
-  Star, 
-  Quote, 
-  ChevronLeft, 
-  ChevronRight, 
-  BadgeCheck, 
-  MapPin, 
-  Sparkles, 
-  PhoneCall, 
-  Building2, 
-  ShieldCheck, 
-  TrendingUp, 
-  CheckCircle2,
-  Clock
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const TESTIMONIALS_DATA = [
+/* --------------------------------------------------------------------------
+   CELESTIAL CONSTELLATION TESTIMONIALS (MATCHING REFERENCE DESIGN)
+   - Deep pure black background (#000000, matching logo black)
+   - Reduced section height for a compact, elegant, high-impact viewport
+   - Significantly enlarged client profile picture sizes (center ~156px, orbits 72-84px)
+   - Self-contained dark glass review card with quotation marks, 5 stars, author & pagination dots inside
+   - Buttery smooth 60fps auto-slide carousel with hover pause & touch swipe
+   -------------------------------------------------------------------------- */
+
+const CLIENTS_DATA = [
   {
-    id: 'ramanathan',
-    name: 'S. Ramanathan',
-    role: 'Managing Director',
-    organization: 'Vasanth Logistics Hub',
-    location: 'Tirunelveli Bypass, TN',
-    category: 'Industrial',
-    categoryLabel: 'Industrial & Commercial',
-    metric: '16,500 Running Feet Delivered',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=240&auto=format&fit=crop&q=80',
-    initials: 'SR',
-    quote: 'We needed a secure 16,500 running feet boundary wall for our logistics park. BS. Kannan and his team handled everything seamlessly from column pit excavation to groove fitting. Laser straight alignment and 35% savings compared to conventional brick masonry.',
+    id: 'ajay',
+    name: 'Ajay M',
+    location: 'Tenkasi',
+    role: 'Commercial Plot Developer',
+    image: '/images/testimonila/client_ajay_m.jpg',
     stars: 5,
-    tag: 'Commercial Logistics Hub'
+    quote: 'Sri Harish Cement Works supplied high-grade precast compound walls for our layout in Tenkasi. BS. Kannan supervised the entire vertical alignment and the installation was completed in just 2 days. Heavy-duty quality with zero mortar mess!',
+    orbitPos: { left: '50%', top: '50%', size: 156, defaultCenter: true }
   },
   {
-    id: 'shebin',
-    name: 'Shebin Joe',
-    role: 'Project Director',
-    organization: 'High-Tech Agro Estates',
-    location: 'Shenkottai Foothills, TN',
-    category: 'Agro',
-    categoryLabel: 'Agro & Farmland',
-    metric: '40 Acres Farm Perimeter Secured',
-    avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=240&auto=format&fit=crop&q=80',
-    initials: 'SJ',
-    quote: 'We are very happy with the work done by Sri Harish Cement Works. They were quick, creative, and always committed to structural strength and excellence. Protected our high-value plantation from trespassers with zero delays.',
+    id: 'kannan',
+    name: 'Kannan',
+    location: 'Kerala',
+    role: 'Estate & Drainage Project Owner',
+    image: '/images/testimonila/client_kannan.jpg',
     stars: 5,
-    tag: 'Agro Estate Perimeter'
+    quote: 'Ordered heavy-duty RCC well rings and septic tank drainage rings from their Tenkasi yard. Dense, void-free concrete with exceptional curing. BS. Kannan’s team delivered on time with perfect crane offloading.',
+    orbitPos: { left: '13%', top: '22%', size: 82 }
   },
   {
-    id: 'vetrivel',
-    name: 'Er. R. Vetrivel',
-    role: 'Chief Civil Engineer',
-    organization: 'Greenfield Industrial Park',
-    location: 'Tuticorin Port Link, TN',
-    category: 'Industrial',
-    categoryLabel: 'Industrial & Commercial',
-    metric: '800+ Panels Relocated with Zero Loss',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=240&auto=format&fit=crop&q=80',
-    initials: 'RV',
-    quote: 'What impressed our engineering management most was the relocatable advantage. When we expanded our yard, Sri Harish dismantled over 800 precast panels and reinstalled them in the new boundary with zero loss. Outstanding integrity.',
+    id: 'manoj',
+    name: 'Manoj P',
+    location: 'Keelakalangal, Tenkasi',
+    role: 'Agricultural Farmland Owner',
+    image: '/images/testimonila/client_manoj_p.jpg',
     stars: 5,
-    tag: 'Industrial Expansion'
+    quote: 'Secured our 5-acre agricultural farmland with their readymade compound wall. 100% human-crafted with zero mortar mess, perfectly straight alignment, and 40% cost savings compared to traditional brick boundary.',
+    orbitPos: { left: '87%', top: '22%', size: 80 }
   },
   {
-    id: 'pandian',
-    name: 'T. Sundara Pandian',
-    role: 'Estate Promoter',
-    organization: 'Pandian Agro Farms (40 Acres)',
-    location: 'Courtallam Hill Slopes, TN',
-    category: 'Agro',
-    categoryLabel: 'Agro & Farmland',
-    metric: '100% Wild Cattle & Intrusion Proof',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=240&auto=format&fit=crop&q=80',
-    initials: 'TP',
-    quote: 'Protecting 40 acres of coconut orchards from wild cattle and trespassers was our prime concern. The interlocking precast compound wall installed by Sri Harish is impenetrable, termite-free, and erected in record time without disturbing existing trees.',
+    id: 'mathubalan',
+    name: 'Mathubalan',
+    location: 'Manur, Tirunelveli',
+    role: 'Civil Project Contractor',
+    image: '/images/testimonila/client_mathubalan.jpg',
     stars: 5,
-    tag: 'Farmland Protection'
+    quote: 'Installed their architectural textured precast wall panels and heavy-duty cement park benches. Outstanding finish, smooth concrete contours, and extreme weather resilience against heavy rains.',
+    orbitPos: { left: '89%', top: '68%', size: 84 }
   },
   {
-    id: 'arumugam',
-    name: 'M. Arumugam Pillai',
-    role: 'Chairman & Developer',
-    organization: 'Sri Vignesh Gated Layouts',
-    location: 'Tenkasi Main City, TN',
-    category: 'Residential',
-    categoryLabel: 'Residential & Gated',
-    metric: 'Textured Architectural Brick Finish',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=240&auto=format&fit=crop&q=80',
-    initials: 'MA',
-    quote: 'We opted for the textured brick finish panels for our gated residential layout. Our plot buyers are constantly complimenting the modern, clean look. No need for annual whitewashing or plastering repairs. Elevated the entire project value.',
+    id: 'dhamotharan',
+    name: 'S. Dhamotharan',
+    location: 'Sankarankovil',
+    role: 'Farm Plantation Developer',
+    image: '/images/testimonila/client_dhamotharan.jpg',
     stars: 5,
-    tag: 'Gated Villa Layout'
+    quote: 'Direct factory pricing with honest estimates and zero hidden costs. BS. Kannan personally inspected our site and his skilled human masons erected 400 running feet of boundary in a single weekend.',
+    orbitPos: { left: '11%', top: '68%', size: 76 }
   },
   {
-    id: 'sundaram',
-    name: 'K. Meenakshi Sundaram',
-    role: 'Senior Infrastructure Consultant',
-    organization: 'Southern Highways Consortium',
-    location: 'Tenkasi - Ambai Corridor, TN',
-    category: 'Infrastructure',
-    categoryLabel: 'Highways & Infrastructure',
-    metric: 'Zero Monsoon Moisture Seepage',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&auto=format&fit=crop&q=80',
-    initials: 'KM',
-    quote: 'The low-porosity finish on Sri Harish precast panels has proven exceptional. Even after two heavy continuous monsoon seasons, there is zero moisture seepage or paint cracking. Superior M25 grade resilience and high compaction.',
+    id: 'simiyon',
+    name: 'Simiyon B',
+    location: 'Reddiarpatti, Tirunelveli',
+    role: 'Residential Layout Secretary',
+    image: '/images/testimonila/client_simiyon_b.jpg',
     stars: 5,
-    tag: 'Highway Corridor'
-  },
-  {
-    id: 'rajeshwari',
-    name: 'Er. A. Rajeshwari',
-    role: 'Chief Structural Engineer',
-    organization: 'Apex Civil Designs',
-    location: 'Madurai Highway Project, TN',
-    category: 'Infrastructure',
-    categoryLabel: 'Highways & Infrastructure',
-    metric: 'M30 Benchmark Compaction Test',
-    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=240&auto=format&fit=crop&q=80',
-    initials: 'AR',
-    quote: 'As structural consultants, we rigorously tested the core strength of Sri Harish prestressed concrete slabs and columns. The high-frequency compaction delivers benchmark M30 performance with zero micro-cracks under load.',
-    stars: 5,
-    tag: 'Civil Structural Audit'
+    quote: 'Exceptional structural strength with M25 high-grade concrete pillars. Withstood seasonal monsoons without any tilt or crack. Sri Harish Cement Works is the top choice for permanent plot security.',
+    orbitPos: { left: '29%', top: '80%', size: 72 }
   }
 ];
 
-const CATEGORIES = [
-  { id: 'all', label: 'All Reviews' },
-  { id: 'Industrial', label: 'Industrial & Commercial' },
-  { id: 'Agro', label: 'Agro & Farmland' },
-  { id: 'Residential', label: 'Residential & Gated' },
-  { id: 'Infrastructure', label: 'Highways & Infrastructure' }
+// Abstract decorative client pin icons (white rounded silhouette markers matching screenshot)
+const DECORATIVE_PINS = [
+  { left: '32%', top: '30%', size: 28 },
+  { left: '72%', top: '28%', size: 30 },
+  { left: '72%', top: '78%', size: 26 }
 ];
 
-const TRUST_METRICS = [
-  {
-    icon: Star,
-    val: '4.9 / 5.0 Rating',
-    label: '180+ Verified Client Reviews',
-    color: '#F59E0B'
-  },
-  {
-    icon: Building2,
-    val: '50+ Projects',
-    label: 'Delivered in Tenkasi & Region',
-    color: '#4e3f6e'
-  },
-  {
-    icon: ShieldCheck,
-    val: 'M25 & M30 Grade',
-    label: 'High Compaction Concrete',
-    color: '#059669'
-  },
-  {
-    icon: TrendingUp,
-    val: '40% Cost Savings',
-    label: 'Zero Plastering & 4X Faster',
-    color: '#8384BD'
-  }
-];
-
-export default function TestimonialsSection({ onNavigate }) {
-  const [activeCategory, setActiveCategory] = useState('all');
+export default function TestimonialsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [itemsPerPage, setItemsPerPage] = useState(3);
   const [isPaused, setIsPaused] = useState(false);
-  const [imgErrors, setImgErrors] = useState({});
+  const timerRef = useRef(null);
 
-  const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
-
-  // Responsive Items Per Page
-  useEffect(() => {
-    const handleResize = () => {
-      const w = window.innerWidth;
-      if (w > 1024) {
-        setItemsPerPage(3);
-      } else if (w > 640) {
-        setItemsPerPage(2);
-      } else {
-        setItemsPerPage(1);
-      }
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Filtered List
-  const filteredList = activeCategory === 'all' 
-    ? TESTIMONIALS_DATA 
-    : TESTIMONIALS_DATA.filter(item => item.category === activeCategory);
-
-  const maxIndex = Math.max(0, filteredList.length - itemsPerPage);
-
-  // Reset index when category changes
-  const handleSelectCategory = (catId) => {
-    setActiveCategory(catId);
-    setCurrentIndex(0);
-  };
-
-  const handlePrev = useCallback(() => {
-    setCurrentIndex(prev => (prev > 0 ? prev - 1 : maxIndex));
-  }, [maxIndex]);
+  const activeClient = CLIENTS_DATA[currentIndex];
 
   const handleNext = useCallback(() => {
-    setCurrentIndex(prev => (prev < maxIndex ? prev + 1 : 0));
-  }, [maxIndex]);
+    setCurrentIndex((prev) => (prev + 1) % CLIENTS_DATA.length);
+  }, []);
 
-  // Autoplay rotation every 5.5s unless hovered
+  const handlePrev = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + CLIENTS_DATA.length) % CLIENTS_DATA.length);
+  }, []);
+
+  // Auto-advance carousel every 5 seconds unless paused
   useEffect(() => {
-    if (isPaused || maxIndex <= 0) return;
-    const timer = setInterval(handleNext, 5500);
-    return () => clearInterval(timer);
-  }, [isPaused, handleNext, maxIndex]);
+    if (isPaused) return;
+    timerRef.current = setInterval(handleNext, 5000);
+    return () => clearInterval(timerRef.current);
+  }, [handleNext, isPaused]);
 
-  // Touch handlers for mobile swipe
+  // Touch Swipe for mobile viewports
+  const touchStartX = useRef(null);
+
   const handleTouchStart = (e) => {
-    touchStartX.current = e.targetTouches[0].clientX;
+    touchStartX.current = e.touches[0].clientX;
   };
 
-  const handleTouchMove = (e) => {
-    touchEndX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    if (touchStartX.current - touchEndX.current > 50) {
-      handleNext();
-    }
-    if (touchStartX.current - touchEndX.current < -50) {
-      handlePrev();
-    }
-  };
-
-  const handleImageError = (id) => {
-    setImgErrors(prev => ({ ...prev, [id]: true }));
-  };
-
-  const handleTalkClick = (e) => {
-    e.preventDefault();
-    if (onNavigate) {
-      onNavigate('contact');
-    } else {
-      const el = document.getElementById('contact');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.location.href = '#contact';
-      }
-    }
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (diff > 45) handleNext();
+    else if (diff < -45) handlePrev();
+    touchStartX.current = null;
   };
 
   return (
-    <section 
-      id="testimonials" 
-      className="modern-testimonials-section"
+    <section
+      className="celestial-testimonials-section"
+      aria-label="Client Testimonials and Reviews"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      aria-label="Client Testimonials and Reviews"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
-      {/* Subtle Engineering Dot Grid Pattern */}
-      <div className="testimonials-grid-pattern" aria-hidden="true" />
-      <div className="testimonials-ambient-glow" aria-hidden="true" />
+      {/* 1. Deep Pure Black Canvas / Galactic Starfield Backdrop */}
+      <div className="celestial-starfield-backdrop" aria-hidden="true">
+        <div className="celestial-stars-layer-1" />
+        <div className="celestial-stars-layer-2" />
+        <div className="celestial-stars-layer-3" />
+        <div className="celestial-radial-nebula" />
+      </div>
 
-      <div className="container testimonials-modern-container">
-        {/* Section Header */}
-        <div className="testimonials-header-block">
-          <div className="testimonials-pill-tag">
-            <Sparkles size={14} />
-            <span>Real Verified Client Experiences</span>
-          </div>
-
-          <h2 className="testimonials-main-title">
-            Trusted by 50+ Property Owners,{' '}
-            <span className="testimonials-title-accent">Developers & Engineers</span>
+      <div className="container celestial-container">
+        {/* 2. Compact Section Header matching Screenshot */}
+        <div className="celestial-header-block">
+          <h2 className="celestial-main-title">
+            What Our <span className="celestial-gradient-word">Clients</span> Say
           </h2>
-
-          <p className="testimonials-subtitle">
-            From 40-acre agricultural farms to commercial layout boundaries across Tenkasi and surrounding regions — 
-            discover why property owners choose Sri Harish Precast concrete solutions.
+          <p className="celestial-subtitle">
+            Our Clients send us a bunch of smiles with our services and we love them
           </p>
+        </div>
 
-          {/* Trust KPI Strip */}
-          <div className="testimonials-kpi-bar" aria-label="Key Performance Indicators">
-            {TRUST_METRICS.map((kpi, idx) => {
-              const IconComp = kpi.icon;
-              return (
-                <div key={idx} className="testimonials-kpi-item">
-                  <div className="testimonials-kpi-icon-wrap" style={{ color: kpi.color, background: `${kpi.color}14` }}>
-                    <IconComp size={18} />
-                  </div>
-                  <div className="testimonials-kpi-text">
-                    <span className="testimonials-kpi-val">{kpi.val}</span>
-                    <span className="testimonials-kpi-label">{kpi.label}</span>
-                  </div>
-                </div>
-              );
-            })}
+        {/* 3. Floating Constellation Stage with Larger Profile Pictures */}
+        <div className="celestial-constellation-stage">
+          {/* Central Active Avatar Spotlight (Large 156px frame with Glowing Purple Ring) */}
+          <div
+            className="celestial-center-spotlight"
+            title={`${activeClient.name} • ${activeClient.location}`}
+          >
+            <div className="celestial-center-glow-aura" />
+            <div className="celestial-center-avatar-frame">
+              <img
+                src={activeClient.image}
+                alt={activeClient.name}
+                className="celestial-center-avatar-img"
+              />
+            </div>
           </div>
 
-          {/* Category Filter Tabs */}
-          <div className="testimonials-filter-tabs" role="tablist" aria-label="Filter reviews by project type">
-            {CATEGORIES.map((cat) => {
-              const count = cat.id === 'all' 
-                ? TESTIMONIALS_DATA.length 
-                : TESTIMONIALS_DATA.filter(t => t.category === cat.id).length;
-              const isActive = activeCategory === cat.id;
+          {/* Orbiting Client Avatars Distributed Across Space (Enlarged 72px-84px) */}
+          {CLIENTS_DATA.map((client, idx) => {
+            const isActive = idx === currentIndex;
+            if (isActive) return null;
 
-              return (
+            return (
+              <button
+                key={client.id}
+                type="button"
+                className="celestial-orbit-avatar"
+                style={{
+                  left: client.orbitPos.left,
+                  top: client.orbitPos.top,
+                  width: `${client.orbitPos.size}px`,
+                  height: `${client.orbitPos.size}px`,
+                  animationDelay: `${(idx * 0.7).toFixed(1)}s`,
+                }}
+                onClick={() => setCurrentIndex(idx)}
+                aria-label={`View review from ${client.name} in ${client.location}`}
+                title={`${client.name} (${client.location})`}
+              >
+                <img
+                  src={client.image}
+                  alt={client.name}
+                  className="celestial-orbit-img"
+                />
+                <span className="celestial-avatar-tooltip">
+                  <strong>{client.name}</strong>
+                  <span>{client.location}</span>
+                </span>
+              </button>
+            );
+          })}
+
+          {/* Abstract Decorative White User Silhouette Pins from Screenshot */}
+          {DECORATIVE_PINS.map((pin, i) => (
+            <div
+              key={i}
+              className="celestial-decor-pin"
+              style={{
+                left: pin.left,
+                top: pin.top,
+                width: `${pin.size}px`,
+                height: `${pin.size}px`,
+                animationDelay: `${i * 1.2}s`,
+              }}
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="8" r="4.2" />
+                <path d="M12 14c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z" />
+              </svg>
+            </div>
+          ))}
+        </div>
+
+        {/* 4. Compact Testimonial Speech Card Box matching Screenshot */}
+        <div className="celestial-review-card-wrapper">
+          <div className="celestial-review-card">
+            {/* Top Left Quotation Mark */}
+            <span className="celestial-quote-symbol quote-start" aria-hidden="true">
+              “
+            </span>
+
+            {/* Review Quote Body */}
+            <p className="celestial-quote-text">
+              {activeClient.quote}
+            </p>
+
+            {/* 5 Gold Star Rating */}
+            <div className="celestial-stars-rating" aria-label="5 out of 5 stars">
+              {'★'.repeat(activeClient.stars)}
+            </div>
+
+            {/* Author Attribution with Location */}
+            <div className="celestial-author-attribution">
+              <span className="author-dash">-</span>
+              <strong className="author-name">{activeClient.name}</strong>
+              <span className="author-location"> • {activeClient.location}</span>
+            </div>
+
+            {/* Carousel Pagination Dots inside Card matching Screenshot */}
+            <div className="celestial-pagination-dots" role="tablist" aria-label="Client reviews pagination">
+              {CLIENTS_DATA.map((client, dotIdx) => (
                 <button
-                  key={cat.id}
+                  key={client.id}
                   type="button"
                   role="tab"
-                  aria-selected={isActive}
-                  className={`testimonials-tab-btn ${isActive ? 'active' : ''}`}
-                  onClick={() => handleSelectCategory(cat.id)}
-                >
-                  <span>{cat.label}</span>
-                  <span className="testimonials-tab-count">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  aria-selected={currentIndex === dotIdx}
+                  aria-label={`Show testimonial from ${client.name}`}
+                  className={`celestial-dot-btn ${currentIndex === dotIdx ? 'active' : ''}`}
+                  onClick={() => setCurrentIndex(dotIdx)}
+                />
+              ))}
+            </div>
 
-        {/* Carousel Viewport & Cards Track */}
-        <div 
-          className="testimonials-carousel-viewport"
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-        >
-          <div 
-            className="testimonials-cards-track"
-            style={{
-              transform: `translateX(calc(-${currentIndex} * (100% + 24px) / ${itemsPerPage}))`
-            }}
-          >
-            {filteredList.map((item) => {
-              const hasErr = imgErrors[item.id];
+            {/* Bottom Right Quotation Mark */}
+            <span className="celestial-quote-symbol quote-end" aria-hidden="true">
+              ”
+            </span>
 
-              return (
-                <div 
-                  key={item.id} 
-                  className="testimonial-card-item"
-                  style={{
-                    flex: `0 0 calc((100% - ${(itemsPerPage - 1) * 24}px) / ${itemsPerPage})`
-                  }}
-                >
-                  <div className="testimonial-card-inner">
-                    {/* Top Row: Stars & Verified Badge */}
-                    <div className="testimonial-card-top-row">
-                      <div className="testimonial-stars-wrap">
-                        {[...Array(item.stars)].map((_, i) => (
-                          <Star key={i} size={15} fill="#F59E0B" color="#F59E0B" />
-                        ))}
-                        <span className="testimonial-rating-num">5.0</span>
-                      </div>
-
-                      <div className="testimonial-verified-badge">
-                        <BadgeCheck size={14} />
-                        <span>Verified Project</span>
-                      </div>
-                    </div>
-
-                    {/* Metric Highlight Banner */}
-                    <div className="testimonial-metric-banner">
-                      <CheckCircle2 size={13} />
-                      <span>{item.metric}</span>
-                    </div>
-
-                    {/* Testimonial Quote */}
-                    <div className="testimonial-quote-wrap">
-                      <Quote size={22} className="testimonial-quote-icon" />
-                      <p className="testimonial-quote-body">
-                        "{item.quote}"
-                      </p>
-                    </div>
-
-                    {/* Client Footer */}
-                    <div className="testimonial-author-row">
-                      {!hasErr ? (
-                        <img 
-                          src={item.avatar} 
-                          alt={item.name} 
-                          className="testimonial-author-avatar"
-                          onError={() => handleImageError(item.id)}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="testimonial-avatar-fallback">
-                          <span>{item.initials}</span>
-                        </div>
-                      )}
-
-                      <div className="testimonial-author-meta">
-                        <div className="testimonial-author-name">{item.name}</div>
-                        <div className="testimonial-author-role">
-                          {item.role} • {item.organization}
-                        </div>
-                        <div className="testimonial-author-loc">
-                          <MapPin size={12} />
-                          <span>{item.location}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Carousel Bottom Controls Bar */}
-        <div className="testimonials-controls-row">
-          <div className="testimonials-nav-arrows">
+            {/* Carousel Side Navigation Arrow Buttons */}
             <button
               type="button"
-              className="testimonials-arrow-btn"
+              className="celestial-nav-arrow arrow-left"
               onClick={handlePrev}
-              aria-label="Previous testimonial"
-              title="Previous testimonial"
+              aria-label="Previous client review"
+              title="Previous Review"
             >
               <ChevronLeft size={20} />
             </button>
+
             <button
               type="button"
-              className="testimonials-arrow-btn"
+              className="celestial-nav-arrow arrow-right"
               onClick={handleNext}
-              aria-label="Next testimonial"
-              title="Next testimonial"
+              aria-label="Next client review"
+              title="Next Review"
             >
               <ChevronRight size={20} />
             </button>
-
-            <span className="testimonials-counter-text">
-              Showing {String(currentIndex + 1).padStart(2, '0')} of {String(filteredList.length).padStart(2, '0')}
-            </span>
-          </div>
-
-          {/* Dots Indicator */}
-          <div className="testimonials-dots-track" role="tablist" aria-label="Testimonial slides pagination">
-            {Array.from({ length: maxIndex + 1 }).map((_, dotIdx) => (
-              <button
-                key={dotIdx}
-                type="button"
-                role="tab"
-                aria-selected={currentIndex === dotIdx}
-                aria-label={`Go to slide group ${dotIdx + 1}`}
-                className={`testimonials-carousel-dot ${currentIndex === dotIdx ? 'active' : ''}`}
-                onClick={() => setCurrentIndex(dotIdx)}
-              />
-            ))}
-          </div>
-
-          <div className="testimonials-pause-status">
-            <Clock size={13} />
-            <span>{isPaused ? 'Auto-slide paused' : 'Auto-sliding active'}</span>
           </div>
         </div>
       </div>
-
-      {/* Decorative Rotating "LET'S TALK NOW!" Floating Interactive Badge */}
-      <button
-        type="button"
-        className="modern-floating-talk-badge"
-        onClick={handleTalkClick}
-        aria-label="Let's talk now - Request a free site survey & quote"
-        title="Let's talk now - Direct Technical Enquiry"
-      >
-        <div className="modern-talk-rotating-ring">
-          <svg viewBox="0 0 120 120" className="talk-svg-circle-text">
-            <path
-              id="talkCirclePathModern"
-              d="M 60, 60 m -45, 0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0"
-              fill="none"
-            />
-            <text fill="#4e3f6e" fontWeight="800" fontSize="8.6">
-              <textPath href="#talkCirclePathModern" xlinkHref="#talkCirclePathModern" startOffset="0%" textLength="280" lengthAdjust="spacing">
-                • LET'S TALK NOW! • LET'S TALK NOW! 
-              </textPath>
-            </text>
-          </svg>
-        </div>
-
-        <div className="modern-talk-center-core">
-          <div className="modern-talk-pulse-ring" />
-          <PhoneCall size={19} />
-        </div>
-
-        <div className="modern-talk-tooltip">
-          <span>Ready to secure your land? Let's Talk!</span>
-        </div>
-      </button>
     </section>
   );
 }

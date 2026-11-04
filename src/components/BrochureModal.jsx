@@ -1,165 +1,388 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
+  FileText, 
+  Download, 
+  User, 
+  Phone, 
+  Mail, 
+  MapPin, 
+  Layers, 
+  CheckCircle2, 
   Printer, 
-  FileText,
-  CheckCircle2,
-  X
+  MessageSquare, 
+  X,
+  ArrowRight,
+  ShieldCheck
 } from 'lucide-react';
 
 export default function BrochureModal({ isOpen, onClose }) {
+  // Step: 'form' | 'success'
+  const [step, setStep] = useState('form');
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    product: 'Readymade Precast RCC Compound Wall',
+    location: '',
+    boundaryLength: '500 - 1,500 Running Feet',
+  });
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showTechnicalSpecs, setShowTechnicalSpecs] = useState(false);
+
   if (!isOpen) return null;
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    if (!formData.name.trim()) {
+      newErrors.name = 'Please enter your full name';
+    }
+    const cleanPhone = formData.phone.replace(/[\s-]/g, '');
+    if (!cleanPhone) {
+      newErrors.phone = 'Please enter your phone number';
+    } else if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      newErrors.phone = 'Please enter a valid 10-digit Indian mobile number';
+    }
+    if (formData.email.trim() && !/\S+@\S+\.\S+/.test(formData.email.trim())) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    setIsSubmitting(true);
+
+    // Save lead to localStorage for persistence
+    try {
+      const existingLeads = JSON.parse(localStorage.getItem('sh_brochure_leads') || '[]');
+      existingLeads.push({
+        ...formData,
+        date: new Date().toISOString(),
+      });
+      localStorage.setItem('sh_brochure_leads', JSON.stringify(existingLeads));
+    } catch {
+      // Storage fallback
+    }
+
+    // Simulate snappy submission and switch to success state
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setStep('success');
+
+      // Auto-trigger window print / PDF save after a short pause if desired
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch {
+          // Fallback
+        }
+      }, 600);
+    }, 600);
+  };
 
   const handlePrint = () => {
     window.print();
   };
 
+  const handleWhatsAppChat = () => {
+    const msg = encodeURIComponent(
+      `Hello BS. Kannan, I am ${formData.name || 'interested client'}. I just downloaded the brochure for ${formData.product} (Location: ${formData.location || 'Tamil Nadu'}). Please share quotation and installation details.`
+    );
+    window.open(`https://wa.me/918668037036?text=${msg}`, '_blank');
+  };
+
+  const handleResetAndClose = () => {
+    setStep('form');
+    setShowTechnicalSpecs(false);
+    onClose();
+  };
+
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="modal-backdrop" onClick={handleResetAndClose}>
       <div 
-        className="modal-content-card" 
+        className="modal-content-card brochure-modal-card" 
         onClick={(e) => e.stopPropagation()} 
-        style={{ maxWidth: '840px', padding: '36px', background: '#FFFFFF', color: 'var(--c-text-primary)' }}
       >
-        <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
+        {/* Close Button */}
+        <button 
+          className="modal-close-btn" 
+          onClick={handleResetAndClose} 
+          aria-label="Close modal"
+        >
           <X size={20} />
         </button>
 
-        {/* Brochure Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', borderBottom: '2px solid var(--c-border)', paddingBottom: '18px', marginBottom: '22px' }}>
-          <div>
-            <div className="section-tag" style={{ marginBottom: '8px' }}>
+        {/* Modal Header */}
+        <div className="brochure-modal-header">
+          <div className="brochure-badge-row">
+            <span className="brochure-kicker-pill">
               <FileText size={14} />
-              <span>Official 2026 Product Brochure</span>
-            </div>
-            <h2 style={{ fontSize: '1.8rem', color: 'var(--c-navy)', margin: 0 }}>
-              SriHarish Cement Works
-            </h2>
-            <p style={{ color: 'var(--c-blue)', fontSize: '0.92rem', marginTop: '4px', fontWeight: 600 }}>
-              High-Strength Precast RCC Compound Walls & Solutions • Founder: BS. Kannan
-            </p>
+              <span>Official 2026 Product Brochure & Price Guide</span>
+            </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <img
-              src="/images/logo/logoforbody.png"
-              alt="SriHarish Logo"
-              style={{ height: '46px', width: 'auto', objectFit: 'contain' }}
-            />
-            <button
-              className="btn btn-primary"
-              onClick={handlePrint}
-              style={{ padding: '9px 18px', fontSize: '0.86rem' }}
-            >
-              <Printer size={16} />
-              <span>Print / Save as PDF</span>
-            </button>
-          </div>
+          <h2 className="brochure-modal-title">
+            {step === 'form' 
+              ? 'Download Sri Harish Precast Catalog' 
+              : 'Brochure Ready for Download!'}
+          </h2>
+          <p className="brochure-modal-subtitle">
+            {step === 'form'
+              ? 'Please provide your details below to instantly download technical specifications and factory-direct pricing.'
+              : `Thank you, ${formData.name}! Your official technical catalog and pricing guide is ready.`}
+          </p>
         </div>
 
-        {/* Brochure Core Content */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
-          {/* Executive Overview */}
-          <div style={{ background: '#F8FAFC', padding: '18px 22px', borderRadius: '14px', border: '1.5px solid var(--c-border)' }}>
-            <h4 style={{ fontSize: '0.98rem', color: 'var(--c-navy)', marginBottom: '8px', fontWeight: 700 }}>
-              Executive Product Portfolio Summary
-            </h4>
-            <p style={{ color: 'var(--c-text-secondary)', fontSize: '0.9rem', lineHeight: 1.65 }}>
-              SriHarish Cement Works manufactures certified M20 and M25 precast RCC compound walls using precision steel vibrator molds and high-tensile carbon steel reinforcement bars. Our modular boundary systems provide permanent boundary protection for factories, warehouses, agricultural acreages, gated residential townships, and highway infrastructure with 40% time and cost savings.
-            </p>
-          </div>
+        {/* STEP 1: CLIENT DETAILS LEAD FORM */}
+        {step === 'form' && (
+          <form className="brochure-lead-form" onSubmit={handleSubmit} noValidate>
+            <div className="brochure-form-grid">
+              {/* Full Name */}
+              <div className="brochure-form-group">
+                <label className="brochure-form-label" htmlFor="brochure-name">
+                  <User size={15} />
+                  <span>Full Name *</span>
+                </label>
+                <input
+                  type="text"
+                  id="brochure-name"
+                  name="name"
+                  className={`brochure-form-input ${errors.name ? 'has-error' : ''}`}
+                  placeholder="e.g. BS. Kannan / Rajesh Kumar"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
+                {errors.name && <span className="brochure-field-error">{errors.name}</span>}
+              </div>
 
-          {/* Technical Specifications Table */}
-          <div>
-            <h4 style={{ fontSize: '1.05rem', color: 'var(--c-navy)', marginBottom: '12px', fontWeight: 700 }}>
-              Technical Specifications & Matrix
-            </h4>
-            <div style={{ overflowX: 'auto', border: '1px solid var(--c-border)', borderRadius: '12px' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.86rem', textAlign: 'left' }}>
-                <thead>
-                  <tr style={{ background: '#F1F5F9', borderBottom: '1.5px solid var(--c-border)' }}>
-                    <th style={{ padding: '12px 14px', color: 'var(--c-navy)' }}>Component</th>
-                    <th style={{ padding: '12px 14px', color: 'var(--c-navy)' }}>Dimensions / Grade</th>
-                    <th style={{ padding: '12px 14px', color: 'var(--c-navy)' }}>Reinforcement</th>
-                    <th style={{ padding: '12px 14px', color: 'var(--c-navy)' }}>Application</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style={{ borderBottom: '1px solid var(--c-border)' }}>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-navy)', fontWeight: 700 }}>RCC Precast Panel</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-text-secondary)' }}>7ft Length x 1ft Height x 50/65mm</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-blue)', fontWeight: 600 }}>4mm / 6mm High Tensile Steel</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-text-muted)' }}>Commercial & Residential</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid var(--c-border)' }}>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-navy)', fontWeight: 700 }}>Notched H-Column</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-text-secondary)' }}>150mm x 150mm (Heights up to 14ft)</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-blue)', fontWeight: 600 }}>4 Nos 8mm/10mm TMT Bars</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-text-muted)' }}>Ground Anchorage Foundation</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid var(--c-border)' }}>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-navy)', fontWeight: 700 }}>Textured Brick Panel</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-text-secondary)' }}>Molded Brick Texture / Integral Color</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-blue)', fontWeight: 600 }}>High Tensile Carbon Rebars</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-text-muted)' }}>Gated Layouts & Villas</td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-navy)', fontWeight: 700 }}>Industrial High Security</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-text-secondary)' }}>Heights up to 10ft + Barbed Y-Arm</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-blue)', fontWeight: 600 }}>Heavy Structural Mesh</td>
-                    <td style={{ padding: '11px 14px', color: 'var(--c-text-muted)' }}>Highways, Ports, Substations</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+              {/* Phone Number */}
+              <div className="brochure-form-group">
+                <label className="brochure-form-label" htmlFor="brochure-phone">
+                  <Phone size={15} />
+                  <span>Phone Number *</span>
+                </label>
+                <div className="brochure-phone-input-wrap">
+                  <span className="brochure-phone-prefix">+91</span>
+                  <input
+                    type="tel"
+                    id="brochure-phone"
+                    name="phone"
+                    className={`brochure-form-input ${errors.phone ? 'has-error' : ''}`}
+                    placeholder="98765 43210"
+                    maxLength={10}
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+                {errors.phone && <span className="brochure-field-error">{errors.phone}</span>}
+              </div>
 
-          {/* Key Benefits Checklist */}
-          <div>
-            <h4 style={{ fontSize: '1.05rem', color: 'var(--c-navy)', marginBottom: '12px', fontWeight: 700 }}>
-              Why Clients Choose SriHarish Precast Systems
-            </h4>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '0.86rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--c-text-secondary)' }}>
-                <CheckCircle2 size={16} color="#059669" />
-                <span>M20 / M25 High Structural Concrete</span>
+              {/* Email Address */}
+              <div className="brochure-form-group">
+                <label className="brochure-form-label" htmlFor="brochure-email">
+                  <Mail size={15} />
+                  <span>Email Address (Optional)</span>
+                </label>
+                <input
+                  type="email"
+                  id="brochure-email"
+                  name="email"
+                  className={`brochure-form-input ${errors.email ? 'has-error' : ''}`}
+                  placeholder="name@company.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                />
+                {errors.email && <span className="brochure-field-error">{errors.email}</span>}
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--c-text-secondary)' }}>
-                <CheckCircle2 size={16} color="#059669" />
-                <span>Zero Paint Fading ("No Fainting")</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--c-text-secondary)' }}>
-                <CheckCircle2 size={16} color="#059669" />
-                <span>Installed in Days (Not Months)</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--c-text-secondary)' }}>
-                <CheckCircle2 size={16} color="#059669" />
-                <span>35% - 40% Lower Project Cost</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--c-text-secondary)' }}>
-                <CheckCircle2 size={16} color="#059669" />
-                <span>Pest, Termite & Fire Proof</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--c-text-secondary)' }}>
-                <CheckCircle2 size={16} color="#059669" />
-                <span>100% Relocatable & Reusable</span>
-              </div>
-            </div>
-          </div>
 
-          {/* Official Contact Footnote */}
-          <div style={{ background: '#F1F5F9', padding: '16px 20px', borderRadius: '12px', border: '1px solid var(--c-border)', fontSize: '0.85rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
-              <div>
-                <strong style={{ color: 'var(--c-navy)' }}>SriHarish Cement Works</strong><br />
-                <span style={{ color: 'var(--c-text-muted)' }}>123/ 36D, Kottai Madan Kovil Street, Vivekananthar Colony, Azath Nagar, Tenkasi - 627811, Ambai Main road.</span>
+              {/* Product Requirement */}
+              <div className="brochure-form-group">
+                <label className="brochure-form-label" htmlFor="brochure-product">
+                  <Layers size={15} />
+                  <span>Product of Interest</span>
+                </label>
+                <select
+                  id="brochure-product"
+                  name="product"
+                  className="brochure-form-select"
+                  value={formData.product}
+                  onChange={handleChange}
+                >
+                  <option value="Readymade Precast RCC Compound Wall">Readymade Precast RCC Compound Wall</option>
+                  <option value="RCC Well Rings & Septic Tank Drainage Rings">RCC Well Rings & Septic Tank Drainage Rings</option>
+                  <option value="Heavy-Duty Precast Cement Park Benches">Heavy-Duty Precast Cement Park Benches</option>
+                  <option value="Architectural Designer & Textured Cement Panels">Architectural Designer & Textured Cement Panels</option>
+                  <option value="Complete Product Catalog / Multiple Products">Complete Product Catalog / Multiple Products</option>
+                </select>
               </div>
-              <div>
-                <strong style={{ color: 'var(--c-navy)' }}>Direct Founder Helpline:</strong><br />
-                <span style={{ color: 'var(--c-blue)', fontWeight: 700 }}>866 803 7036 | 84893 33976</span>
+
+              {/* Site Location */}
+              <div className="brochure-form-group">
+                <label className="brochure-form-label" htmlFor="brochure-location">
+                  <MapPin size={15} />
+                  <span>Project Site / City</span>
+                </label>
+                <input
+                  type="text"
+                  id="brochure-location"
+                  name="location"
+                  className="brochure-form-input"
+                  placeholder="e.g. Tenkasi, Tirunelveli, Madurai, etc."
+                  value={formData.location}
+                  onChange={handleChange}
+                />
+              </div>
+
+              {/* Boundary Length Selector */}
+              <div className="brochure-form-group">
+                <label className="brochure-form-label" htmlFor="brochure-length">
+                  <ShieldCheck size={15} />
+                  <span>Estimated Project Size</span>
+                </label>
+                <select
+                  id="brochure-length"
+                  name="boundaryLength"
+                  className="brochure-form-select"
+                  value={formData.boundaryLength}
+                  onChange={handleChange}
+                >
+                  <option value="Below 500 Running Feet">Below 500 Running Feet</option>
+                  <option value="500 - 1,500 Running Feet">500 - 1,500 Running Feet (Standard Plot)</option>
+                  <option value="1,500 - 3,500 Running Feet">1,500 - 3,500 Running Feet (Farmland/Factory)</option>
+                  <option value="Above 3,500 Running Feet">Above 3,500 Running Feet (Large Layout)</option>
+                  <option value="Need Free On-Site Land Survey">Need Free On-Site Land Survey First</option>
+                </select>
               </div>
             </div>
+
+            {/* Privacy & Trust Assurance */}
+            <div className="brochure-trust-note">
+              <ShieldCheck size={16} color="#059669" />
+              <span>Direct factory pricing with zero spam. BS. Kannan directly verifies all requests.</span>
+            </div>
+
+            {/* Submit Button */}
+            <div className="brochure-actions-row">
+              <button
+                type="submit"
+                className="btn btn-primary brochure-submit-btn"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? (
+                  <span>Generating Brochure...</span>
+                ) : (
+                  <>
+                    <Download size={18} />
+                    <span>Download Official Brochure Now</span>
+                    <ArrowRight size={16} />
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
+        )}
+
+        {/* STEP 2: DOWNLOAD SUCCESS & WHATSAPP ACTION */}
+        {step === 'success' && (
+          <div className="brochure-success-stage">
+            <div className="brochure-success-icon-wrap">
+              <CheckCircle2 size={54} color="#10B981" />
+            </div>
+
+            <div className="brochure-success-details">
+              <h3>Catalog & Technical Matrix Ready</h3>
+              <p>
+                Your brochure has been generated for <strong>{formData.name}</strong> ({formData.phone}).
+                If the print/save prompt did not appear automatically, click below to save as PDF.
+              </p>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="brochure-success-actions">
+              <button
+                className="btn btn-primary brochure-action-btn"
+                onClick={handlePrint}
+              >
+                <Printer size={18} />
+                <span>Save / Print PDF Brochure</span>
+              </button>
+
+              <button
+                className="btn brochure-whatsapp-btn"
+                onClick={handleWhatsAppChat}
+              >
+                <MessageSquare size={18} />
+                <span>Get Instant Quote on WhatsApp</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-secondary brochure-specs-toggle-btn"
+                onClick={() => setShowTechnicalSpecs(!showTechnicalSpecs)}
+              >
+                <FileText size={16} />
+                <span>{showTechnicalSpecs ? 'Hide Technical Table' : 'View Technical Specifications Table'}</span>
+              </button>
+            </div>
+
+            {/* Technical Specifications Preview Table */}
+            {showTechnicalSpecs && (
+              <div className="brochure-specs-table-wrap">
+                <h4 className="brochure-table-title">Certified M20/M25 Precast Specifications</h4>
+                <table className="brochure-specs-table">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Dimensions / Grade</th>
+                      <th>Reinforcement</th>
+                      <th>Application</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>RCC Precast Panel</strong></td>
+                      <td>7ft Length x 1ft Height x 50/65mm</td>
+                      <td>4mm / 6mm Carbon Rebars</td>
+                      <td>Commercial & Residential</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Notched H-Column</strong></td>
+                      <td>150mm x 150mm (Heights to 14ft)</td>
+                      <td>4 Nos 8mm/10mm TMT</td>
+                      <td>Ground Foundation</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Textured Designer Panel</strong></td>
+                      <td>Molded Brick / Integral Stone</td>
+                      <td>High Tensile Steel Mesh</td>
+                      <td>Gated Layouts & Villas</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Heavy Well & Septic Ring</strong></td>
+                      <td>3ft to 5ft Diameter x 1ft Height</td>
+                      <td>Reinforced Concrete Ring</td>
+                      <td>Farms & Drainage Wells</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

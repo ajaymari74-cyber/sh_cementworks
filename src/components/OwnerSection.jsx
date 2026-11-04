@@ -1,13 +1,16 @@
 import React from 'react';
-import { 
-  Award, 
-  ShieldCheck, 
-  PhoneCall, 
-  ArrowRight, 
-  Building2, 
-  MapPin, 
-  CheckCircle2, 
-  MessageCircle
+import {
+  Award,
+  ShieldCheck,
+  PhoneCall,
+  ArrowRight,
+  Building2,
+  MapPin,
+  CheckCircle2,
+  MessageCircle,
+  Users,
+  HardHat,
+  Factory
 } from 'lucide-react';
 
 export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
@@ -20,19 +23,19 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
   };
 
   return (
-    <section id="about" className="leadership-section-wrapper">
+    <section id="about" className="leadership-section-wrapper" aria-label="Company Heritage & Leadership">
       <div className="container">
         {/* Section Header */}
         <div className="leadership-heading-block">
           <div className="leadership-section-tag">
             <Building2 size={15} />
-            <span>Company Heritage & Leadership</span>
+            <span>Company Heritage & Direct Leadership</span>
           </div>
           <h2 className="leadership-main-title">
-            Our <span className="leadership-gradient-accent">Leadership</span>
+            Master Precast Engineering & <span className="leadership-gradient-accent">Direct Leadership</span>
           </h2>
           <p className="leadership-main-subtitle">
-            Meet the minds behind Sri Harish Cement Works — leading the way in innovation, structural engineering, and people-first solutions.
+            Founded 5 years ago in Tenkasi by <strong>BS. Kannan</strong> — driven by skilled human craftsmanship, strict on-site quality monitoring, and over 50+ completed landmark boundary installations.
           </p>
         </div>
 
@@ -42,7 +45,7 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
           <div className="leadership-photo-col">
             <div className="leadership-photo-bg-wrap">
               <img
-                src="/images/sliding images/cement products.png"
+                src="/images/sliding images/sliding-img1.png"
                 alt="Sri Harish Precast Manufacturing Plant Tenkasi"
                 className="leadership-photo-img"
               />
@@ -52,7 +55,7 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
             {/* Floating Top Pill */}
             <div className="leadership-float-pill top-pill">
               <Award size={16} color="#F59E0B" />
-              <span>5+ Years Precast Excellence</span>
+              <span>5+ Years Precast Mastery • Estd. 2021</span>
             </div>
 
             {/* Official Emblem Center Badge */}
@@ -63,18 +66,22 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
                 className="leadership-emblem-logo"
               />
               <div className="leadership-emblem-label">
-                <span>ESTD. 2021 • TENKASI, TAMIL NADU</span>
+                <span>SRI HARISH CEMENT WORKS • TENKASI YARD</span>
+              </div>
+              <div className="leadership-emblem-subtag">
+                <HardHat size={12} />
+                <span>100% Human-Supervised Production</span>
               </div>
             </div>
 
             {/* Floating Bottom Founder Card */}
             <div className="leadership-float-founder-card">
               <div className="founder-avatar-circle">
-                <span>BSK</span>
+                <span className="founder-avatar-initials">BSK</span>
               </div>
               <div className="founder-avatar-info">
                 <h4>BS. Kannan</h4>
-                <p>Founder & Managing Director</p>
+                <p>Founder & Technical Superintendent</p>
                 <span className="founder-loc">
                   <MapPin size={12} /> Ambai Main Road, Tenkasi
                 </span>
@@ -91,37 +98,55 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
               </span>
               <span className="leadership-verified-badge">
                 <ShieldCheck size={14} />
-                <span>Certified Precast Engineer</span>
+                <span>On-Site Quality Monitoring</span>
+              </span>
+              <span className="leadership-artisan-badge">
+                <Users size={14} />
+                <span>Skilled Human Workforce</span>
               </span>
             </div>
 
             <h3 className="leadership-name">BS. Kannan</h3>
             <p className="leadership-role">
-              Master Handcrafted Precast Concrete in Tenkasi • Sri Harish Cement Works
+              Founder & Chief Technical Director • Sri Harish Cement Works, Tenkasi
             </p>
 
             <div className="leadership-bio-paragraphs">
               <p className="leadership-bio-para">
-                <span className="leadership-drop-cap">B</span>S. Kannan founded <strong>Sri Harish Cement Works</strong> in Tenkasi 5 years ago with a steadfast commitment: delivering unmatched structural resilience and permanent boundary protection through dedicated human craftsmanship and superior concrete mix designs.
+                <span className="leadership-drop-cap">F</span>ive years ago, <strong>BS. Kannan</strong> established <strong>Sri Harish Cement Works</strong> on Ambai Main Road, Tenkasi, with a clear conviction: unmatched concrete durability comes from genuine craftsmanship, dense vibratory casting, and honest direct-yard pricing.
               </p>
               <p className="leadership-bio-para">
-                Rejecting automated shortcut machinery, our yard is powered by experienced, professional human workers and master masons. Every steel reinforcement cage, mold alignment, and curing cycle is personally overseen and monitored by BS. Kannan on-site. Under his direct leadership, Sri Harish has successfully completed over <strong>50+ landmark installations</strong> with zero defects and enduring 50+ year strength.
+                Rejecting automated shortcut machines that often create brittle voids, our yard is powered by <strong>dedicated, professional human workers and master masons</strong>. Every steel reinforcement mesh, concrete aggregate ratio, and curing stage is <strong>personally overseen and monitored on-site by BS. Kannan</strong>. Under his direct supervision, Sri Harish has successfully completed over <strong>50+ landmark boundary projects</strong> with zero defects and 50+ year permanent strength.
               </p>
+            </div>
+
+            {/* 4 Core Factory Manufacturing Products */}
+            <div className="leadership-products-overview">
+              <div className="leadership-products-title">
+                <Factory size={14} />
+                <span>Our Factory Manufactured Products:</span>
+              </div>
+              <div className="leadership-products-pills">
+                <span className="product-spec-pill">1. Readymade Precast RCC Compound Wall</span>
+                <span className="product-spec-pill">2. RCC Well Rings & Septic Tank Drainage Rings</span>
+                <span className="product-spec-pill">3. Heavy-Duty Precast Cement Park Benches</span>
+                <span className="product-spec-pill">4. Architectural Designer & Textured Cement Panels</span>
+              </div>
             </div>
 
             {/* 4-Pillars Metric Strip */}
             <div className="leadership-metrics-strip">
               <div className="leadership-metric-box">
                 <div className="metric-val">5+</div>
-                <div className="metric-lbl">Years Excellence</div>
-              </div>
-              <div className="leadership-metric-box">
-                <div className="metric-val">100%</div>
-                <div className="metric-lbl">Human Monitored</div>
+                <div className="metric-lbl">Years Established</div>
               </div>
               <div className="leadership-metric-box">
                 <div className="metric-val">50+</div>
                 <div className="metric-lbl">Completed Projects</div>
+              </div>
+              <div className="leadership-metric-box">
+                <div className="metric-val">100%</div>
+                <div className="metric-lbl">Human Monitored</div>
               </div>
               <div className="leadership-metric-box">
                 <div className="metric-val">40%</div>
@@ -129,25 +154,26 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
               </div>
             </div>
 
-            {/* Direct Value Checklist */}
+            {/* Direct Technical Value Checklist */}
             <div className="leadership-check-grid">
               <div className="leadership-check-item">
                 <CheckCircle2 size={16} color="#16A34A" />
-                <span>Direct factory supply with zero middleman commissions</span>
+                <span>Direct factory supply with zero broker commissions or middleman costs</span>
               </div>
               <div className="leadership-check-item">
                 <CheckCircle2 size={16} color="#16A34A" />
-                <span>Rapid mobile crane turnkey erection (350–500 ft/day)</span>
+                <span>Rapid mobile crane turnkey erection (350–500 ft completed per day)</span>
               </div>
               <div className="leadership-check-item">
                 <CheckCircle2 size={16} color="#16A34A" />
-                <span>Strict IS 456-2000 certified void-free M25/M30 concrete</span>
+                <span>High-grade dense M25 concrete with strict IS 456-2000 certified curing</span>
               </div>
             </div>
 
             {/* Bottom Actions Row */}
             <div className="leadership-bottom-row">
               <button
+                type="button"
                 className="leadership-profile-btn"
                 onClick={handleProfileClick}
               >
@@ -169,10 +195,10 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="leadership-whatsapp-pill-btn"
-                title="Chat on WhatsApp"
+                title="Chat with BS. Kannan on WhatsApp"
               >
                 <MessageCircle size={15} />
-                <span>WhatsApp</span>
+                <span>WhatsApp Enquiry</span>
               </a>
             </div>
           </div>
