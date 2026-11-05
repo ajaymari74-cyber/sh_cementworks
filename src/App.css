@@ -603,10 +603,11 @@
 
 @media (max-width: 768px) {
   :root {
-    --nav-height: 68px;
+    --nav-height: 66px;
   }
   .brand-logo-img {
-    height: 48px;
+    height: 44px;
+    max-height: 46px;
   }
   .nav-cta-btn {
     padding: 8px 14px;
@@ -616,28 +617,47 @@
     padding: 6px 12px;
     font-size: 0.78rem;
   }
-  .dock-collapsed-tab {
-    width: 32px;
-    height: 140px;
-  }
+  /* On touch & mobile viewports, hide the fixed left edge tab so it never obstructs reading or scrolling */
+  .dock-collapsed-tab,
   .dock-expanded-drawer {
-    left: 10px;
-    gap: 10px;
+    display: none !important;
   }
-  .dock-item-btn {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    padding: 0 0 0 12px;
+}
+
+@media (max-width: 580px) {
+  :root {
+    --nav-height: 60px;
   }
-  .dock-item-btn:hover,
-  .dock-item-btn.hovered {
-    min-width: 138px;
-    padding: 0 18px 0 12px;
+  .nav-actions {
+    gap: 8px;
   }
-  .dock-item-label {
-    font-size: 0.8rem;
-    margin-left: 8px;
+  /* Hide the duplicate menu pill on phones; user has the dedicated hamburger menu */
+  .nav-dock-pill-btn {
+    display: none !important;
+  }
+  .brand-logo-img {
+    height: 38px;
+    max-height: 40px;
+  }
+  .nav-cta-btn {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+  .mobile-toggle-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo-img {
+    height: 34px;
+    max-height: 36px;
+  }
+  .nav-cta-btn {
+    padding: 6px 9px;
+    font-size: 0.72rem;
   }
 }
 
@@ -826,16 +846,32 @@
 }
 
 @media (max-width: 768px) {
+  .hero-pure-viewport {
+    height: clamp(210px, 56vw, 340px);
+    min-height: 210px;
+    max-height: 360px;
+  }
   .hero-pure-arrow {
     display: none;
   }
   .hero-pure-dots-wrapper {
-    bottom: 14px;
-    padding: 6px 14px;
+    bottom: 10px;
+    padding: 5px 12px;
     gap: 6px;
   }
+  .hero-pure-dot {
+    width: 7px;
+    height: 7px;
+  }
   .hero-pure-dot.active {
-    width: 24px;
+    width: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-pure-viewport {
+    height: clamp(180px, 54vw, 250px);
+    min-height: 180px;
   }
 }
 
@@ -1327,8 +1363,9 @@
     min-height: auto;
   }
   .leadership-photo-col {
-    height: 380px;
-    min-height: 380px;
+    height: auto;
+    min-height: 340px;
+    padding: 22px;
   }
   .leadership-content-col {
     padding: 36px 24px;
@@ -1336,6 +1373,109 @@
   .leadership-metrics-strip {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .leadership-master-card {
+    border-radius: 18px;
+  }
+  .leadership-photo-col {
+    min-height: 280px;
+    padding: 16px;
+    gap: 14px;
+  }
+  .leadership-float-pill.top-pill {
+    padding: 6px 12px;
+    font-size: 0.74rem;
+  }
+  .leadership-emblem-badge {
+    padding: 14px 16px;
+    margin: 12px 0;
+    border-radius: 14px;
+  }
+  .leadership-emblem-logo {
+    max-height: 48px;
+    margin-bottom: 6px;
+  }
+  .leadership-emblem-label {
+    font-size: 0.68rem;
+  }
+  .leadership-float-founder-card {
+    padding: 10px 14px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+  .founder-avatar-circle {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+  .founder-avatar-info h4 {
+    font-size: 0.92rem;
+  }
+  .founder-avatar-info p {
+    font-size: 0.74rem;
+  }
+  .founder-avatar-info .founder-loc {
+    font-size: 0.7rem;
+  }
+  .leadership-content-col {
+    padding: 24px 16px;
+  }
+  .leadership-badge-tag-row {
+    gap: 6px;
+  }
+  .leadership-role-badge,
+  .leadership-verified-badge,
+  .leadership-artisan-badge {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+  .leadership-name {
+    font-size: clamp(1.45rem, 5vw, 1.85rem);
+  }
+  .leadership-role {
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+  }
+  .leadership-bio-para {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .leadership-products-pills {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .product-spec-pill {
+    font-size: 0.78rem;
+    padding: 8px 12px;
+  }
+  .leadership-bottom-row {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .leadership-profile-btn,
+  .leadership-direct-call-chip {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .leadership-metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .leadership-metric-box {
+    padding: 10px 8px;
+  }
+  .leadership-metric-box .metric-val {
+    font-size: 1.3rem;
+  }
+  .leadership-metric-box .metric-lbl {
+    font-size: 0.7rem;
   }
 }
 
@@ -1972,6 +2112,36 @@
   }
 }
 
+@media (max-width: 640px) {
+  .product-menu-image-wrap {
+    height: 190px;
+    min-height: 190px;
+  }
+  .product-menu-content {
+    padding: 18px 16px;
+  }
+  .product-menu-title {
+    font-size: 1.15rem;
+  }
+  .product-menu-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .product-menu-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  .product-enquire-btn,
+  .product-whatsapp-btn,
+  .product-specs-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+  }
+}
+
 /* --------------------------------------------------------------------------
    ON-SITE ENGINEERING PHOTO GALLERY - ALBUM STYLE & VIEW ALL SYSTEM
    Palette: #07031a | #4e3f6e | #8b5cf6 | #3b82f6 | #dbdeed | #fff5fd
@@ -2585,24 +2755,36 @@
 @media (max-width: 640px) {
   .gallery-header-row {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 14px;
   }
+  .gallery-actions-toolbar {
+    width: 100%;
+  }
+  .gallery-view-mode-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+  }
   .album-photo-frame {
-    height: 270px;
+    height: 250px;
   }
   .album-nav-arrow-btn {
     width: 38px;
     height: 38px;
   }
   .album-card-caption-bar {
-    padding: 12px 16px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    padding: 12px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
   .album-photo-title {
     font-size: 0.92rem;
+  }
+  .album-thumb-card {
+    width: 70px;
+    height: 52px;
   }
   .projects-pure-gallery-grid {
     grid-template-columns: 1fr;
@@ -2617,6 +2799,16 @@
   }
   .lightbox-nav-btn.next-btn {
     right: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .album-photo-frame {
+    height: 200px;
+  }
+  .album-nav-arrow-btn {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -2862,6 +3054,37 @@
   }
   .why-mobile-swipe-hint {
     display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .why-choose-two-line-section {
+    padding: 45px 0 50px;
+  }
+  .why-two-line-card {
+    flex: 0 0 190px;
+    max-width: 190px;
+  }
+  .why-card-img-wrap {
+    height: 115px;
+  }
+  .why-card-body {
+    padding: 12px 14px;
+  }
+  .why-card-title {
+    font-size: 0.94rem;
+  }
+  .why-card-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .why-bottom-trust-strip {
+    border-radius: 14px;
+    padding: 12px 14px;
+    gap: 8px 12px;
+  }
+  .why-trust-item {
+    font-size: 0.78rem;
   }
 }
 
@@ -4414,14 +4637,28 @@
 }
 
 @media (max-width: 1024px) {
+  .footer-trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
   .footer-main-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 640px) {
+  .footer {
+    padding: 48px 0 28px;
+  }
+  .footer-trust-strip {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 36px;
+  }
   .footer-logo-img {
-    height: 95px;
+    height: 64px;
+    max-height: 68px;
   }
   .footer-main-grid {
     grid-template-columns: 1fr;
@@ -4430,6 +4667,7 @@
   .footer-bottom-bar {
     flex-direction: column;
     text-align: center;
+    gap: 14px;
   }
 }
 
@@ -4571,8 +4809,8 @@
 }
 
 /* ==========================================================================
-   TRENDING 2026 PROFESSIONAL BUSINESS LOADING ANIMATION
-   Ultra-Clean Corporate Luxury UI/UX • Fast & Non-Intrusive (2.0s Duration)
+   ULTRA-LUXURY BRAND PRELOADER (SRI HARISH CEMENT WORKS)
+   Pure Logo Black (#000000) • Logo Text Only • Cyber-Orbital Neon Laser Animations
    ========================================================================== */
 .business-splash-curtain {
   position: fixed;
@@ -4584,21 +4822,22 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #07031a;
+  background-color: #000000;
+  background-image: radial-gradient(circle at 50% 50%, #0d061f 0%, #000000 65%, #000000 100%);
   cursor: pointer;
   user-select: none;
   font-family: var(--font-body, system-ui, -apple-system, sans-serif);
   will-change: transform, opacity;
-  transition: transform 0.75s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.65s ease;
+  transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
 }
 
 .business-splash-curtain.curtain-slide-up {
   transform: translate3d(0, -100%, 0);
   pointer-events: none;
-  opacity: 0.95;
+  opacity: 0.96;
 }
 
-/* 1. Atmospheric Ambient Mesh */
+/* 1. Deep Galactic Starfield & Ambient Glow Backdrop */
 .splash-ambient-backdrop {
   position: absolute;
   inset: 0;
@@ -4607,15 +4846,24 @@
   z-index: 1;
 }
 
-.splash-subtle-grid {
+.splash-stars-sparkles {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
-  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+  background-image:
+    radial-gradient(1.5px 1.5px at 15% 20%, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 30% 65%, #a78bfa 100%, transparent),
+    radial-gradient(1.8px 1.8px at 45% 15%, #ffffff 100%, transparent),
+    radial-gradient(1.2px 1.2px at 70% 35%, #38bdf8 100%, transparent),
+    radial-gradient(1.5px 1.5px at 85% 75%, #ffffff 100%, transparent),
+    radial-gradient(1.2px 1.2px at 90% 25%, #a78bfa 100%, transparent),
+    radial-gradient(1.5px 1.5px at 10% 80%, #38bdf8 100%, transparent);
+  background-size: 100% 100%;
+  animation: splashSparklePulse 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes splashSparklePulse {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
 }
 
 .splash-ambient-glow {
@@ -4623,21 +4871,21 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
+  width: 540px;
+  height: 540px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(59, 130, 246, 0.08) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, rgba(59, 130, 246, 0.12) 42%, transparent 72%);
   filter: blur(50px);
-  animation: splashAuraBreath 3.5s ease-in-out infinite;
+  animation: splashAuraBreath 3.2s ease-in-out infinite;
 }
 
 @keyframes splashAuraBreath {
-  0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.7; }
-  50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+  0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.75; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
 }
 
-/* 2. Center Corporate Content */
-.splash-center-content {
+/* 2. Central High-End Brand Stage */
+.splash-center-stage {
   position: relative;
   z-index: 2;
   display: flex;
@@ -4645,164 +4893,191 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  max-width: 680px;
+  max-width: 600px;
   padding: 24px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
 }
 
-.splash-logo-container {
-  position: relative;
-  margin-bottom: 24px;
+.splash-center-stage.stage-exit {
+  transform: scale(1.06);
+  opacity: 0;
+  filter: blur(6px);
 }
 
-.splash-logo-halo {
+/* Orbital Counter-Rotating Neon Rings behind the logo */
+.splash-rings-system {
   position: absolute;
-  inset: -14px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(59, 130, 246, 0.2) 50%, transparent 75%);
-  filter: blur(18px);
-  border-radius: 50%;
-}
-
-.splash-logo-card {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  border-radius: 24px;
-  background: rgba(22, 17, 36, 0.88);
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(139, 92, 246, 0.3);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 290px;
+  height: 290px;
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  animation: splashLogoFloat 3s ease-in-out infinite;
 }
 
-@keyframes splashLogoFloat {
+.splash-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: conic-gradient(from 0deg, transparent 0%, transparent 60%, rgba(139, 92, 246, 0.35) 75%, #8B5CF6 90%, #38BDF8 100%) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.8));
+  animation: splashSpinCW 3.2s linear infinite;
+}
+
+.splash-ring-inner {
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(56, 189, 248, 0.6);
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5));
+  animation: splashSpinCCW 5s linear infinite;
+}
+
+.splash-ring-core-pulse {
+  position: absolute;
+  inset: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  animation: splashPulseCore 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes splashSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes splashSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes splashPulseCore {
+  0% { transform: scale(0.92); opacity: 0.35; }
+  100% { transform: scale(1.08); opacity: 0.9; }
+}
+
+/* Floating Brand Logo */
+.splash-logo-container {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 22px;
+  animation: splashLogoHover 3s ease-in-out infinite;
+}
+
+@keyframes splashLogoHover {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-6px); }
 }
 
-.splash-logo-img {
-  width: 100%;
-  height: 100%;
+.splash-brand-logo-img {
+  width: clamp(200px, 34vw, 290px);
+  height: auto;
+  max-height: 140px;
   object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  display: block;
+  filter: drop-shadow(0 8px 26px rgba(139, 92, 246, 0.5)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.3));
 }
 
-/* Brand Identity */
-.splash-brand-identity {
-  margin-bottom: 28px;
-}
-
-.splash-kicker-tag {
-  display: inline-block;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #38bdf8;
-  margin-bottom: 10px;
-  text-transform: uppercase;
-}
-
+/* Strictly Brand Title Only (No other text) */
 .splash-brand-title {
-  font-family: var(--font-heading, inherit);
-  font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+  font-family: var(--font-display, 'Outfit', 'Cabinet Grotesk', sans-serif);
+  font-size: clamp(1.15rem, 2.6vw, 1.65rem);
   font-weight: 900;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  margin: 0 0 8px 0;
-  background: linear-gradient(135deg, #FFFFFF 0%, #dbdeed 50%, #a855f7 100%);
+  margin: 0 0 24px 0;
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #A78BFA 80%, #60A5FA 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 16px rgba(139, 92, 246, 0.35));
+  filter: drop-shadow(0 4px 18px rgba(139, 92, 246, 0.5));
 }
 
-.splash-brand-tagline {
-  font-size: clamp(0.76rem, 1.8vw, 0.88rem);
-  font-weight: 500;
-  color: #94A3B8;
-  margin: 0;
-  max-width: 480px;
-  line-height: 1.5;
-}
-
-/* Progress Section */
+/* Precision Laser Loading Line & Percentage Counter */
 .splash-progress-section {
-  width: min(440px, 86vw);
+  width: min(300px, 78vw);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.splash-status-row {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.8rem;
-  color: #dbdeed;
+  gap: 12px;
 }
 
-.splash-status-text {
-  color: rgba(219, 222, 237, 0.85);
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.splash-pct-display {
-  font-weight: 800;
-  font-size: 1rem;
-  color: #ffffff;
-  margin-left: 12px;
-  text-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
-}
-
-.splash-hairline-track {
+.splash-laser-track {
   width: 100%;
-  height: 5px;
+  height: 4px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
   position: relative;
   overflow: hidden;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
-.splash-hairline-fill {
+.splash-laser-fill {
   height: 100%;
-  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 50%, #38bdf8 100%);
+  background: linear-gradient(90deg, #6366F1 0%, #8B5CF6 50%, #06B6D4 100%);
   border-radius: 9999px;
   position: relative;
+  box-shadow: 0 0 14px rgba(6, 182, 212, 0.9), 0 0 24px rgba(139, 92, 246, 0.7);
   transition: width 0.08s linear;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
 }
 
-.splash-sparkle-dot {
+.splash-laser-sparkle {
   position: absolute;
   right: -2px;
   top: 50%;
   transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 10px #ffffff, 0 0 16px #38bdf8;
+  background: #FFFFFF;
+  box-shadow: 0 0 8px #FFFFFF, 0 0 16px #38BDF8, 0 0 24px #8B5CF6;
 }
 
-.splash-quick-hint {
+.splash-pct-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
-  color: rgba(219, 222, 237, 0.45);
-  margin-top: 4px;
+}
+
+.splash-pct-display {
+  font-family: var(--font-mono, 'JetBrains Mono', 'Fira Code', monospace);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #A78BFA;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 12px rgba(167, 139, 250, 0.85);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .splash-rings-system {
+    width: 230px;
+    height: 230px;
+  }
+  .splash-ring-inner {
+    inset: 20px;
+  }
+  .splash-ring-core-pulse {
+    inset: 40px;
+  }
+  .splash-brand-logo-img {
+    width: clamp(170px, 52vw, 220px);
+  }
+  .splash-brand-title {
+    font-size: 1.05rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 20px;
+  }
+  .splash-progress-section {
+    width: min(240px, 80vw);
+  }
 }
 
 /* ==========================================================================
@@ -6389,5 +6664,16 @@
   .home-minimal-gallery-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+  .home-section-cta-wrap {
+    width: 100%;
+  }
+  .btn-large-cta {
+    width: 100%;
+    padding: 12px 16px !important;
+    font-size: 0.86rem !important;
+    text-align: center;
+    justify-content: center;
+    border-radius: 12px !important;
   }
 }

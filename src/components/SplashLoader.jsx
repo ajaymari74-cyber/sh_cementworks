@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 /**
- * TRENDING 2026 PROFESSIONAL BUSINESS LOADING ANIMATION
- * Ultra-Clean, Corporate Luxury UI/UX for Sri Harish Cement Works
- * - Fast & Non-Intrusive (~2.0s duration)
- * - Elegant Brand Floating Monogram with Subtle Ambient Bloom
- * - Architectural Precast Precision Line & Percentage Counter
- * - Smooth Vertical Curtain Reveal into Website
- * - Instant Skip on Click or Keypress
+ * ULTRA-LUXURY BRAND PRELOADER FOR SRI HARISH CEMENT WORKS
+ * - Clean & Minimal: Logo + Brand Title only (strictly no unwanted paragraphs/status text)
+ * - Deep Pure Obsidian Black Background (#000000)
+ * - Hypnotic Dual Counter-Rotating Cyber-Orbital Neon Rings
+ * - Floating Brand Logo with Dynamic Shimmer & Breathing Aura
+ * - High-Precision Neon Laser Progress Line & Percentage Counter
+ * - Smooth 60fps Vertical Curtain Slide-Up Reveal
+ * - Instant Skip on Click or Keyboard Press (Enter / Space / Escape)
  */
 
 export default function SplashLoader({ onComplete }) {
@@ -15,41 +16,31 @@ export default function SplashLoader({ onComplete }) {
   const [progress, setProgress] = useState(0);
   const animFrameRef = useRef(null);
 
-  // Derive elegant business status text directly from progress
-  let businessStatus = 'Preparing Official Catalog...';
-  if (progress >= 85) {
-    businessStatus = 'Welcome to Sri Harish Cement Works';
-  } else if (progress >= 50) {
-    businessStatus = 'Human Craftsmanship Supervised by BS. Kannan...';
-  } else if (progress >= 20) {
-    businessStatus = 'High-Strength Precast RCC Solutions...';
-  }
-
-  // Smooth curtain slide-up reveal
+  // Trigger smooth curtain slide-up reveal
   const triggerOpening = useCallback(() => {
     if (phase !== 'loading') return;
     setProgress(100);
     setPhase('opening');
 
-    // Smooth 750ms vertical curtain reveal, then cleanly unmount
+    // Smooth 700ms vertical curtain reveal, then cleanly unmount
     setTimeout(() => {
       setPhase('done');
       if (onComplete) onComplete();
-    }, 780);
+    }, 720);
   }, [phase, onComplete]);
 
-  // High-precision smooth progress counter (2.0 seconds duration)
+  // Smooth, snappy 1.9s progress counter
   useEffect(() => {
     document.body.style.overflow = 'hidden';
 
     const startTime = performance.now();
-    const duration = 2000; // 2 seconds: snappy, professional & confident
+    const duration = 1900; // 1.9 seconds: ultra-fast, premium, confident
 
     const animateProgress = (now) => {
       const elapsed = now - startTime;
       const linearPct = Math.min(100, (elapsed / duration) * 100);
 
-      // Smooth modern cubic ease-out
+      // Snappy cubic ease-out
       const t = linearPct / 100;
       const easeVal = 1 - Math.pow(1 - t, 3);
       const pct = Math.min(100, Math.round(easeVal * 100));
@@ -73,7 +64,7 @@ export default function SplashLoader({ onComplete }) {
     };
   }, [triggerOpening]);
 
-  // Click or Press any key to skip immediately
+  // Instant skip on Enter, Space, or Escape
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
@@ -95,69 +86,55 @@ export default function SplashLoader({ onComplete }) {
       onClick={triggerOpening}
       role="button"
       tabIndex={0}
-      title="Click anywhere to enter"
+      title="Click anywhere to enter instantly"
       aria-label="Sri Harish Cement Works - Site Loading"
     >
-      {/* 1. Atmospheric Ambient Mesh & Subtle Geometric Grid */}
+      {/* 1. Deep Galactic Starfield & Ambient Glow Backdrop */}
       <div className="splash-ambient-backdrop" aria-hidden="true">
-        <div className="splash-subtle-grid" />
+        <div className="splash-stars-sparkles" />
         <div className="splash-ambient-glow" />
       </div>
 
-      {/* 2. Central Corporate Brand Showcase */}
-      <div className="splash-center-content">
-        {/* Brand Logo with Soft Frosted Pedestal */}
+      {/* 2. Central High-End Brand Stage */}
+      <div className={`splash-center-stage ${isOpening ? 'stage-exit' : ''}`}>
+        {/* Orbital Counter-Rotating Neon Rings behind the logo */}
+        <div className="splash-rings-system" aria-hidden="true">
+          <div className="splash-ring-outer" />
+          <div className="splash-ring-inner" />
+          <div className="splash-ring-core-pulse" />
+        </div>
+
+        {/* Floating Brand Logo with Ambient Shadow */}
         <div className="splash-logo-container">
-          <div className="splash-logo-halo" />
-          <div className="splash-logo-card">
-            <img
-              src="/images/logo/logoforbody.png"
-              alt="Sri Harish Cement Works"
-              className="splash-logo-img"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = "/images/logo/Sri Harish url logo (1).png";
-              }}
-            />
-          </div>
+          <img
+            src="/images/logo/logoforbody.png"
+            alt="Sri Harish Cement Works"
+            className="splash-brand-logo-img"
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = "/images/logo/Sri Harish url logo (1).png";
+            }}
+          />
         </div>
 
-        {/* Corporate Identity & Heritage */}
-        <div className="splash-brand-identity">
-          <span className="splash-kicker-tag">
-            ESTD. 2021 • FACTORY DIRECT PRECAST RCC
-          </span>
-          <h1 className="splash-brand-title">
-            SRI HARISH CEMENT WORKS
-          </h1>
-          <p className="splash-brand-tagline">
-            M20 / M25 High-Strength Precast Compound Walls & Boundary Infrastructure
-          </p>
-        </div>
+        {/* Clean Brand Title (Strictly Logo Text Only - Zero Extra Text) */}
+        <h1 className="splash-brand-title">
+          SRI HARISH CEMENT WORKS
+        </h1>
 
-        {/* Professional Minimalist Progress Bar & Percentage */}
+        {/* Precision Laser Loading Line & Percentage Counter */}
         <div className="splash-progress-section">
-          {/* Status Label & Percentage Counter */}
-          <div className="splash-status-row">
-            <span className="splash-status-text">{businessStatus}</span>
-            <span className="splash-pct-display">{progress}%</span>
-          </div>
-
-          {/* Hairline Progress Track with Glowing Edge */}
-          <div className="splash-hairline-track">
+          <div className="splash-laser-track">
             <div
-              className="splash-hairline-fill"
+              className="splash-laser-fill"
               style={{ width: `${progress}%` }}
             >
-              <div className="splash-sparkle-dot" />
+              <div className="splash-laser-sparkle" />
             </div>
           </div>
 
-          {/* Reassuring Business Footer Subtext */}
-          <div className="splash-quick-hint">
-            <span>Click anywhere to enter instantly</span>
-            <span>•</span>
-            <span>Tenkasi, Tamil Nadu</span>
+          <div className="splash-pct-row">
+            <span className="splash-pct-display">{progress}%</span>
           </div>
         </div>
       </div>
