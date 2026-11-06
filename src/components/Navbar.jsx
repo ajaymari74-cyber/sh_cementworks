@@ -228,11 +228,11 @@ export default function Navbar({ onOpenEnquiry, onNavigate, activePage, activeSe
           <div className="brand-logo-wrap" onClick={() => handleNavClick('home')}>
             <img
               src="/images/logo/logoforbody.png"
-              alt="Sri Harish Cement Works Logo"
+              alt="Sri Hrish Cement Works Logo"
               className="brand-logo-img"
               onError={(e) => {
                 e.target.onerror = null;
-                e.target.src = "/images/logo/Sri Harish url logo (1).png";
+                e.target.src = "/images/logo/Sri Hrish url logo (1).png";
               }}
             />
           </div>
@@ -383,7 +383,7 @@ export default function Navbar({ onOpenEnquiry, onNavigate, activePage, activeSe
           <div className="mobile-drawer-brand">
             <img
               src="/images/logo/logoforbody.png"
-              alt="Sri Harish Precast"
+              alt="Sri Hrish Precast"
               style={{ height: '48px', width: 'auto' }}
             />
           </div>

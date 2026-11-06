@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 /**
- * ULTRA-LUXURY BRAND PRELOADER FOR SRI HARISH CEMENT WORKS
+ * ULTRA-LUXURY BRAND PRELOADER FOR SRI HRISH CEMENT WORKS
  * - Clean & Minimal: Logo + Brand Title only (strictly no unwanted paragraphs/status text)
  * - Deep Pure Obsidian Black Background (#000000)
  * - Hypnotic Dual Counter-Rotating Cyber-Orbital Neon Rings
@@ -87,7 +87,7 @@ export default function SplashLoader({ onComplete }) {
       role="button"
       tabIndex={0}
       title="Click anywhere to enter instantly"
-      aria-label="Sri Harish Cement Works - Site Loading"
+      aria-label="Sri Hrish Cement Works - Site Loading"
     >
       {/* 1. Deep Galactic Starfield & Ambient Glow Backdrop */}
       <div className="splash-ambient-backdrop" aria-hidden="true">
@@ -108,18 +108,18 @@ export default function SplashLoader({ onComplete }) {
         <div className="splash-logo-container">
           <img
             src="/images/logo/logoforbody.png"
-            alt="Sri Harish Cement Works"
+            alt="Sri Hrish Cement Works"
             className="splash-brand-logo-img"
             onError={(e) => {
               e.target.onerror = null;
-              e.target.src = "/images/logo/Sri Harish url logo (1).png";
+              e.target.src = "/images/logo/Sri Hrish url logo (1).png";
             }}
           />
         </div>
 
         {/* Clean Brand Title (Strictly Logo Text Only - Zero Extra Text) */}
         <h1 className="splash-brand-title">
-          SRI HARISH CEMENT WORKS
+          SRI HRISH CEMENT WORKS
         </h1>
 
         {/* Precision Laser Loading Line & Percentage Counter */}

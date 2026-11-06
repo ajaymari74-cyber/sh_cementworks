@@ -120,16 +120,16 @@ export default function WhyChooseSection() {
   );
 
   return (
-    <section id="why-choose" className="why-choose-two-line-section" aria-label="Why Choose Sri Harish Cement Works">
+    <section id="why-choose" className="why-choose-two-line-section" aria-label="Why Choose Sri Hrish Cement Works">
       <div className="container">
         {/* Modern 2026 Section Header: Architectural & Punchy */}
         <div className="why-two-line-header">
           <div className="why-header-tag-pill">
             <Award size={14} />
-            <span>The SriHarish Advantage</span>
+            <span>The SriHrish Advantage</span>
           </div>
           <h2 className="why-header-main-title">
-            Why Choose <span className="why-title-gradient">SriHarish Precasting</span>?
+            Why Choose <span className="why-title-gradient">SriHrish Precasting</span>?
           </h2>
           <p className="why-header-desc">
             High-tensile precast concrete engineering delivered direct from our Tenkasi plant — built 4x faster, 40% cheaper, and guaranteed for decades.

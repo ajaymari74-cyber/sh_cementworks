@@ -1,8 +1,8 @@
 # sh_cementworks
 
-Sri Harish Cement Works & Precasting - Modern Web Application
+Sri Hrish Cement Works & Precasting - Modern Web Application
 
-A modern, responsive, high-performance web platform built with React and Vite for Sri Harish Cement Works (Tenkasi, Tamil Nadu), manufacturers and installers of precast compound walls, RCC well rings, and cement benches.
+A modern, responsive, high-performance web platform built with React and Vite for Sri Hrish Cement Works (Tenkasi, Tamil Nadu), manufacturers and installers of precast compound walls, RCC well rings, and cement benches.
 
 ## Features
 - **Modern Cinematic Hero**: Showcase of precast engineering excellence.

@@ -46,7 +46,7 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
             <div className="leadership-photo-bg-wrap">
               <img
                 src="/images/sliding images/sliding-img1.png"
-                alt="Sri Harish Precast Manufacturing Plant Tenkasi"
+                alt="Sri Hrish Precast Manufacturing Plant Tenkasi"
                 className="leadership-photo-img"
               />
               <div className="leadership-photo-overlay" />
@@ -62,11 +62,11 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
             <div className="leadership-emblem-badge">
               <img
                 src="/images/logo/logoforbody.png"
-                alt="Sri Harish Cement Works Official Insignia"
+                alt="Sri Hrish Cement Works Official Insignia"
                 className="leadership-emblem-logo"
               />
               <div className="leadership-emblem-label">
-                <span>SRI HARISH CEMENT WORKS • TENKASI YARD</span>
+                <span>SRI HRISH CEMENT WORKS • TENKASI YARD</span>
               </div>
               <div className="leadership-emblem-subtag">
                 <HardHat size={12} />
@@ -108,15 +108,15 @@ export default function OwnerSection({ onOpenAboutModal, onNavigateAbout }) {
 
             <h3 className="leadership-name">BS. Kannan</h3>
             <p className="leadership-role">
-              Founder & Chief Technical Director • Sri Harish Cement Works, Tenkasi
+              Founder & Chief Technical Director • Sri Hrish Cement Works, Tenkasi
             </p>
 
             <div className="leadership-bio-paragraphs">
               <p className="leadership-bio-para">
-                <span className="leadership-drop-cap">F</span>ive years ago, <strong>BS. Kannan</strong> established <strong>Sri Harish Cement Works</strong> on Ambai Main Road, Tenkasi, with a clear conviction: unmatched concrete durability comes from genuine craftsmanship, dense vibratory casting, and honest direct-yard pricing.
+                <span className="leadership-drop-cap">F</span>ive years ago, <strong>BS. Kannan</strong> established <strong>Sri Hrish Cement Works</strong> on Ambai Main Road, Tenkasi, with a clear conviction: unmatched concrete durability comes from genuine craftsmanship, dense vibratory casting, and honest direct-yard pricing.
               </p>
               <p className="leadership-bio-para">
-                Rejecting automated shortcut machines that often create brittle voids, our yard is powered by <strong>dedicated, professional human workers and master masons</strong>. Every steel reinforcement mesh, concrete aggregate ratio, and curing stage is <strong>personally overseen and monitored on-site by BS. Kannan</strong>. Under his direct supervision, Sri Harish has successfully completed over <strong>50+ landmark boundary projects</strong> with zero defects and 50+ year permanent strength.
+                Rejecting automated shortcut machines that often create brittle voids, our yard is powered by <strong>dedicated, professional human workers and master masons</strong>. Every steel reinforcement mesh, concrete aggregate ratio, and curing stage is <strong>personally overseen and monitored on-site by BS. Kannan</strong>. Under his direct supervision, Sri Hrish has successfully completed over <strong>50+ landmark boundary projects</strong> with zero defects and 50+ year permanent strength.
               </p>
             </div>
 

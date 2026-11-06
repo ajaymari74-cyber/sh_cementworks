@@ -135,7 +135,7 @@ export default function BrochureModal({ isOpen, onClose }) {
 
           <h2 className="brochure-modal-title">
             {step === 'form' 
-              ? 'Download Sri Harish Precast Catalog' 
+              ? 'Download Sri Hrish Precast Catalog' 
               : 'Brochure Ready for Download!'}
           </h2>
           <p className="brochure-modal-subtitle">

@@ -86,7 +86,7 @@ export default function AboutPage({ onNavigate }) {
             Pioneering Engineered Precast Concrete in Tamil Nadu
           </h1>
           <p className="page-hero-subtitle">
-            Founded and directed by BS. Kannan in Tenkasi, Sri Harish Cement Works is committed to manufacturing high-tensile precast RCC compound walls and infrastructure products built to last for generations.
+            Founded and directed by BS. Kannan in Tenkasi, Sri Hrish Cement Works is committed to manufacturing high-tensile precast RCC compound walls and infrastructure products built to last for generations.
           </p>
         </div>
       </section>
@@ -99,7 +99,7 @@ export default function AboutPage({ onNavigate }) {
               <div className="about-md-img-frame">
                 <img
                   src="/images/logo/logoforbody.png"
-                  alt="Sri Harish Cement Works & BS. Kannan"
+                  alt="Sri Hrish Cement Works & BS. Kannan"
                   className="about-md-featured-img"
                 />
                 <div className="about-md-badge">
@@ -118,7 +118,7 @@ export default function AboutPage({ onNavigate }) {
                 Engineering Trust, One Concrete Panel at a Time
               </h2>
               <p className="about-md-text">
-                "When I founded <strong>Sri Harish Cement Works</strong> in Tenkasi, property owners and farmers were constantly frustrated by traditional brick compound walls: they took months to build, cracked with seasonal rain, required continuous plastering, and cost a fortune in mason labor.
+                "When I founded <strong>Sri Hrish Cement Works</strong> in Tenkasi, property owners and farmers were constantly frustrated by traditional brick compound walls: they took months to build, cracked with seasonal rain, required continuous plastering, and cost a fortune in mason labor.
               </p>
               <p className="about-md-text">
                 My objective was simple: build a factory-controlled, prestressed precast concrete system that can be installed in a single day, costs 40% less, and never requires a single coat of plaster or paint for 50 years.
@@ -155,7 +155,7 @@ export default function AboutPage({ onNavigate }) {
               <span>Our Operating Philosophy</span>
             </div>
             <h2 className="section-title">
-              Why Sri Harish Sets the Industry Standard
+              Why Sri Hrish Sets the Industry Standard
             </h2>
             <p className="section-subtitle">
               Every stage of production—from raw material selection to final on-site crane erection—is supervised by founder BS. Kannan and our senior masons.

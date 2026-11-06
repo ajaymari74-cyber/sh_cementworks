@@ -121,7 +121,7 @@ export default function ProductsPage({ onNavigate, onSelectProductForEnquiry }) 
               <thead>
                 <tr>
                   <th>Performance Metric</th>
-                  <th className="highlight-col">Sri Harish Precast RCC System</th>
+                  <th className="highlight-col">Sri Hrish Precast RCC System</th>
                   <th>Traditional Brick & Mortar Wall</th>
                 </tr>
               </thead>

@@ -19,7 +19,7 @@ const CLIENTS_DATA = [
     role: 'Commercial Plot Developer',
     image: '/images/testimonila/client_ajay_m.jpg',
     stars: 5,
-    quote: 'Sri Harish Cement Works supplied high-grade precast compound walls for our layout in Tenkasi. BS. Kannan supervised the entire vertical alignment and the installation was completed in just 2 days. Heavy-duty quality with zero mortar mess!'
+    quote: 'Sri Hrish Cement Works supplied high-grade precast compound walls for our layout in Tenkasi. BS. Kannan supervised the entire vertical alignment and the installation was completed in just 2 days. Heavy-duty quality with zero mortar mess!'
   },
   {
     id: 'kannan',
@@ -64,7 +64,7 @@ const CLIENTS_DATA = [
     role: 'Residential Layout Secretary',
     image: '/images/testimonila/client_simiyon_b.jpg',
     stars: 5,
-    quote: 'Exceptional structural strength with M25 high-grade concrete pillars. Withstood seasonal monsoons without any tilt or crack. Sri Harish Cement Works is the top choice for permanent plot security.'
+    quote: 'Exceptional structural strength with M25 high-grade concrete pillars. Withstood seasonal monsoons without any tilt or crack. Sri Hrish Cement Works is the top choice for permanent plot security.'
   }
 ];
 

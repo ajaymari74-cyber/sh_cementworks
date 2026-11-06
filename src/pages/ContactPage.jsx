@@ -16,7 +16,7 @@ export default function ContactPage({ onNavigate, prefilledProduct }) {
   const FAQS = [
     {
       q: 'How fast can a precast compound wall be installed on my plot?',
-      a: 'A standard Sri Harish Precasting installation crew erects between 350 to 500 running feet of compound wall per day. For example, a typical 2,000 sq.ft. residential plot perimeter (approx. 180 running feet) is fully completed in less than one working day!'
+      a: 'A standard Sri Hrish Precasting installation crew erects between 350 to 500 running feet of compound wall per day. For example, a typical 2,000 sq.ft. residential plot perimeter (approx. 180 running feet) is fully completed in less than one working day!'
     },
     {
       q: 'Does a precast concrete wall require plastering or annual painting?',
@@ -51,7 +51,7 @@ export default function ContactPage({ onNavigate, prefilledProduct }) {
             <span className="crumb-current">Contact Us</span>
           </div>
           <h1 className="page-hero-title">
-            Contact Sri Harish Cement Works & Factory Yard
+            Contact Sri Hrish Cement Works & Factory Yard
           </h1>
           <p className="page-hero-subtitle">
             Get in touch directly with Managing Director BS. Kannan and our engineering team for instant quotations, site survey bookings, or technical precast consultations.
@@ -157,7 +157,7 @@ export default function ContactPage({ onNavigate, prefilledProduct }) {
           <div className="map-embed-wrapper">
             <div className="map-responsive-frame">
               <iframe
-                title="Sri Harish Cement Works Tenkasi Location"
+                title="Sri Hrish Cement Works Tenkasi Location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63133.40742188172!2d77.26252156828552!3d8.961022204780826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0429c0f5f7f3cb%3A0x67db23a54b41ad77!2sTenkasi%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin"
                 width="100%"
                 height="420"
@@ -170,7 +170,7 @@ export default function ContactPage({ onNavigate, prefilledProduct }) {
             
             <div className="map-directions-bar">
               <div className="map-directions-info">
-                <strong>Sri Harish Cement Works & Precasting Yard</strong>
+                <strong>Sri Hrish Cement Works & Precasting Yard</strong>
                 <span>Tenkasi Industrial Belt, Tamil Nadu 627811</span>
               </div>
               <a

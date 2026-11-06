@@ -26,11 +26,11 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
           <div className="footer-brand-col">
             <img
               src="/images/logo/logoforbody.png"
-              alt="SriHarish Cement Works"
+              alt="SriHrish Cement Works"
               className="footer-logo-img"
               onError={(e) => {
                 e.target.onerror = null;
-                e.target.src = "/images/logo/Sri Harish url logo (1).png";
+                e.target.src = "/images/logo/Sri Hrish url logo (1).png";
               }}
             />
             <p className="footer-brand-desc">
@@ -44,7 +44,7 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-social-link"
-                title="Follow SriHarish Cement Works on Instagram"
+                title="Follow SriHrish Cement Works on Instagram"
                 aria-label="Instagram"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -106,7 +106,7 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
                 <a onClick={() => handleNavClick('products')}>Manufactured Products</a>
               </li>
               <li className="footer-link-item">
-                <a onClick={() => handleNavClick('why-choose')}>Why Choose Sri Harish</a>
+                <a onClick={() => handleNavClick('why-choose')}>Why Choose Sri Hrish</a>
               </li>
               <li className="footer-link-item">
                 <a onClick={() => handleNavClick('testimonials')}>Client Testimonials</a>
@@ -146,7 +146,7 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <strong className="footer-contact-title">SriHarish Cement Works</strong>
+                  <strong className="footer-contact-title">SriHrish Cement Works</strong>
                   <p className="footer-contact-address">
                     123/ 36D, Kottai Madan Kovil Street,<br />
                     Vivekananthar Colony, Azath Nagar,<br />
@@ -199,7 +199,7 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
         {/* Bottom Bar: Copyright & Credits */}
         <div className="footer-bottom-bar">
           <div className="footer-copyright">
-            © 2026 <strong>SriHarish cement works</strong>. All rights reserved.
+            © 2026 <strong>SriHrish cement works</strong>. All rights reserved.
           </div>
 
           <div className="developer-credit-badge">

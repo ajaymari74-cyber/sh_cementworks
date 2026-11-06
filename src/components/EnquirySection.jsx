@@ -46,7 +46,7 @@ export default function EnquirySection({ prefilledProduct }) {
 
   const generateWhatsAppUrl = () => {
     const text = encodeURIComponent(
-      `Hello BS. Kannan (Managing Director, Sri Harish Cement Works),\n\n` +
+      `Hello BS. Kannan (Managing Director, Sri Hrish Cement Works),\n\n` +
       `I would like to request an official consultation and site survey quotation:\n` +
       (fullName ? `• Name: ${fullName}\n` : '') +
       `• Phone: ${phoneNumber || 'Provided via website'}\n` +

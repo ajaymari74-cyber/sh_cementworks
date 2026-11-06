@@ -60,7 +60,7 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
         onNavigate={onNavigate}
       />
 
-      {/* 2. Leadership & About Sri Harish Precasting Preview */}
+      {/* 2. Leadership & About Sri Hrish Precasting Preview */}
       <OwnerSection
         onNavigateAbout={() => onNavigate('about')}
         onOpenAboutModal={onOpenAboutModal}
@@ -133,7 +133,7 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
         </div>
       </section>
 
-      {/* 5. Why Choose Sri Harish Cement Works? (Bento Grid) */}
+      {/* 5. Why Choose Sri Hrish Cement Works? (Bento Grid) */}
       <WhyChooseSection />
 
       {/* 6. Real Site Photography Minimal Preview (Pure Images Only - No Place Names) */}
@@ -167,7 +167,7 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
                 <div className="home-minimal-photo-frame">
                   <img
                     src={item.src}
-                    alt="Sri Harish Precast Wall Installation"
+                    alt="Sri Hrish Precast Wall Installation"
                     className="home-minimal-photo-img"
                     loading="lazy"
                   />

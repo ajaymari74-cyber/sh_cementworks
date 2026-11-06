@@ -8,25 +8,25 @@ const SLIDES_DATA = [
     id: 'sliding-img1',
     fileName: 'sliding-img1.png',
     image: '/images/sliding images/sliding-img1.png',
-    alt: 'Sri Harish Precasting - Project Installation 1',
+    alt: 'Sri Hrish Precasting - Project Installation 1',
   },
   {
     id: 'sliding-img2',
     fileName: 'sliding-img2.png',
     image: '/images/sliding images/sliding-img2.png',
-    alt: 'Sri Harish Precasting - Project Installation 2',
+    alt: 'Sri Hrish Precasting - Project Installation 2',
   },
   {
     id: 'sliding-img3',
     fileName: 'sliding-img3.png',
     image: '/images/sliding images/sliding-img3.png',
-    alt: 'Sri Harish Precasting - Project Installation 3',
+    alt: 'Sri Hrish Precasting - Project Installation 3',
   },
   {
     id: 'sliding-img4',
     fileName: 'sliding-img4.png',
     image: '/images/sliding images/sliding-img4.png',
-    alt: 'Sri Harish Precasting - Project Installation 4',
+    alt: 'Sri Hrish Precasting - Project Installation 4',
   }
 ];
 
@@ -91,7 +91,7 @@ export default function HeroSlider() {
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      aria-label="Sri Harish Precasting Visual Showcase"
+      aria-label="Sri Hrish Precasting Visual Showcase"
     >
       {/* Pure Visual Viewport: Images 100% visible, zero text overlays */}
       <div className="hero-pure-viewport">

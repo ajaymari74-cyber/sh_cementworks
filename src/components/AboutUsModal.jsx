@@ -30,7 +30,7 @@ export default function AboutUsModal({ isOpen, onClose, onOpenEnquiry }) {
               <span>Official Corporate Profile</span>
             </div>
             <h2 style={{ fontSize: '1.9rem', color: 'var(--c-navy)', margin: 0 }}>
-              About SriHarish Cement Works
+              About SriHrish Cement Works
             </h2>
             <p style={{ color: 'var(--c-blue)', fontSize: '0.94rem', fontWeight: 600, marginTop: '4px' }}>
               Founded & Guided by BS. Kannan • Ambai Main Road, Tenkasi, Tamil Nadu
@@ -38,7 +38,7 @@ export default function AboutUsModal({ isOpen, onClose, onOpenEnquiry }) {
           </div>
           <img
             src="/images/logo/logoforbody.png"
-            alt="SriHarish Logo"
+            alt="SriHrish Logo"
             style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
           />
         </div>
@@ -51,7 +51,7 @@ export default function AboutUsModal({ isOpen, onClose, onOpenEnquiry }) {
               Our Handcrafted Precasting Heritage
             </h3>
             <p style={{ color: 'var(--c-text-secondary)', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: '12px' }}>
-              SriHarish Cement Works was established 5 years ago in Tenkasi with a clear, ambitious mission: delivering permanent, high-strength precast compound walls through professional human craftsmanship and personal quality oversight.
+              SriHrish Cement Works was established 5 years ago in Tenkasi with a clear, ambitious mission: delivering permanent, high-strength precast compound walls through professional human craftsmanship and personal quality oversight.
             </p>
             <p style={{ color: 'var(--c-text-secondary)', fontSize: '0.94rem', lineHeight: 1.7 }}>
               Spearheaded and closely monitored by founder <strong>BS. Kannan</strong>, our factory is powered entirely by skilled professional human workers and experienced masons. Every single casting mold, steel cage alignment, and water curing cycle is personally inspected by BS. Kannan on-site to guarantee zero-defect M20 and M25 structural engineering compliance.
