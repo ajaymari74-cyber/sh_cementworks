@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import '../styles/components/BrochureModal.css';
 import { 
   FileText, 
   Download, 
@@ -14,6 +15,7 @@ import {
   ArrowRight,
   ShieldCheck
 } from 'lucide-react';
+import { apiUrl, submitBrochureLead } from '../services/api';
 
 export default function BrochureModal({ isOpen, onClose }) {
   // Step: 'form' | 'success'
@@ -29,6 +31,7 @@ export default function BrochureModal({ isOpen, onClose }) {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showTechnicalSpecs, setShowTechnicalSpecs] = useState(false);
+  const [brochurePdfUrl, setBrochurePdfUrl] = useState('/api/public/brochure/default-pdf');
 
   if (!isOpen) return null;
 
@@ -58,13 +61,13 @@ export default function BrochureModal({ isOpen, onClose }) {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
 
-    // Save lead to localStorage for persistence
+    // Save lead to localStorage AND sync to CRM backend
     try {
       const existingLeads = JSON.parse(localStorage.getItem('sh_brochure_leads') || '[]');
       existingLeads.push({
@@ -76,20 +79,17 @@ export default function BrochureModal({ isOpen, onClose }) {
       // Storage fallback
     }
 
-    // Simulate snappy submission and switch to success state
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setStep('success');
+    try {
+      const res = await submitBrochureLead(formData);
+      if (res?.brochureUrl) {
+        setBrochurePdfUrl(res.brochureUrl);
+      }
+    } catch {
+      // Offline fallback keeps working
+    }
 
-      // Auto-trigger window print / PDF save after a short pause if desired
-      setTimeout(() => {
-        try {
-          window.print();
-        } catch {
-          // Fallback
-        }
-      }, 600);
-    }, 600);
+    setIsSubmitting(false);
+    setStep('success');
   };
 
   const handlePrint = () => {
@@ -313,12 +313,22 @@ export default function BrochureModal({ isOpen, onClose }) {
 
             {/* Action Buttons */}
             <div className="brochure-success-actions">
-              <button
+              <a
                 className="btn btn-primary brochure-action-btn"
+                href={apiUrl(brochurePdfUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Download size={18} />
+                <span>Download Official PDF Catalog</span>
+              </a>
+
+              <button
+                className="btn btn-secondary brochure-action-btn"
                 onClick={handlePrint}
               >
                 <Printer size={18} />
-                <span>Save / Print PDF Brochure</span>
+                <span>Print Summary</span>
               </button>
 
               <button

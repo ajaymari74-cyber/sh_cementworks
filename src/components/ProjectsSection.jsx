@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import '../styles/components/ProjectsSection.css';
 import { 
   Camera, 
   Maximize2, 
@@ -27,7 +28,17 @@ const GALLERY_IMAGES = [
   { id: 15, src: '/images/tn_plot_layout_compound_1792642029020.jpg', alt: 'Precast compound wall installation photo 15' },
 ];
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ projectImages }) {
+  const galleryList = projectImages?.length
+    ? projectImages.map((p) => ({
+        id: p.id,
+        src: p.imageUrl || p.src,
+        alt: p.caption || p.title || 'Precast installation photo',
+        stageLabel: p.stageLabel,
+        location: p.location,
+      }))
+    : GALLERY_IMAGES;
+
   // Mode state: 'album' (one-by-one scrolling showcase) or 'all' (grid photo wall)
   const [viewMode, setViewMode] = useState('album');
   // Current active index in album carousel
@@ -38,8 +49,9 @@ export default function ProjectsSection() {
   const [isPaused, setIsPaused] = useState(false);
   const albumTimerRef = useRef(null);
 
-  const totalPhotos = GALLERY_IMAGES.length;
-  const activeImage = GALLERY_IMAGES[currentAlbumIdx];
+  const totalPhotos = galleryList.length;
+  const safeAlbumIdx = currentAlbumIdx >= totalPhotos ? 0 : currentAlbumIdx;
+  const activeImage = galleryList[safeAlbumIdx];
 
   const handleAlbumNext = useCallback(() => {
     setCurrentAlbumIdx((prev) => (prev + 1) % totalPhotos);
@@ -173,10 +185,10 @@ export default function ProjectsSection() {
               {/* Central Active Photo Card (Pure Image Only) */}
               <div 
                 className="album-active-photo-card"
-                onClick={() => setActivePhotoIdx(currentAlbumIdx)}
+                onClick={() => setActivePhotoIdx(safeAlbumIdx)}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setActivePhotoIdx(currentAlbumIdx)}
+                onKeyDown={(e) => e.key === 'Enter' && setActivePhotoIdx(safeAlbumIdx)}
                 aria-label="Open full size photo preview"
               >
                 <div className="album-photo-frame">
@@ -196,7 +208,7 @@ export default function ProjectsSection() {
                 {/* Minimal Counter Strip */}
                 <div className="album-card-caption-bar minimal-bar">
                   <div className="album-counter-badge">
-                    <span className="cur-idx">Photo {String(currentAlbumIdx + 1).padStart(2, '0')}</span>
+                    <span className="cur-idx">Photo {String(safeAlbumIdx + 1).padStart(2, '0')}</span>
                     <span className="sep">/</span>
                     <span className="total-idx">{String(totalPhotos).padStart(2, '0')}</span>
                   </div>
@@ -218,11 +230,11 @@ export default function ProjectsSection() {
             {/* Bottom Filmstrip Thumbnails */}
             <div className="album-filmstrip-strip">
               <div className="album-filmstrip-track">
-                {GALLERY_IMAGES.map((imgItem, idx) => (
+                {galleryList.map((imgItem, idx) => (
                   <button
                     key={imgItem.id}
                     type="button"
-                    className={`album-thumb-card ${idx === currentAlbumIdx ? 'active-thumb' : ''}`}
+                    className={`album-thumb-card ${idx === safeAlbumIdx ? 'active-thumb' : ''}`}
                     onClick={() => setCurrentAlbumIdx(idx)}
                     aria-label={`Select photo ${idx + 1}`}
                   >
@@ -251,7 +263,7 @@ export default function ProjectsSection() {
         {viewMode === 'all' && (
           <div className="gallery-all-grid-wrapper">
             <div className="projects-pure-gallery-grid">
-              {GALLERY_IMAGES.map((imgItem, idx) => (
+              {galleryList.map((imgItem, idx) => (
                 <div
                   key={imgItem.id}
                   className="gallery-photo-card pure-image-card"
@@ -331,8 +343,8 @@ export default function ProjectsSection() {
           {/* Center Stage Image */}
           <div className="lightbox-stage-container" onClick={(e) => e.stopPropagation()}>
             <img
-              src={GALLERY_IMAGES[activePhotoIdx].src}
-              alt={GALLERY_IMAGES[activePhotoIdx].alt}
+              src={galleryList[activePhotoIdx]?.src}
+              alt={galleryList[activePhotoIdx]?.alt}
               className="lightbox-main-img"
             />
           </div>

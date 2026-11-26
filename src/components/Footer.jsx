@@ -1,4 +1,5 @@
 import React from 'react';
+import '../styles/components/Footer.css';
 import {
   Phone,
   MapPin,
@@ -7,7 +8,7 @@ import {
   MessageSquare
 } from 'lucide-react';
 
-export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
+export default function Footer({ siteLogo = '/images/logo/logoforbody.png', onOpenBrochure, onOpenEnquiry, onNavigate }) {
   const handleNavClick = (sectionId) => {
     if (onNavigate) {
       onNavigate(sectionId);
@@ -25,7 +26,7 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
           {/* Col 1: Brand & Socials */}
           <div className="footer-brand-col">
             <img
-              src="/images/logo/logoforbody.png"
+              src={siteLogo}
               alt="SriHrish Cement Works"
               className="footer-logo-img"
               onError={(e) => {
@@ -113,6 +114,18 @@ export default function Footer({ onOpenBrochure, onOpenEnquiry, onNavigate }) {
               </li>
               <li className="footer-link-item">
                 <a onClick={() => handleNavClick('contact')}>Instant Cost Estimator</a>
+              </li>
+              <li className="footer-link-item">
+                <a onClick={() => handleNavClick('checkout')}>Order Online & State Shipping</a>
+              </li>
+              <li className="footer-link-item">
+                <a onClick={() => handleNavClick('profile')}>Customer Login & Profile</a>
+              </li>
+              <li className="footer-link-item">
+                <a onClick={() => handleNavClick('my-orders')}>My Orders & Invoice PDF</a>
+              </li>
+              <li className="footer-link-item">
+                <a onClick={() => handleNavClick('admin')}>Business CRM Portal</a>
               </li>
             </ul>
           </div>

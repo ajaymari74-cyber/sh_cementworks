@@ -1,5 +1,6 @@
 import React from 'react';
 import { Award, CheckCircle2 } from 'lucide-react';
+import '../styles/components/WhyChooseSection.css';
 
 const ROW_ONE_ITEMS = [
   {

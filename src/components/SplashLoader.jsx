@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import '../styles/components/SplashLoader.css';
 
 /**
  * ULTRA-LUXURY BRAND PRELOADER FOR SRI HRISH CEMENT WORKS

@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MessageSquarePlus, X } from 'lucide-react';
+import '../styles/components/TestimonialsSection.css';
+import { submitReview } from '../services/api';
 
 /* --------------------------------------------------------------------------
    CELESTIAL CONSTELLATION TESTIMONIALS (MATCHING REFERENCE DESIGN)
@@ -85,25 +87,42 @@ const DECORATIVE_PINS = [
   { left: '74%', top: '72%', size: 26 }  // Lower right space
 ];
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ reviews }) {
+  const activeReviews = reviews?.length ? reviews : CLIENTS_DATA;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
+  const [reviewForm, setReviewForm] = useState({ name: '', location: '', role: '', stars: 5, quote: '' });
+  const [reviewStatus, setReviewStatus] = useState('');
   const timerRef = useRef(null);
 
-  const activeClient = CLIENTS_DATA[currentIndex];
+  const safeIdx = currentIndex >= activeReviews.length ? 0 : currentIndex;
+  const activeClient = activeReviews[safeIdx];
 
-  // The 5 other clients to populate the 5 perimeter satellite slots
-  const orbitingClients = CLIENTS_DATA
+  // The other clients to populate the 5 perimeter satellite slots
+  const orbitingClients = activeReviews
     .map((client, originalIdx) => ({ client, originalIdx }))
-    .filter(({ originalIdx }) => originalIdx !== currentIndex);
+    .filter(({ originalIdx }) => originalIdx !== safeIdx)
+    .slice(0, SATELLITE_SLOTS.length);
 
   const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % CLIENTS_DATA.length);
-  }, []);
+    setCurrentIndex((prev) => (prev + 1) % activeReviews.length);
+  }, [activeReviews.length]);
 
   const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + CLIENTS_DATA.length) % CLIENTS_DATA.length);
-  }, []);
+    setCurrentIndex((prev) => (prev - 1 + activeReviews.length) % activeReviews.length);
+  }, [activeReviews.length]);
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await submitReview(reviewForm);
+      setReviewStatus(res.message || 'Review submitted for approval!');
+      setReviewForm({ name: '', location: '', role: '', stars: 5, quote: '' });
+    } catch (err) {
+      setReviewStatus(err.message || 'Could not submit review right now.');
+    }
+  };
 
   // Auto-advance carousel every 5 seconds unless paused
   useEffect(() => {
@@ -254,14 +273,14 @@ export default function TestimonialsSection() {
 
             {/* Carousel Pagination Dots inside Card matching Screenshot */}
             <div className="celestial-pagination-dots" role="tablist" aria-label="Client reviews pagination">
-              {CLIENTS_DATA.map((client, dotIdx) => (
+              {activeReviews.map((client, dotIdx) => (
                 <button
                   key={client.id}
                   type="button"
                   role="tab"
-                  aria-selected={currentIndex === dotIdx}
+                  aria-selected={safeIdx === dotIdx}
                   aria-label={`Show testimonial from ${client.name}`}
-                  className={`celestial-dot-btn ${currentIndex === dotIdx ? 'active' : ''}`}
+                  className={`celestial-dot-btn ${safeIdx === dotIdx ? 'active' : ''}`}
                   onClick={() => setCurrentIndex(dotIdx)}
                 />
               ))}
@@ -294,7 +313,84 @@ export default function TestimonialsSection() {
             </button>
           </div>
         </div>
+
+        {/* Share Review CTA */}
+        <div style={{ textAlign: 'center', marginTop: '24px' }}>
+          <button
+            type="button"
+            className="btn btn-outline"
+            style={{ color: '#fff', borderColor: 'rgba(255,255,255,0.28)', background: 'rgba(255,255,255,0.06)' }}
+            onClick={() => {
+              setReviewStatus('');
+              setReviewModalOpen(true);
+            }}
+          >
+            <MessageSquarePlus size={16} />
+            <span>Write a Customer Review</span>
+          </button>
+        </div>
       </div>
+
+      {reviewModalOpen && (
+        <div className="modal-backdrop" onClick={() => setReviewModalOpen(false)}>
+          <div
+            className="modal-content-card"
+            onClick={(e) => e.stopPropagation()}
+            style={{ maxWidth: '520px', padding: '28px', background: '#fff', color: '#0f172a' }}
+          >
+            <button className="modal-close-btn" onClick={() => setReviewModalOpen(false)} aria-label="Close">
+              <X size={20} />
+            </button>
+            <h3 style={{ margin: '0 0 6px', fontSize: '1.35rem' }}>Share Your Experience</h3>
+            <p style={{ margin: '0 0 18px', fontSize: '0.9rem', color: '#64748b' }}>
+              Your review helps property owners across Tamil Nadu & Kerala choose Sri Hrish Cement Works.
+            </p>
+            <form onSubmit={handleReviewSubmit} style={{ display: 'grid', gap: '12px' }}>
+              <input
+                type="text"
+                required
+                placeholder="Your Full Name *"
+                value={reviewForm.name}
+                onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
+                style={{ padding: '10px 12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+              />
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                <input
+                  type="text"
+                  required
+                  placeholder="Town / District *"
+                  value={reviewForm.location}
+                  onChange={(e) => setReviewForm({ ...reviewForm, location: e.target.value })}
+                  style={{ padding: '10px 12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                />
+                <select
+                  value={reviewForm.stars}
+                  onChange={(e) => setReviewForm({ ...reviewForm, stars: Number(e.target.value) })}
+                  style={{ padding: '10px 12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+                >
+                  <option value={5}>5 Stars ★★★★★</option>
+                  <option value={4}>4 Stars ★★★★</option>
+                  <option value={3}>3 Stars ★★★</option>
+                </select>
+              </div>
+              <textarea
+                rows={3}
+                required
+                placeholder="Write your feedback about our precast wall / ring / service *"
+                value={reviewForm.quote}
+                onChange={(e) => setReviewForm({ ...reviewForm, quote: e.target.value })}
+                style={{ padding: '10px 12px', borderRadius: '8px', border: '1px solid #cbd5e1', resize: 'vertical' }}
+              />
+              {reviewStatus && (
+                <div style={{ padding: '10px', borderRadius: '8px', background: '#ecfdf5', color: '#065f46', fontSize: '0.88rem' }}>
+                  {reviewStatus}
+                </div>
+              )}
+              <button type="submit" className="btn btn-primary">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

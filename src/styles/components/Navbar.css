@@ -1,0 +1,647 @@
+/* --------------------------------------------------------------------------
+   NAVBAR (CURRENT TRENDING FLOATING FROSTED GLASS HEADER - PROMINENT LOGO)
+   -------------------------------------------------------------------------- */
+.navbar-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 2px 14px rgba(7, 3, 26, 0.04);
+}
+
+.navbar-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.99);
+  box-shadow: 0 10px 30px -10px rgba(7, 3, 26, 0.1);
+  border-bottom: 1px solid rgba(78, 63, 110, 0.15);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Brand Logo - Crisp, Prominent & High Clarity */
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  padding: 4px 0;
+}
+
+.brand-logo-img {
+  height: 70px;
+  max-height: 74px;
+  width: auto;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.06));
+  transition: transform var(--tr-fast);
+}
+
+.brand-logo-wrap:hover .brand-logo-img {
+  transform: scale(1.03);
+}
+
+/* Desktop Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  padding: 9px 18px;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-link:hover {
+  color: #4e3f6e;
+  background: rgba(78, 63, 110, 0.06);
+}
+
+.nav-link.active {
+  color: #4e3f6e;
+  background: rgba(78, 63, 110, 0.09);
+  font-weight: 700;
+}
+
+.nav-active-indicator {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 3px;
+  background: #4e3f6e;
+  border-radius: 9999px;
+}
+
+/* Nav Actions */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Header Menu Pill Button (Quick Launcher for Left Dock) */
+.nav-dock-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #181524;
+  color: #ffffff;
+  border: 1.5px solid rgba(139, 92, 246, 0.4);
+  border-radius: 9999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(7, 3, 26, 0.12);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.nav-dock-pill-btn:hover,
+.nav-dock-pill-btn.active {
+  background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 18px rgba(139, 92, 246, 0.4);
+  transform: translateY(-1px);
+}
+
+.nav-dock-pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulseGreenDot 2s infinite ease-in-out;
+}
+
+@keyframes pulseGreenDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.8; }
+}
+
+.nav-dock-pill-text {
+  font-family: var(--font-heading, inherit);
+  color: #ffffff;
+}
+
+.nav-dock-pill-arrow {
+  font-size: 0.72rem;
+  color: #dbdeed;
+  transition: transform 0.2s ease;
+}
+
+.nav-phone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  background: #fff5fd;
+  border: 1.5px solid #dbdeed;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #07031a;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nav-phone-chip:hover {
+  background: #EFF6FF;
+  border-color: #4e3f6e;
+  color: #4e3f6e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(78, 63, 110, 0.14);
+}
+
+.phone-icon-pulse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #DCFCE7;
+  color: #059669;
+}
+
+.nav-cta-btn {
+  padding: 11px 22px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-toggle-btn {
+  display: none;
+  background: #F1F5F9;
+  border: 1px solid #dbdeed;
+  color: #07031a;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.mobile-toggle-btn:hover {
+  background: #dbdeed;
+  color: #4e3f6e;
+}
+
+/* ==========================================================================
+   FLOATING LEFT DOCK NAVIGATION SYSTEM (MATCHING 3 USER ATTACHED SCREENSHOTS)
+   - State 1 (Image 1): Collapsed curved tab docked on left edge with ▶ & neon gradient
+   - State 2 (Image 2): Expanded vertical column of 6 circular buttons with ◀ collapse arrow
+   - State 3 (Image 3): Hover on any circular button expands to rounded pill with text
+   ========================================================================== */
+
+/* 1. Collapsed State: Curved Tab Docked on Left Viewport Edge (Image 1) */
+.dock-collapsed-tab {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 180px;
+  background: rgba(18, 14, 28, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: none;
+  border-radius: 0 38px 38px 0;
+  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.45), 0 0 16px rgba(139, 92, 246, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 9998;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 5px;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.3s ease,
+              box-shadow 0.3s ease,
+              opacity 0.25s ease;
+  user-select: none;
+}
+
+.dock-collapsed-tab:hover {
+  width: 42px;
+  background: rgba(26, 20, 42, 0.98);
+  box-shadow: 6px 0 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(139, 92, 246, 0.45);
+}
+
+.dock-collapsed-tab.dock-hidden {
+  transform: translate3d(-105%, -50%, 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Luminous Vertical Gradient Accent Line along the curved right edge (Image 1) */
+.dock-tab-gradient-line {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: 0;
+  width: 3px;
+  border-radius: 0 38px 38px 0;
+  background: linear-gradient(180deg, #a855f7 0%, #6366f1 50%, #3b82f6 100%);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.8), 0 0 6px rgba(59, 130, 246, 0.6);
+  transition: width 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dock-collapsed-tab:hover .dock-tab-gradient-line {
+  width: 3.5px;
+  box-shadow: 0 0 16px rgba(168, 85, 247, 1), 0 0 10px rgba(59, 130, 246, 0.9);
+}
+
+/* Small White Right-Facing Arrow (▶) inside tab */
+.dock-tab-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.dock-collapsed-tab:hover .dock-tab-arrow {
+  transform: translateX(3px);
+}
+
+/* 2. Expanded Drawer: 6 Circular Buttons Stack (Image 2) */
+.dock-expanded-drawer {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  transform: translate3d(-130%, -50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+}
+
+.dock-expanded-drawer.is-open {
+  transform: translate3d(0, -50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Purple Left-Facing Collapse Arrow Button (◀) - Image 2 */
+.dock-collapse-btn {
+  background: rgba(20, 16, 32, 0.88);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  color: #c084fc;
+  width: 26px;
+  height: 42px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+.dock-collapse-btn:hover {
+  background: #8b5cf6;
+  color: #ffffff;
+  border-color: #a855f7;
+  transform: translateX(-2px);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.65);
+}
+
+/* Vertical Column of 6 Items */
+.dock-items-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* Individual Navigation Button */
+.dock-item-btn {
+  position: relative;
+  height: 54px;
+  width: 54px;
+  min-width: 54px;
+  border-radius: 50%;
+  background: #181524;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 0 0 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: width 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              min-width 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              padding 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-radius 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.3s ease,
+              box-shadow 0.3s ease,
+              transform 0.25s ease,
+              border-color 0.25s ease;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Active Circular Button (Image 2 Home item) */
+.dock-item-btn.active {
+  background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.65), 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* 3. Hover Expansion: Pill Button with Radiant Gradient & Uppercase Label (Image 3) */
+.dock-item-btn:hover,
+.dock-item-btn.hovered {
+  width: auto;
+  min-width: 155px;
+  max-width: 250px;
+  border-radius: 9999px;
+  padding: 0 24px 0 16px;
+  background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%) !important;
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.58), 0 0 16px rgba(59, 130, 246, 0.45) !important;
+  transform: translateX(4px);
+}
+
+/* Left Icon Container */
+.dock-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: transform 0.2s ease;
+}
+
+.dock-item-btn:hover .dock-item-icon,
+.dock-item-btn.hovered .dock-item-icon {
+  transform: scale(1.06);
+}
+
+/* Uppercase Text Label inside Pill (Image 3) */
+.dock-item-label {
+  display: inline-block;
+  font-family: var(--font-heading, inherit);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-left: 0;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease,
+              max-width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              margin-left 0.25s ease,
+              transform 0.25s ease;
+  pointer-events: none;
+}
+
+.dock-item-btn:hover .dock-item-label,
+.dock-item-btn.hovered .dock-item-label {
+  opacity: 1;
+  max-width: 180px;
+  margin-left: 12px;
+  transform: translateX(0);
+}
+
+/* Dimmed backdrop when dock is expanded */
+.dock-backdrop-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 3, 26, 0.42);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 9997;
+  animation: fadeInOverlay 0.25s ease;
+}
+
+/* Mobile Drawer (High-End Side Drawer) */
+.mobile-menu-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: min(85vw, 360px);
+  height: 100vh;
+  background: #FFFFFF;
+  z-index: 1050;
+  padding: 24px;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-menu-drawer.open {
+  right: 0;
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dbdeed;
+}
+
+.mobile-drawer-close {
+  background: #F1F5F9;
+  border: none;
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-drawer-close:hover {
+  color: #07031a;
+  background: #dbdeed;
+}
+
+.mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  flex: 1;
+}
+
+.mobile-nav-link {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1E293B;
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-link:hover, .mobile-nav-link.active {
+  background: rgba(78, 63, 110, 0.08);
+  color: #4e3f6e;
+  font-weight: 700;
+}
+
+.mobile-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #dbdeed;
+}
+
+.mobile-quick-call {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fff5fd;
+  border: 1px solid #dbdeed;
+  border-radius: 12px;
+  color: #07031a;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.mobile-quote-btn {
+  width: 100%;
+  padding: 13px 20px;
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1040;
+  animation: fadeInOverlay 0.25s ease;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1024px) {
+  .nav-links, .nav-phone-chip {
+    display: none;
+  }
+  .mobile-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 66px;
+  }
+  .brand-logo-img {
+    height: 44px;
+    max-height: 46px;
+  }
+  .nav-cta-btn {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+  .nav-dock-pill-btn {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+  /* On touch & mobile viewports, hide the fixed left edge tab so it never obstructs reading or scrolling */
+  .dock-collapsed-tab,
+  .dock-expanded-drawer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 580px) {
+  :root {
+    --nav-height: 60px;
+  }
+  .nav-actions {
+    gap: 8px;
+  }
+  /* Hide the duplicate menu pill on phones; user has the dedicated hamburger menu */
+  .nav-dock-pill-btn {
+    display: none !important;
+  }
+  .brand-logo-img {
+    height: 38px;
+    max-height: 40px;
+  }
+  .nav-cta-btn {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+  .mobile-toggle-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo-img {
+    height: 34px;
+    max-height: 36px;
+  }
+  .nav-cta-btn {
+    padding: 6px 9px;
+    font-size: 0.72rem;
+  }
+}
+

@@ -1,0 +1,497 @@
+/* --------------------------------------------------------------------------
+   CORPORATE ENQUIRY & ENGINEERING CONSULTATION DESK
+   Palette: #07031a | #2c213d | #07031a | #4e3f6e | #6c5f74
+   -------------------------------------------------------------------------- */
+.corporate-enquiry-section {
+  background-color: var(--c-dark-bg);
+  position: relative;
+}
+
+.corporate-enquiry-wrapper {
+  background: #FFFFFF;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  padding: 44px;
+  box-shadow: var(--shadow-lg);
+}
+
+.corporate-enquiry-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Left Column: Direct Engineering Desk */
+.corporate-desk-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.corporate-desk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(78, 63, 110, 0.08);
+  color: var(--c-blue);
+  border: 1px solid rgba(78, 63, 110, 0.2);
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  width: fit-content;
+}
+
+.corporate-desk-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--c-navy);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.corporate-desk-lead {
+  font-size: 0.94rem;
+  color: var(--c-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Guarantees List */
+.corporate-guarantees-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.corporate-guarantee-card {
+  display: flex;
+  gap: 14px;
+  background: #fff5fd;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  transition: all var(--tr-fast);
+}
+
+.corporate-guarantee-card:hover {
+  border-color: var(--c-blue);
+  box-shadow: 0 4px 14px rgba(78, 63, 110, 0.08);
+}
+
+.guarantee-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(78, 63, 110, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.guarantee-content h4 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--c-navy);
+  margin-bottom: 4px;
+}
+
+.guarantee-content p {
+  font-size: 0.84rem;
+  color: var(--c-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Founder Direct Box */
+.founder-direct-box {
+  background: #07031a;
+  background-image: radial-gradient(circle at 80% 20%, rgba(78, 63, 110, 0.35) 0%, #07031a 100%);
+  border: 1.5px solid rgba(108, 95, 116, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  color: #FFFFFF;
+}
+
+.founder-direct-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.founder-avatar-initials {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4e3f6e 0%, #6c5f74 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(78, 63, 110, 0.6);
+  flex-shrink: 0;
+}
+
+.founder-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.founder-role {
+  font-size: 0.80rem;
+  color: #6c5f74;
+  font-weight: 600;
+}
+
+.founder-actions-row {
+  display: flex;
+  gap: 10px;
+}
+
+.founder-call-btn,
+.founder-whatsapp-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--tr-fast);
+}
+
+.founder-call-btn {
+  background: #4e3f6e;
+  color: #FFFFFF;
+  border: 1px solid #38BDF8;
+}
+
+.founder-call-btn:hover {
+  background: #07031a;
+  box-shadow: 0 4px 14px rgba(78, 63, 110, 0.5);
+}
+
+.founder-whatsapp-btn {
+  background: rgba(22, 163, 74, 0.15);
+  color: #4ADE80;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+.founder-whatsapp-btn:hover {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+
+/* Right Column: Executive Quote Request Form */
+.corporate-form-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.corporate-form-card {
+  background: #fff5fd;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 30px;
+}
+
+.corporate-form-header {
+  margin-bottom: 22px;
+}
+
+.corporate-form-header h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--c-navy);
+  margin-bottom: 6px;
+}
+
+.corporate-form-header p {
+  font-size: 0.86rem;
+  color: var(--c-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.corporate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-select {
+  width: 100%;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-md);
+  color: var(--c-text-primary);
+  font-size: 0.90rem;
+  outline: none;
+  transition: all var(--tr-fast);
+  cursor: pointer;
+}
+
+.form-select:focus {
+  border-color: var(--c-blue);
+  box-shadow: 0 0 0 3px rgba(78, 63, 110, 0.12);
+}
+
+.req {
+  color: #EF4444;
+}
+
+.corporate-form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.submit-corporate-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.corporate-whatsapp-direct {
+  width: 100%;
+  padding: 12px;
+  font-size: 0.90rem;
+  font-weight: 700;
+  justify-content: center;
+}
+
+/* Success State */
+.corporate-form-success {
+  text-align: center;
+  padding: 24px 10px;
+}
+
+.success-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.corporate-form-success h4 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--c-navy);
+  margin-bottom: 10px;
+}
+
+.corporate-form-success p {
+  font-size: 0.92rem;
+  color: var(--c-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 992px) {
+  .corporate-enquiry-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .corporate-enquiry-wrapper {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .founder-actions-row {
+    flex-direction: column;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--c-navy);
+}
+
+.required-star {
+  color: #EF4444;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: #fff5fd;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-md);
+  color: var(--c-text-primary);
+  font-size: 0.92rem;
+  outline: none;
+  transition: all var(--tr-fast);
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--c-blue);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(78, 63, 110, 0.12);
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+.enquiry-submit-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.form-divider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--c-border);
+}
+
+.divider-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--c-text-muted);
+  letter-spacing: 0.08em;
+}
+
+.direct-call-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 0.88rem;
+}
+
+.direct-call-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-navy);
+  font-weight: 700;
+  transition: color var(--tr-fast);
+}
+
+.direct-call-link:hover {
+  color: var(--c-blue);
+}
+
+.direct-call-sep {
+  color: var(--c-border);
+}
+
+/* Success Box */
+.enquiry-success-box {
+  background: #F0FDF4;
+  border: 1.5px solid #BBF7D0;
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.success-icon {
+  margin-bottom: 16px;
+}
+
+.success-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #166534;
+  margin-bottom: 8px;
+}
+
+.success-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #14532D;
+  margin-bottom: 22px;
+  max-width: 440px;
+}
+
+.whatsapp-quote-btn {
+  background: #25D366;
+  color: #FFFFFF;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--tr-fast);
+  border: none;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+  text-decoration: none;
+}
+
+.whatsapp-quote-btn:hover {
+  background: #20b858;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+}
+
+@media (max-width: 900px) {
+  .enquiry-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .enquiry-box-wrapper {
+    padding: 24px;
+  }
+}
+

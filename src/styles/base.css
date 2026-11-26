@@ -1,0 +1,16 @@
+/* ==========================================================================
+   SRIHRISH CEMENT WORKS - LIGHT THEME COMPONENT STYLES
+   Palette: #07031a | #2c213d | #07031a | #4e3f6e | #6c5f74
+   ========================================================================== */
+
+:root {
+  --nav-height: 86px;
+}
+
+/* Global Content Flow: Perfectly Offsets Below Fixed Navbar Across All Pages */
+.main-content-flow {
+  padding-top: var(--nav-height);
+  min-height: 100vh;
+  position: relative;
+}
+

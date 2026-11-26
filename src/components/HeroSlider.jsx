@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import '../styles/components/HeroSlider.css';
 
 // Name-wise ordered slides: sliding-img1.png -> sliding-img2.png -> sliding-img3.png -> sliding-img4.png
 // 100% pure visual presentation with ZERO text overlays on the images
@@ -32,20 +33,26 @@ const SLIDES_DATA = [
 
 const SLIDE_DURATION = 5000; // 5 seconds per slide
 
-export default function HeroSlider() {
+export default function HeroSlider({ slides }) {
+  const activeSlides = slides?.length
+    ? slides.map((s) => ({ id: s.id, image: s.imageUrl || s.image, alt: s.altText || s.alt || s.title }))
+    : SLIDES_DATA;
+
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
+  const safeIdx = currentSlide >= activeSlides.length ? 0 : currentSlide;
+
   const handleNext = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % SLIDES_DATA.length);
-  }, []);
+    setCurrentSlide((prev) => (prev + 1) % activeSlides.length);
+  }, [activeSlides.length]);
 
   const handlePrev = useCallback(() => {
-    setCurrentSlide((prev) => (prev === 0 ? SLIDES_DATA.length - 1 : prev - 1));
-  }, []);
+    setCurrentSlide((prev) => (prev === 0 ? activeSlides.length - 1 : prev - 1));
+  }, [activeSlides.length]);
 
   // Auto slide: timer advances when progress reaches duration (5s) unless paused
   useEffect(() => {
@@ -95,8 +102,8 @@ export default function HeroSlider() {
     >
       {/* Pure Visual Viewport: Images 100% visible, zero text overlays */}
       <div className="hero-pure-viewport">
-        {SLIDES_DATA.map((slide, index) => {
-          const isActive = index === currentSlide;
+        {activeSlides.map((slide, index) => {
+          const isActive = index === safeIdx;
           return (
             <div
               key={slide.id}
@@ -144,14 +151,14 @@ export default function HeroSlider() {
 
         {/* Clean Modern Dot Indicators Centered at Bottom of Slider */}
         <div className="hero-pure-dots-wrapper" role="tablist" aria-label="Slide Indicators">
-          {SLIDES_DATA.map((_, idx) => (
+          {activeSlides.map((_, idx) => (
             <button
               key={idx}
-              className={`hero-pure-dot ${idx === currentSlide ? 'active' : ''}`}
+              className={`hero-pure-dot ${idx === safeIdx ? 'active' : ''}`}
               onClick={() => setCurrentSlide(idx)}
               aria-label={`Jump to Slide ${idx + 1}`}
               role="tab"
-              aria-selected={idx === currentSlide}
+              aria-selected={idx === safeIdx}
             />
           ))}
         </div>
@@ -159,7 +166,7 @@ export default function HeroSlider() {
         {/* LINE PROGRESS BAR: Fills from 0% to 100% across the 5s duration, triggering slide at line end */}
         <div className="hero-pure-progress-track" aria-hidden="true">
           <div
-            key={currentSlide}
+            key={safeIdx}
             className={`hero-pure-progress-fill ${isPaused ? 'is-paused' : ''}`}
             style={{ animationDuration: `${SLIDE_DURATION}ms` }}
           />

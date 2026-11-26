@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight, Phone, Menu, X } from 'lucide-react';
+import '../styles/components/Navbar.css';
 
 /* --------------------------------------------------------------------------
    CUSTOM PIXEL-PERFECT NAVIGATION ICONS MATCHING USER ATTACHED SCREENSHOTS
@@ -119,7 +120,7 @@ function NavContactIcon({ size = 24, className = '' }) {
   );
 }
 
-export default function Navbar({ onOpenEnquiry, onNavigate, activePage, activeSection }) {
+export default function Navbar({ siteLogo = '/images/logo/logoforbody.png', loggedInCustomer = null, onOpenEnquiry, onNavigate, activePage, activeSection }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDockOpen, setIsDockOpen] = useState(false);
   const [hoveredNav, setHoveredNav] = useState(null);
@@ -227,7 +228,7 @@ export default function Navbar({ onOpenEnquiry, onNavigate, activePage, activeSe
           {/* Brand Logo - Crisp, Prominent & High Clarity */}
           <div className="brand-logo-wrap" onClick={() => handleNavClick('home')}>
             <img
-              src="/images/logo/logoforbody.png"
+              src={siteLogo}
               alt="Sri Hrish Cement Works Logo"
               className="brand-logo-img"
               onError={(e) => {
@@ -263,6 +264,25 @@ export default function Navbar({ onOpenEnquiry, onNavigate, activePage, activeSe
               </span>
               <span className="phone-text">86680 37036</span>
             </a>
+
+            {/* Customer Profile / My Orders CTA */}
+            <button
+              className="btn btn-outline nav-cta-btn"
+              onClick={() => handleNavClick('profile')}
+              style={{ marginRight: '6px' }}
+              title={loggedInCustomer ? `Logged in as ${loggedInCustomer.name}` : 'Customer Login, Profile & My Orders'}
+            >
+              <span>{loggedInCustomer ? `Hi, ${loggedInCustomer.name.split(' ')[0]}` : 'My Account'}</span>
+            </button>
+
+            {/* Online Order CTA */}
+            <button
+              className="btn btn-outline nav-cta-btn"
+              onClick={() => handleNavClick('checkout')}
+              style={{ marginRight: '6px' }}
+            >
+              <span>Order Online</span>
+            </button>
 
             {/* Free Quote CTA */}
             <button

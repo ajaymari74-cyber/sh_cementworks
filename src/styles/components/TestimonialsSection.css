@@ -1,0 +1,598 @@
+/* --------------------------------------------------------------------------
+   CELESTIAL CONSTELLATION TESTIMONIALS SECTION (MATCHING REFERENCE DESIGN)
+   Palette: #000000 (Pure Logo Black) | #4e3f6e | #8b5cf6 | #3b82f6 | #dbdeed
+   Compact height, enlarged client profile avatars (156px center), pitch-black backdrop
+   -------------------------------------------------------------------------- */
+.celestial-testimonials-section {
+  position: relative;
+  padding: 52px 0 62px;
+  background-color: #000000;
+  background-image: radial-gradient(circle at 50% 35%, #0f0826 0%, #000000 68%, #000000 100%);
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+/* Starfield Backdrop with Multi-Layered Twinkling Stars */
+.celestial-starfield-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.celestial-stars-layer-1 {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 15%, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 25% 45%, #ffffff 100%, transparent),
+    radial-gradient(2px 2px at 40% 12%, rgba(255, 255, 255, 0.9) 100%, transparent),
+    radial-gradient(1px 1px at 58% 22%, #ffffff 100%, transparent),
+    radial-gradient(2.2px 2.2px at 72% 38%, rgba(255, 255, 255, 0.95) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 85% 18%, #ffffff 100%, transparent),
+    radial-gradient(1.8px 1.8px at 94% 42%, #ffffff 100%, transparent),
+    radial-gradient(1.5px 1.5px at 18% 78%, #ffffff 100%, transparent),
+    radial-gradient(2px 2px at 32% 88%, rgba(255, 255, 255, 0.85) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 64% 75%, #ffffff 100%, transparent),
+    radial-gradient(1.8px 1.8px at 82% 84%, #ffffff 100%, transparent);
+  background-size: 100% 100%;
+  animation: celestialTwinkleSlow 4s ease-in-out infinite alternate;
+}
+
+.celestial-stars-layer-2 {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2.5px 2.5px at 7% 32%, rgba(167, 139, 250, 0.95) 100%, transparent),
+    radial-gradient(1.8px 1.8px at 22% 18%, rgba(255, 255, 255, 0.85) 100%, transparent),
+    radial-gradient(3px 3px at 35% 28%, #ffffff 100%, transparent),
+    radial-gradient(2px 2px at 48% 6%, rgba(255, 255, 255, 0.9) 100%, transparent),
+    radial-gradient(2.8px 2.8px at 62% 16%, rgba(219, 222, 237, 0.95) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 78% 8%, rgba(255, 255, 255, 0.85) 100%, transparent),
+    radial-gradient(3.2px 3.2px at 91% 29%, rgba(139, 92, 246, 0.95) 100%, transparent),
+    radial-gradient(2px 2px at 8% 85%, #ffffff 100%, transparent),
+    radial-gradient(2.5px 2.5px at 45% 92%, rgba(255, 255, 255, 0.9) 100%, transparent),
+    radial-gradient(1.6px 1.6px at 89% 68%, rgba(255, 255, 255, 0.85) 100%, transparent);
+  background-size: 100% 100%;
+  animation: celestialTwinkleMid 3.2s ease-in-out infinite alternate 1s;
+}
+
+.celestial-stars-layer-3 {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 50%, rgba(255, 255, 255, 0.7) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 28% 68%, rgba(255, 255, 255, 0.7) 100%, transparent),
+    radial-gradient(1px 1px at 52% 40%, rgba(255, 255, 255, 0.6) 100%, transparent),
+    radial-gradient(1.4px 1.4px at 68% 55%, rgba(255, 255, 255, 0.75) 100%, transparent),
+    radial-gradient(1px 1px at 86% 92%, rgba(255, 255, 255, 0.6) 100%, transparent),
+    radial-gradient(1.2px 1.2px at 3% 62%, rgba(255, 255, 255, 0.65) 100%, transparent);
+  background-size: 100% 100%;
+  animation: celestialTwinkleFast 2.4s ease-in-out infinite alternate 0.5s;
+}
+
+.celestial-radial-nebula {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 680px;
+  height: 400px;
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.16) 0%, rgba(78, 63, 110, 0.07) 50%, transparent 75%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+@keyframes celestialTwinkleSlow {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+@keyframes celestialTwinkleMid {
+  0% { opacity: 0.45; }
+  100% { opacity: 0.95; }
+}
+
+@keyframes celestialTwinkleFast {
+  0% { opacity: 0.35; }
+  100% { opacity: 0.85; }
+}
+
+/* Container */
+.celestial-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Compact Section Header */
+.celestial-header-block {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+
+.celestial-main-title {
+  font-family: var(--font-display, 'Outfit', 'Cabinet Grotesk', sans-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+
+.celestial-gradient-word {
+  background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 60%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.celestial-subtitle {
+  font-size: clamp(0.9rem, 1.25vw, 1.02rem);
+  color: #dbdeed;
+  opacity: 0.88;
+  line-height: 1.5;
+  max-width: 580px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+/* Compact Constellation Stage */
+.celestial-constellation-stage {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  height: 290px;
+  margin: 0 auto 14px;
+}
+
+/* Large Center Active Avatar Spotlight (Enlarged to 156px) */
+.celestial-center-spotlight {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 172px;
+  height: 172px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  cursor: default;
+}
+
+.celestial-center-glow-aura {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(139, 92, 246, 0.15) 55%, transparent 75%);
+  animation: celestialAuraPulse 3s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes celestialAuraPulse {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+.celestial-center-avatar-frame {
+  position: relative;
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  border: 4.5px solid #8b5cf6;
+  box-shadow:
+    0 0 28px rgba(139, 92, 246, 0.85),
+    0 0 60px rgba(139, 92, 246, 0.45),
+    inset 0 0 16px rgba(139, 92, 246, 0.35);
+  overflow: hidden;
+  background: #000000;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.celestial-center-avatar-frame:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 38px rgba(139, 92, 246, 0.95),
+    0 0 75px rgba(139, 92, 246, 0.6);
+}
+
+.celestial-center-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Orbiting Avatars (Enlarged 72px-84px) */
+.celestial-orbit-avatar {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  padding: 0;
+  border: 2.5px solid rgba(255, 255, 255, 0.8);
+  background: #000000;
+  overflow: visible;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), 0 0 14px rgba(255, 255, 255, 0.25);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: celestialFloat 5s ease-in-out infinite alternate;
+  z-index: 3;
+}
+
+.celestial-orbit-avatar:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  border-color: #8b5cf6;
+  box-shadow: 0 0 26px rgba(139, 92, 246, 0.9), 0 8px 24px rgba(0, 0, 0, 0.9);
+  z-index: 10;
+}
+
+.celestial-orbit-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hover tooltip on orbit avatars */
+.celestial-avatar-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: rgba(12, 8, 24, 0.95);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  padding: 5px 11px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  font-size: 0.76rem;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+.celestial-avatar-tooltip strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.celestial-avatar-tooltip span {
+  color: #dbdeed;
+  font-size: 0.7rem;
+}
+
+.celestial-orbit-avatar:hover .celestial-avatar-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes celestialFloat {
+  0% {
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(-8px);
+  }
+}
+
+/* Abstract Decorative White User Silhouette Pins */
+.celestial-decor-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  animation: celestialPinPulse 4s ease-in-out infinite alternate;
+  z-index: 2;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+}
+
+.celestial-decor-pin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes celestialPinPulse {
+  0% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* Compact Testimonial Review Speech Card Box */
+.celestial-review-card-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 4;
+}
+
+.celestial-review-card {
+  position: relative;
+  background: rgba(14, 10, 28, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 20px;
+  padding: 26px 46px 20px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.75),
+    0 0 30px rgba(139, 92, 246, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.celestial-review-card:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+/* Large Quotation Marks matching Screenshot */
+.celestial-quote-symbol {
+  position: absolute;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 4.4rem;
+  line-height: 1;
+  color: #FFFFFF;
+  opacity: 0.88;
+  pointer-events: none;
+  user-select: none;
+}
+
+.celestial-quote-symbol.quote-start {
+  top: 8px;
+  left: 20px;
+}
+
+.celestial-quote-symbol.quote-end {
+  bottom: 8px;
+  right: 24px;
+}
+
+/* Review Quote Body */
+.celestial-quote-text {
+  font-size: clamp(0.94rem, 1.25vw, 1.05rem);
+  line-height: 1.65;
+  color: #dbdeed;
+  font-weight: 400;
+  max-width: 520px;
+  margin: 4px auto 10px;
+  min-height: 48px;
+  transition: opacity 0.25s ease;
+}
+
+/* 5 Gold Star Rating */
+.celestial-stars-rating {
+  color: #FBBF24;
+  font-size: 1.15rem;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+
+/* Author Attribution with Location */
+.celestial-author-attribution {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.96rem;
+  margin-bottom: 12px;
+}
+
+.celestial-author-attribution .author-dash {
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+.celestial-author-attribution .author-name {
+  color: #a78bfa;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.celestial-author-attribution .author-location {
+  color: #dbdeed;
+  opacity: 0.85;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Side Navigation Arrows */
+.celestial-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 5;
+}
+
+.celestial-nav-arrow.arrow-left {
+  left: 10px;
+}
+
+.celestial-nav-arrow.arrow-right {
+  right: 10px;
+}
+
+.celestial-nav-arrow:hover {
+  background: rgba(139, 92, 246, 0.32);
+  border-color: #8b5cf6;
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.5);
+}
+
+/* Pagination Dots inside Card matching Screenshot */
+.celestial-pagination-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.celestial-dot-btn {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(219, 222, 237, 0.4);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.celestial-dot-btn:hover {
+  background: rgba(219, 222, 237, 0.8);
+}
+
+.celestial-dot-btn.active {
+  width: 24px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .celestial-constellation-stage {
+    height: 250px;
+  }
+  .celestial-center-spotlight {
+    width: 132px;
+    height: 132px;
+  }
+  .celestial-center-avatar-frame {
+    width: 120px;
+    height: 120px;
+  }
+  .celestial-orbit-avatar {
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  .celestial-orbit-avatar:hover {
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  .celestial-decor-pin {
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+  .celestial-review-card {
+    padding: 24px 32px 18px;
+  }
+  .celestial-quote-symbol {
+    font-size: 3.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .celestial-testimonials-section {
+    padding: 38px 0 48px;
+  }
+  .celestial-constellation-stage {
+    height: 200px;
+    margin-bottom: 12px;
+  }
+  .celestial-center-spotlight {
+    width: 98px;
+    height: 98px;
+  }
+  .celestial-center-avatar-frame {
+    width: 88px;
+    height: 88px;
+    border-width: 3.5px;
+  }
+  .celestial-orbit-avatar {
+    transform: translate(-50%, -50%) scale(0.58);
+  }
+  .celestial-orbit-avatar:hover {
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+  .celestial-decor-pin {
+    display: none;
+  }
+  .celestial-review-card {
+    padding: 20px 18px 16px;
+    border-radius: 16px;
+  }
+  .celestial-quote-symbol.quote-start {
+    top: 4px;
+    left: 10px;
+    font-size: 2.8rem;
+  }
+  .celestial-quote-symbol.quote-end {
+    bottom: 4px;
+    right: 12px;
+    font-size: 2.8rem;
+  }
+  .celestial-quote-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: 4px auto 8px;
+    min-height: auto;
+  }
+  .celestial-stars-rating {
+    font-size: 1.05rem;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+  .celestial-author-attribution {
+    font-size: 0.86rem;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .celestial-nav-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .celestial-constellation-stage {
+    height: 180px;
+  }
+  .celestial-orbit-avatar {
+    transform: translate(-50%, -50%) scale(0.48);
+  }
+  .celestial-center-spotlight {
+    width: 88px;
+    height: 88px;
+  }
+  .celestial-center-avatar-frame {
+    width: 78px;
+    height: 78px;
+  }
+}
+

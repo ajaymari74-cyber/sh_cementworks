@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import '../styles/components/EnquirySection.css';
 import { 
   Send, 
   Phone, 
@@ -8,6 +9,7 @@ import {
   Truck, 
   Compass
 } from 'lucide-react';
+import { submitEnquiry } from '../services/api';
 
 export default function EnquirySection({ prefilledProduct }) {
   // Form State
@@ -35,11 +37,22 @@ export default function EnquirySection({ prefilledProduct }) {
     'Architectural Designer & Textured Panels'
   ];
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     if (!phoneNumber.trim()) {
       alert('Please provide your phone number so Managing Director BS. Kannan can contact you directly.');
       return;
+    }
+    try {
+      await submitEnquiry({
+        name: fullName,
+        phone: phoneNumber,
+        district,
+        productName: selectedProduct,
+        projectScope,
+      });
+    } catch {
+      // Allow UI confirmation + WhatsApp fallback even if offline
     }
     setSubmitted(true);
   };

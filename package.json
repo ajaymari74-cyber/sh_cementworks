@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "npm --prefix server run dev",
     "build": "vite build",
+    "build:server": "npm --prefix server run build",
+    "test:server": "npm --prefix server test",
+    "book:pdf": "npm --prefix server run book:pdf",
     "lint": "oxlint",
     "preview": "vite preview"
   },

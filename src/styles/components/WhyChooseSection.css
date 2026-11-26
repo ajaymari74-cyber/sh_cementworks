@@ -1,0 +1,329 @@
+/* --------------------------------------------------------------------------
+   WHY CHOOSE SRI HRISH - SHORT & SMART EXECUTIVE PRESENTATION
+   -------------------------------------------------------------------------- */
+.why-choose-section {
+  background-color: #fff5fd;
+  position: relative;
+  padding: 85px 0;
+}
+
+/* --------------------------------------------------------------------------
+   WHY CHOOSE US: EXACTLY 2-LINE MODERN 2026 ARCHITECTURAL SHOWCASE
+   Palette: #07031a | #2c213d | #07031a | #4e3f6e | #6c5f74
+   -------------------------------------------------------------------------- */
+.why-choose-two-line-section {
+  padding: 70px 0 75px;
+  background: #fff5fd;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(78, 63, 110, 0.05) 0%, transparent 60%),
+    radial-gradient(rgba(108, 95, 116, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+  border-top: 1px solid rgba(108, 95, 116, 0.16);
+  border-bottom: 1px solid rgba(108, 95, 116, 0.16);
+  position: relative;
+}
+
+.why-two-line-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 38px;
+}
+
+.why-header-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(78, 63, 110, 0.08);
+  color: #4e3f6e;
+  border: 1px solid rgba(108, 95, 116, 0.3);
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.why-header-main-title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  color: #07031a;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.why-title-gradient {
+  background: linear-gradient(135deg, #4e3f6e 0%, #6c5f74 50%, #07031a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.why-header-desc {
+  font-size: 1.02rem;
+  color: #64748B;
+  line-height: 1.6;
+  margin: 0 auto;
+}
+
+/* Two Line Container (Strictly 2 Lines) */
+.why-two-line-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.why-row-track {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.why-two-line-card {
+  flex: 0 1 242px;
+  max-width: 252px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(108, 95, 116, 0.22);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(7, 3, 26, 0.05);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.why-two-line-card:hover {
+  transform: translateY(-6px);
+  border-color: #4e3f6e;
+  box-shadow: 0 16px 36px rgba(78, 63, 110, 0.12), 0 0 0 1px rgba(78, 63, 110, 0.15);
+}
+
+.why-card-img-wrapper {
+  position: relative;
+  height: 132px;
+  width: 100%;
+  background: #F1F5F9;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(108, 95, 116, 0.15);
+}
+
+.why-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.why-two-line-card:hover .why-card-img {
+  transform: scale(1.08);
+}
+
+.why-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(7, 3, 26, 0.45) 100%);
+  pointer-events: none;
+}
+
+.why-card-num-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(7, 3, 26, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #6c5f74;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.70rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(108, 95, 116, 0.35);
+  z-index: 2;
+}
+
+.why-card-metric-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #07031a 0%, #4e3f6e 100%);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(78, 63, 110, 0.35);
+  letter-spacing: 0.02em;
+}
+
+.why-card-content {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.why-card-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #07031a;
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
+}
+
+.why-two-line-card:hover .why-card-title {
+  color: #4e3f6e;
+}
+
+.why-card-tag-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4e3f6e;
+  background: rgba(78, 63, 110, 0.06);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(78, 63, 110, 0.12);
+  align-self: flex-start;
+}
+
+.why-card-check-icon {
+  flex-shrink: 0;
+  color: #4e3f6e;
+}
+
+/* Tablet & Mobile: Touch Gliding 2-Line Tracks */
+.why-mobile-swipe-hint {
+  display: none;
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6c5f74;
+}
+
+@media (max-width: 1024px) {
+  .why-two-line-container {
+    gap: 16px;
+  }
+  .why-row-track {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 4px 12px 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .why-row-track::-webkit-scrollbar {
+    display: none;
+  }
+  .why-two-line-card {
+    flex: 0 0 220px;
+    max-width: 220px;
+    scroll-snap-align: center;
+  }
+  .why-mobile-swipe-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .why-choose-two-line-section {
+    padding: 45px 0 50px;
+  }
+  .why-two-line-card {
+    flex: 0 0 190px;
+    max-width: 190px;
+  }
+  .why-card-img-wrap {
+    height: 115px;
+  }
+  .why-card-body {
+    padding: 12px 14px;
+  }
+  .why-card-title {
+    font-size: 0.94rem;
+  }
+  .why-card-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+  .why-bottom-trust-strip {
+    border-radius: 14px;
+    padding: 12px 14px;
+    gap: 8px 12px;
+  }
+  .why-trust-item {
+    font-size: 0.78rem;
+  }
+}
+
+/* Executive Bottom Trust & Quality Seal Ribbon */
+.why-bottom-trust-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: 38px;
+  padding: 14px 28px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(108, 95, 116, 0.25);
+  border-radius: 9999px;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 4px 16px rgba(7, 3, 26, 0.04);
+}
+
+.why-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #2c213d;
+}
+
+.trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4e3f6e;
+  box-shadow: 0 0 8px rgba(78, 63, 110, 0.6);
+  flex-shrink: 0;
+}
+
+.trust-divider {
+  color: #6c5f74;
+  opacity: 0.6;
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .why-bottom-trust-strip {
+    border-radius: 16px;
+    padding: 14px 18px;
+    gap: 10px 14px;
+  }
+  .trust-divider {
+    display: none;
+  }
+}
+

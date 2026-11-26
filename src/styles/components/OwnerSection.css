@@ -1,0 +1,604 @@
+/* --------------------------------------------------------------------------
+   LEADERSHIP & ABOUT US SECTION - MODERN EXECUTIVE CORPORATE DESIGN
+   -------------------------------------------------------------------------- */
+.leadership-section-wrapper {
+  padding: 85px 0 95px;
+  background: linear-gradient(180deg, #fff5fd 0%, #FFFFFF 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.leadership-heading-block {
+  text-align: center;
+  margin-bottom: 46px;
+}
+
+.leadership-section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(78, 63, 110, 0.08);
+  color: #4e3f6e;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  border: 1px solid rgba(78, 63, 110, 0.15);
+}
+
+.leadership-main-title {
+  font-size: clamp(2rem, 3.4vw, 2.7rem);
+  font-weight: 800;
+  color: #07031a;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.leadership-gradient-accent {
+  background: linear-gradient(135deg, #4e3f6e 0%, #8b5cf6 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.leadership-main-subtitle {
+  font-size: 1.05rem;
+  color: #475569;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.leadership-master-card {
+  background: #FFFFFF;
+  border: 1.5px solid #dbdeed;
+  border-radius: 26px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  box-shadow: 0 20px 50px -12px rgba(7, 3, 26, 0.09), 0 8px 24px -4px rgba(0, 0, 0, 0.04);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.leadership-master-card:hover {
+  box-shadow: 0 25px 60px -10px rgba(78, 63, 110, 0.12), 0 10px 30px -4px rgba(0, 0, 0, 0.06);
+}
+
+/* Left Showcase Column with Plant Photo & Emblem */
+.leadership-photo-col {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  background: #07031a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px;
+}
+
+.leadership-photo-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.leadership-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.03);
+  transition: transform 0.6s ease;
+}
+
+.leadership-master-card:hover .leadership-photo-img {
+  transform: scale(1.08);
+}
+
+.leadership-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 3, 26, 0.55) 0%, rgba(7, 3, 26, 0.9) 100%);
+}
+
+.leadership-float-pill.top-pill {
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(7, 3, 26, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.leadership-emblem-badge {
+  position: relative;
+  z-index: 3;
+  margin: auto 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 22px 20px 18px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+
+.leadership-emblem-logo {
+  max-height: 70px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.leadership-emblem-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #4e3f6e;
+}
+
+.leadership-float-founder-card {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 14px 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.founder-avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4e3f6e 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(78, 63, 110, 0.35);
+  flex-shrink: 0;
+}
+
+.founder-avatar-info h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #07031a;
+  margin: 0;
+}
+
+.founder-avatar-info p {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4e3f6e;
+  margin: 2px 0 0;
+}
+
+.founder-avatar-info .founder-loc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: #64748B;
+  margin-top: 4px;
+}
+
+/* Right Content Column */
+.leadership-content-col {
+  position: relative;
+  padding: 48px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+.leadership-badge-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.leadership-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(78, 63, 110, 0.08);
+  color: #4e3f6e;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.leadership-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.leadership-name {
+  font-size: clamp(1.9rem, 2.7vw, 2.4rem);
+  font-weight: 800;
+  color: #07031a;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.leadership-role {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.leadership-bio-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.leadership-bio-para {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #334155;
+  margin: 0;
+}
+
+.leadership-drop-cap {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 0.85;
+  float: left;
+  margin-right: 8px;
+  margin-top: 4px;
+  color: #4e3f6e;
+}
+
+
+.leadership-emblem-subtag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(78, 63, 110, 0.08);
+  color: #4e3f6e;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+.leadership-artisan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(139, 92, 246, 0.1);
+  color: #7c3aed;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+.leadership-products-overview {
+  background: #fff5fd;
+  border: 1px solid rgba(78, 63, 110, 0.18);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.leadership-products-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #4e3f6e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.leadership-products-pills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.product-spec-pill {
+  display: inline-block;
+  background: #FFFFFF;
+  border: 1.5px solid #dbdeed;
+  color: #07031a;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(7, 3, 26, 0.04);
+}
+
+@media (max-width: 640px) {
+  .leadership-products-pills {
+    grid-template-columns: 1fr;
+  }
+}
+
+.leadership-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: #fff5fd;
+  border: 1px solid #dbdeed;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+}
+
+.leadership-metric-box {
+  text-align: center;
+}
+
+.metric-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #4e3f6e;
+  line-height: 1.2;
+}
+
+.metric-lbl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748B;
+  margin-top: 3px;
+}
+
+.leadership-check-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.leadership-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.leadership-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.leadership-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #4e3f6e;
+  color: #FFFFFF;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(78, 63, 110, 0.28);
+}
+
+.leadership-profile-btn:hover {
+  background: #1D4ED8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(78, 63, 110, 0.38);
+}
+
+.leadership-contact-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #F1F5F9;
+  color: #07031a;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #CBD5E1;
+  transition: all 0.2s ease;
+}
+
+.leadership-contact-pill-btn:hover {
+  background: #dbdeed;
+  color: #4e3f6e;
+  border-color: #94A3B8;
+  transform: translateY(-2px);
+}
+
+.leadership-whatsapp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ECFDF5;
+  color: #059669;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #A7F3D0;
+  transition: all 0.2s ease;
+}
+
+.leadership-whatsapp-pill-btn:hover {
+  background: #D1FAE5;
+  color: #047857;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 980px) {
+  .leadership-master-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .leadership-photo-col {
+    height: auto;
+    min-height: 340px;
+    padding: 22px;
+  }
+  .leadership-content-col {
+    padding: 36px 24px;
+  }
+  .leadership-metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .leadership-master-card {
+    border-radius: 18px;
+  }
+  .leadership-photo-col {
+    min-height: 280px;
+    padding: 16px;
+    gap: 14px;
+  }
+  .leadership-float-pill.top-pill {
+    padding: 6px 12px;
+    font-size: 0.74rem;
+  }
+  .leadership-emblem-badge {
+    padding: 14px 16px;
+    margin: 12px 0;
+    border-radius: 14px;
+  }
+  .leadership-emblem-logo {
+    max-height: 48px;
+    margin-bottom: 6px;
+  }
+  .leadership-emblem-label {
+    font-size: 0.68rem;
+  }
+  .leadership-float-founder-card {
+    padding: 10px 14px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+  .founder-avatar-circle {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+  .founder-avatar-info h4 {
+    font-size: 0.92rem;
+  }
+  .founder-avatar-info p {
+    font-size: 0.74rem;
+  }
+  .founder-avatar-info .founder-loc {
+    font-size: 0.7rem;
+  }
+  .leadership-content-col {
+    padding: 24px 16px;
+  }
+  .leadership-badge-tag-row {
+    gap: 6px;
+  }
+  .leadership-role-badge,
+  .leadership-verified-badge,
+  .leadership-artisan-badge {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+  .leadership-name {
+    font-size: clamp(1.45rem, 5vw, 1.85rem);
+  }
+  .leadership-role {
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+  }
+  .leadership-bio-para {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .leadership-products-pills {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .product-spec-pill {
+    font-size: 0.78rem;
+    padding: 8px 12px;
+  }
+  .leadership-bottom-row {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .leadership-profile-btn,
+  .leadership-direct-call-chip {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .leadership-metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .leadership-metric-box {
+    padding: 10px 8px;
+  }
+  .leadership-metric-box .metric-val {
+    font-size: 1.3rem;
+  }
+  .leadership-metric-box .metric-lbl {
+    font-size: 0.7rem;
+  }
+}
+

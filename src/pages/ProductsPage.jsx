@@ -9,7 +9,7 @@ import {
   Wrench
 } from 'lucide-react';
 
-export default function ProductsPage({ onNavigate, onSelectProductForEnquiry }) {
+export default function ProductsPage({ products, onNavigate, onSelectProductForEnquiry, onOrderProduct }) {
   // Direct technical comparison between traditional brick boundary walls and precast RCC walls
   const COMPARISON_DATA = [
     {
@@ -94,6 +94,8 @@ export default function ProductsPage({ onNavigate, onSelectProductForEnquiry }) 
 
       {/* 2. Full Products Section Component (Hotel Menu Cards with Category Filter, Search & View Switcher) */}
       <ProductsSection
+        products={products}
+        onOrderProduct={onOrderProduct}
         onSelectProductForEnquiry={(prodTitle) => {
           onSelectProductForEnquiry(prodTitle);
           onNavigate('contact');

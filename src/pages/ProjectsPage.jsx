@@ -5,7 +5,7 @@ import {
   PhoneCall 
 } from 'lucide-react';
 
-export default function ProjectsPage({ onNavigate }) {
+export default function ProjectsPage({ projectImages, onNavigate }) {
   const STATS = [
     { label: 'Completed Installations', val: '50+', desc: 'Executed by professional human masons' },
     { label: 'Running Feet Erected', val: '150,000+', desc: 'High-compaction precast walling' },
@@ -48,7 +48,7 @@ export default function ProjectsPage({ onNavigate }) {
       </section>
 
       {/* 3. Full Projects Gallery: Album Style One-by-One Scrolling & View All (Pure Images Only) */}
-      <ProjectsSection onNavigate={onNavigate} />
+      <ProjectsSection projectImages={projectImages} onNavigate={onNavigate} />
 
       {/* 4. Free On-Site Land Survey Consultation Banner */}
       <section className="projects-bottom-cta">

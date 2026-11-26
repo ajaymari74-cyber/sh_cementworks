@@ -1,0 +1,137 @@
+/* --------------------------------------------------------------------------
+   MODAL DIALOGS - LIGHT THEME
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 3, 26, 0.65);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.modal-content-card {
+  background: #FFFFFF;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xl);
+  max-width: 780px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 36px;
+  box-shadow: 0 25px 60px rgba(7, 3, 26, 0.25);
+  color: var(--c-text-primary);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #F1F5F9;
+  border: 1px solid var(--c-border);
+  color: var(--c-navy);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--tr-fast);
+}
+
+.modal-close-btn:hover {
+  background: var(--c-blue);
+  color: #FFFFFF;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   GLOBAL COMPREHENSIVE RESPONSIVENESS (MOBILE / TABLET / DESKTOP)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .why-category-filter-bar {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .product-filter-btn, .filter-btn, .why-filter-pill {
+    padding: 8px 16px;
+    font-size: 0.82rem;
+  }
+  .product-modal-card {
+    padding: 24px;
+    max-height: 92vh;
+  }
+  .modal-benefits-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .modal-actions-row {
+    flex-direction: column;
+    width: 100%;
+  }
+  .modal-actions-row button,
+  .modal-actions-row a {
+    width: 100%;
+    justify-content: center;
+  }
+  .project-modal-body {
+    padding: 22px;
+  }
+  .project-modal-meta-row {
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 500px) {
+  .product-specs-bento {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .product-footer-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .product-footer-actions .product-enquire-btn {
+    width: 100%;
+  }
+  .product-footer-actions .product-info-btn {
+    width: 100%;
+    border-radius: var(--radius-full);
+    height: 40px;
+  }
+  .testimonial-card {
+    padding: 20px;
+  }
+}
+

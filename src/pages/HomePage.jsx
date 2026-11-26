@@ -3,6 +3,7 @@ import HeroSlider from '../components/HeroSlider';
 import OwnerSection from '../components/OwnerSection';
 import WhyChooseSection from '../components/WhyChooseSection';
 import TestimonialsSection from '../components/TestimonialsSection';
+import OffersSection from '../components/OffersSection';
 import { 
   ArrowRight, 
   Layers, 
@@ -11,9 +12,21 @@ import {
   Maximize2
 } from 'lucide-react';
 
-export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpenAboutModal }) {
-  // Top 3 featured precast items for quick preview
-  const FEATURED_PRODUCTS = [
+export default function HomePage({ bootstrap, onNavigate, onSelectProductForEnquiry, onOrderProduct, onApplyOffer, onOpenAboutModal }) {
+  // Top 3 featured precast items for quick preview (live from CRM or fallback)
+  const FEATURED_PRODUCTS = bootstrap?.products?.length
+    ? bootstrap.products.slice(0, 3).map((p) => ({
+        id: p.id,
+        title: p.title,
+        tag: p.menuTag,
+        grade: p.grade,
+        image: p.image,
+        fallbackImage: p.fallbackImage || p.image,
+        desc: p.desc,
+        unitPrice: p.unitPrice,
+        unitType: p.unitType,
+      }))
+    : [
     {
       id: 'readymade-compound-wall',
       title: 'Readymade Precast RCC Compound Wall',
@@ -44,7 +57,9 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
   ];
 
   // Minimal 4-photo showcase on Home Page (Pure Images - No Place Names)
-  const HOME_MINIMAL_GALLERY = [
+  const HOME_MINIMAL_GALLERY = bootstrap?.projectImages?.length
+    ? bootstrap.projectImages.slice(0, 4).map((img) => ({ id: img.id, src: img.imageUrl }))
+    : [
     { id: 1, src: '/images/IMG_20260214_153436.jpg' },
     { id: 2, src: '/images/IMG_20240922_125137.jpg' },
     { id: 3, src: '/images/IMG_20230517_102927.jpg' },
@@ -55,6 +70,7 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
     <div className="home-page-view">
       {/* 1. Hero Section with Cinematic Sliding Images */}
       <HeroSlider
+        slides={bootstrap?.heroSlides}
         onOpenEnquiry={() => onNavigate('contact')}
         onExploreProjects={() => onNavigate('projects')}
         onNavigate={onNavigate}
@@ -108,11 +124,19 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
                     >
                       <span>Specifications</span>
                     </button>
+                    {onOrderProduct && (
+                      <button
+                        className="btn btn-primary btn-sm"
+                        onClick={() => onOrderProduct(prod)}
+                      >
+                        <span>Order Online</span>
+                      </button>
+                    )}
                     <button
-                      className="btn btn-primary btn-sm"
+                      className="btn btn-outline btn-sm"
                       onClick={() => onSelectProductForEnquiry && onSelectProductForEnquiry(prod.id)}
                     >
-                      <span>Get Free Estimate</span>
+                      <span>Free Estimate</span>
                     </button>
                   </div>
                 </div>
@@ -197,8 +221,15 @@ export default function HomePage({ onNavigate, onSelectProductForEnquiry, onOpen
 
       {/* 7. Client Reviews & Testimonials */}
       <TestimonialsSection 
+        reviews={bootstrap?.reviews}
         onNavigate={onNavigate} 
         onSelectProductForEnquiry={onSelectProductForEnquiry} 
+      />
+
+      {/* 7b. Active Offers Section (Renders ONLY when active offers exist in DB) */}
+      <OffersSection
+        offers={bootstrap?.offers}
+        onApplyOffer={(code) => (onApplyOffer ? onApplyOffer(code) : onNavigate('checkout'))}
       />
 
       {/* 8. Bottom Call to Action Banner */}

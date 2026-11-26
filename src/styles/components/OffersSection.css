@@ -1,0 +1,111 @@
+.offers-showcase-section {
+  background: linear-gradient(180deg, #faf8ff 0%, #f3effb 100%);
+  padding: 72px 0;
+  border-top: 1px solid #e9e4f5;
+  border-bottom: 1px solid #e9e4f5;
+}
+
+.offers-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.offers-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.offer-promo-card {
+  background: #ffffff;
+  border: 1px solid #e2d9f3;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 10px 30px rgba(78, 63, 110, 0.08);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.offer-promo-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4e3f6e, #7c3aed, #10b981);
+}
+
+.offer-promo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(78, 63, 110, 0.14);
+}
+
+.offer-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.offer-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f5f3ff;
+  color: #4e3f6e;
+  border: 1.5px dashed #7c3aed;
+  font-weight: 800;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  padding: 6px 13px;
+  border-radius: 10px;
+}
+
+.offer-discount-val {
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.offer-card-title {
+  margin: 12px 0 6px;
+  font-size: 1.2rem;
+  color: #07031a;
+}
+
+.offer-card-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.offer-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.offer-min-note {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 500;
+}

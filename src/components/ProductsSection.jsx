@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import '../styles/components/ProductsSection.css';
 import { 
   Layers, 
   ShieldCheck, 
@@ -131,8 +132,9 @@ const PRODUCTS = [
   }
 ];
 
-export default function ProductsSection({ onSelectProductForEnquiry }) {
+export default function ProductsSection({ products, onSelectProductForEnquiry, onOrderProduct }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const catalog = products?.length ? products : PRODUCTS;
 
   return (
     <section id="products" className="section-padding products-section">
@@ -153,7 +155,7 @@ export default function ProductsSection({ onSelectProductForEnquiry }) {
 
         {/* Corporate Product Catalog Cards */}
         <div className="products-menu-container">
-          {PRODUCTS.map((prod) => (
+          {catalog.map((prod) => (
             <div key={prod.id} className="product-menu-card">
               {/* Product Image Column */}
               <div className="product-menu-image-wrap">
@@ -187,8 +189,10 @@ export default function ProductsSection({ onSelectProductForEnquiry }) {
                     {prod.title}
                   </h3>
                   <div className="product-menu-dots-leader" aria-hidden="true" />
-                  <div className="product-menu-spec-pill" title={prod.quoteType}>
-                    <span className="spec-tag-value">Custom Quote</span>
+                  <div className="product-menu-spec-pill" title={prod.quoteType || 'Factory Direct Price'}>
+                    <span className="spec-tag-value">
+                      {prod.unitPrice ? `₹${Number(prod.unitPrice).toLocaleString('en-IN')} / ${prod.unitType}` : 'Custom Quote'}
+                    </span>
                   </div>
                 </div>
 
@@ -215,6 +219,17 @@ export default function ProductsSection({ onSelectProductForEnquiry }) {
 
                 {/* Footer Action Buttons */}
                 <div className="product-menu-actions">
+                  {onOrderProduct && (
+                    <button
+                      className="product-enquire-btn"
+                      style={{ background: '#059669' }}
+                      onClick={() => onOrderProduct(prod)}
+                    >
+                      <span>Order Online</span>
+                      <ArrowRight size={15} />
+                    </button>
+                  )}
+
                   <button
                     className="product-enquire-btn"
                     onClick={() => onSelectProductForEnquiry(prod.title)}
